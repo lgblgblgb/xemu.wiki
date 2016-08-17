@@ -1,6 +1,6 @@
-# XEMU targets
+# XEMU compilation, targets/architectures organization/creation/modification
 
-This directory contains various targets, ie the emulators themselves emulating the desired machines, one machine per target (and per target directory).
+Directory `targets/` contains various targets, ie. the emulators themselves emulating the desired machines, one machine per target (and per target directory).
 
 ## Architectures
 
