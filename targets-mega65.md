@@ -30,3 +30,11 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 * 28 bit load support for ZP Z indexed special opcode
 * 28 bit JMP/etc support?
 * Backtrace support in case of hypervisor out-of-bound code execution?
+
+## Using Xemu UART-monitor
+
+Still, it's in development phase, but you can try it. First, it needs Xemu compiled for UNIX, as Windows does not have standard socket interface, so it won't work. Xemu Mega65 target by default tries to open a named (UNIX domain) socket in the current directory with the name of `uart.sock`. You need to connect that socket. You can try that with minicom for example: `minicom -D unix#/directory/to/the/docket/uart.sock`
+
+I've have a commit for m65dbg which supports the same, it also needs UNIX, and before the compilation you need to enable the UNIX domain socket support with editing serial.c near the beginning of the file (the #define may be commented out by default, thus wouldn't work with this modification). If you have this, you can try then: `m65dbg -d unix#/directory/to/the/docket/uart.sock`
+
+Please note, that only a **ONE** client can be connected to the socket, so it won't work, if a process is already connected!
