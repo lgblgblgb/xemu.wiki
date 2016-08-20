@@ -1,12 +1,12 @@
-# The Mega65 emulator
+# The Mega65 emulator of Xemu
 
 This is about Mega65, to learn more, visit this site: http://mega65.org/
 
 Mega65 target is a slightly modified Commodore 65 emulation. WARNING: This is NOT a full Mega65 emulation but only the minimal feature sub-set of Mega65 which is enough for some purproses, like Kickstart ROM development and debugging. Do NOT expect that it runs Mega65 specific software in general!
 
-Mega65 mode is *only* used if the emulator can load KICKUP.M65 (case sensitive name ... at least on UNIX like machines). You should have one, placed into the rom/ directory for example (or the current directory, xemu tries different places, see emu_load_file() function in common/emutools.c about this). Without KICKUP.M65 the machine boots and functions like a C65, even C65GS I/O keying won't be supported (however this mode is not tested too much, for this, please use the c65 target instead of this one).
+Mega65 mode is **only** used if the emulator can load **KICKUP.M65** (case sensitive name ... at least on UNIX like machines). You should have one, placed into the rom/ directory for example (or the current directory, xemu tries different places, see emu_load_file() function in common/emutools.c about this). Without KICKUP.M65 the machine boots and functions like a C65, even C65GS I/O keying won't be supported (however this mode is not tested too much, for this, please use the c65 target instead of this one).
 
-You must also provide an image file of the SD-card for the Mega65. The file name should be mega65.img with the same rules of placement as with KICKUP.M65 for sure. This is a simple image file, really. On UNIX-like system, you can even try to symlink the device node of a real SD-card reader, but be careful with the access rights, so Xemu can open it at all. Without this image Kickstart won't be able to use the emulated SD-card controller normally, of course.
+You must also provide an *image file of the SD-card for the Mega65*. The file name should be **mega65.img** with the same rules of placement as with KICKUP.M65 for sure. This is a simple image file, really. On UNIX-like system, you can even try to symlink the device node of a real SD-card reader, but be careful with the access rights, so Xemu can open it at all. Without this image Kickstart won't be able to use the emulated SD-card controller normally, of course.
 
 ## NOTES
 
@@ -22,7 +22,7 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 
 ## HIGH PRIORITY TODO
 
-* debug serial interface support, as it would be in case of Mega65, so same debug tool can be used here too
+* debug serial monitor interface support with more commands
 * SD card controller does not work, kickstart reads sector 0 some times but nothing happens
 * There is no write support for SD-card at all
 * More VIC-IV features, starting with acceptable 16 bit text support
@@ -33,8 +33,10 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 
 ## Using Xemu UART-monitor
 
-Still, it's in development phase, but you can try it. First, it needs Xemu compiled for UNIX, as Windows does not have standard socket interface, so it won't work. Xemu Mega65 target by default tries to open a named (UNIX domain) socket in the current directory with the name of `uart.sock`. You need to connect that socket. You can try that with minicom for example: `minicom -D unix#/directory/to/the/docket/uart.sock`
+Still, it's in development phase, but you can try it. First, it needs Xemu compiled for UNIX, as Windows does not have standard socket interface, so it won't work. Xemu Mega65 target by default tries to open a named (UNIX domain) socket in the current directory with the name of `uart.sock`. You need to connect that socket. You can try that with minicom for example: `minicom -D unix#/directory/to/the/socket/uart.sock`
 
-I've have a commit for m65dbg which supports the same, it also needs UNIX, and before the compilation you need to enable the UNIX domain socket support with editing serial.c near the beginning of the file (the #define may be commented out by default, thus wouldn't work with this modification). If you have this, you can try then: `m65dbg -d unix#/directory/to/the/docket/uart.sock`
+I've have a commit for m65dbg which supports the same, it also needs UNIX, and before the compilation you need to enable the UNIX domain socket support with editing serial.c near the beginning of the file (the #define may be commented out by default, thus wouldn't work with this modification). If you have this, you can try then: `m65dbg -d unix#/directory/to/the/socket/uart.sock`
 
 Please note, that only a **ONE** client can be connected to the socket, so it won't work, if a process is already connected!
+
+Currently (and if I don't forget to update this page in the future ...) it only supports the `r` command, but even with this you can use m65dbg to learn where the execution is inside the kickstart with its `dis` command.
