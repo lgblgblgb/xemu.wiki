@@ -8,6 +8,8 @@ Mega65 mode is **only** used if the emulator can load **KICKUP.M65** (case sensi
 
 You must also provide an *image file of the SD-card for the Mega65*. The file name should be **mega65.img** with the same rules of placement as with KICKUP.M65 for sure. This is a simple image file, really. On UNIX-like system, you can even try to symlink the device node of a real SD-card reader, but be careful with the access rights, so Xemu can open it at all. Without this image Kickstart won't be able to use the emulated SD-card controller normally, of course.
 
+You are recommended to redirect stdout to file (or to `/dev/null` if you don't need) as the large amount of output may slow down a things a lot, also you may need it (you can check the file then for various information).
+
 ## NOTES
 
 Mega65 target is basically similar (was forked from) my Commodore 65 emulator, however:
