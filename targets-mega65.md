@@ -23,6 +23,7 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 * Loading KICKUP.M65 by the emulator (if it does not work, "simple C65 mode" will be used, without any Mega65 feature)
 * Super-ugly 16 bit text mode support to be able to see "something", currently only with incrementing video/colour pointers by two, but no extra data is interpreted at all.
 * Mega65 SD-card support (still doesn't work) only with the absolute needed features
+* F011 FDC is still the same as C65 target's. It will try to access the D81 disk image file, if one is specified, and it has no connection with the SD-card stuff.
 
 ## HIGH PRIORITY TODO
 
@@ -35,6 +36,7 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 * 28 bit load support for ZP Z indexed special opcode
 * 28 bit JMP/etc support?
 * Backtrace/CPU history support in case of hypervisor out-of-bound code execution?
+* F011 FDC implementation should use "emulated" stuff using the SD-card instead of the old C65's implementation for a discrete D81 image
 
 ## Using Xemu UART-monitor
 
