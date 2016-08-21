@@ -24,7 +24,9 @@ About the CPU: since Commodore LCD uses software compatible CPU (exact type is n
 Command line option examples:
 
 `@1 @8 @16 @24 @40`
+
 `@1 @8 @16 @24 @40 -`
+
 `@1 @8 @16 @24 @40 something.prg`
 
 * The `@` options configures the memory expansions at the given kilobyte. Of course you can specify less (or none) of them.
