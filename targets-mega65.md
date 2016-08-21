@@ -26,14 +26,15 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 
 ## HIGH PRIORITY TODO
 
-* debug serial monitor interface support with more commands
+* debug UART monitor interface support with more commands (still valid, until it reaches the real Mega65)
+* debug UART monitor support should be tested with m65dbg better
 * SD card controller does not work, kickstart reads sector 0 some times but nothing happens
 * There is no write support for SD-card at all
 * More VIC-IV features, starting with acceptable 16 bit text support
-* True Mega65 favour of MAP opcode support with offsets up to 28 bits
+* True Mega65 favour of MAP opcode support with offsets up to 28 bits, switching to linear addressing of 256Mbyte
 * 28 bit load support for ZP Z indexed special opcode
 * 28 bit JMP/etc support?
-* Backtrace support in case of hypervisor out-of-bound code execution?
+* Backtrace/CPU history support in case of hypervisor out-of-bound code execution?
 
 ## Using Xemu UART-monitor
 
@@ -48,6 +49,6 @@ Supported commands are notes:
 * I am not sure if my implementation is compatible with Mega65 ...
 * `r` command shows registers, the title is from the VHDL, though not *all* information is displayed, or some of them are incorrect (ie MAPL/MAPH is handled as a trick in Xemu for hypervisor, and you can't see for real, etc)
 * `d` (dump of memory) command displays 16 bytes from a given hex (parameter) CPU address, that's all
-* `t` (trace) with parameter `0` or `1` disables/enables trace mode. In trace mode, the Xemu window title says "TRACE/DEBUG" instead of "running". In trace mode, you can issue `t` (without parameters) for a step, registers are displayed after the step (I am not sure if it's the same behaviour as with the real thing). An empty command (just hit enter) is the same as `t` but only, if you are in trace mode already.
+* `t` (trace) with parameter `0` or `1` disables/enables trace mode. In trace mode, the Xemu window title says "TRACE/DEBUG" instead of "running" (note: for performance reasons the title change may take max of 1 sec to be updated). In trace mode, you can issue `t` (without parameters) for a step, registers are displayed after the step (I am not sure if it's the same behaviour as with the real thing). An empty command (just hit enter) is the same as `t` but only, if you are in trace mode already.
 
 It seems even with only the `r` command, you can use m65dbg to learn where the execution is inside the kickstart with its `dis` command (if it can load its map files at least, if not, it can be a problem as it then uses the `d` command to get memory dump and disassemble, which is not well tested with Xemu yet).
