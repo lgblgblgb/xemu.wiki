@@ -53,6 +53,7 @@ Please note, that only a **ONE** client can be connected to the socket, so it wo
 Supported commands and notes:
 
 * I am not sure if my implementation is compatible with Mega65 ...
+* There are no line editing functions (maybe backspace works, but re-issuing the previous command surely not), the solution can be using m65dbg, which has its own history mechanism and line editing with `libreadline`
 * `r` command shows registers, the title is from the VHDL, though not *all* information is displayed, or some of them are incorrect (ie MAPL/MAPH is handled as a trick in Xemu for hypervisor, and you can't see for real, etc)
 * `d` (dump of memory) command displays 16 bytes from a given hex (parameter) CPU address, that's all
 * `t` (trace) with parameter `0` or `1` disables/enables trace mode. In trace mode, the Xemu window title says "TRACE/PAUSE" instead of "running" (note: for performance reasons the title change may take max of 1 sec to be updated). In trace mode, you can issue `t` (without parameters) for a step, registers are displayed after the step (I am not sure if it's the same behaviour as with the real thing). An empty command (just hit enter) is the same as `t` but only, if you are in trace mode already.
