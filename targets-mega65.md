@@ -44,11 +44,12 @@ I've have a commit for m65dbg which supports the same, it also needs UNIX, and b
 
 Please note, that only a **ONE** client can be connected to the socket, so it won't work, if a process is already connected!
 
-Supported commands are notes:
+Supported commands and notes:
 
 * I am not sure if my implementation is compatible with Mega65 ...
 * `r` command shows registers, the title is from the VHDL, though not *all* information is displayed, or some of them are incorrect (ie MAPL/MAPH is handled as a trick in Xemu for hypervisor, and you can't see for real, etc)
 * `d` (dump of memory) command displays 16 bytes from a given hex (parameter) CPU address, that's all
-* `t` (trace) with parameter `0` or `1` disables/enables trace mode. In trace mode, the Xemu window title says "TRACE/DEBUG" instead of "running" (note: for performance reasons the title change may take max of 1 sec to be updated). In trace mode, you can issue `t` (without parameters) for a step, registers are displayed after the step (I am not sure if it's the same behaviour as with the real thing). An empty command (just hit enter) is the same as `t` but only, if you are in trace mode already.
+* `t` (trace) with parameter `0` or `1` disables/enables trace mode. In trace mode, the Xemu window title says "TRACE/PAUSE" instead of "running" (note: for performance reasons the title change may take max of 1 sec to be updated). In trace mode, you can issue `t` (without parameters) for a step, registers are displayed after the step (I am not sure if it's the same behaviour as with the real thing). An empty command (just hit enter) is the same as `t` but only, if you are in trace mode already.
+* In case of execution code outside of $8000...$BFFF area in hypervisor mode, Xemu switches to TRACE mode by its own after a warning dialog box. So you can examine the situation with the monitor. However, it would badly need the backtrace/CPU history feature implemented, to be really useful ...
 
 It seems even with only the `r` command, you can use m65dbg to learn where the execution is inside the kickstart with its `dis` command (if it can load its map files at least, if not, it can be a problem as it then uses the `d` command to get memory dump and disassemble, which is not well tested with Xemu yet).
