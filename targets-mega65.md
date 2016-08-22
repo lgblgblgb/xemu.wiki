@@ -43,7 +43,7 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 
 **Please redirect `stderr` to /dev/null or into a file** (if you need those messages maybe)! However on `stderr` **you will get important information, you should watch while using a monitor connection**! If you haven't redirected `stdout` you will get **huge** number of debug messages and you won't see the important thing, also it slows the emulator down a lot, as your computer will be busy to do something with the large amount of data presented on `stdout`. This whole sections also means, that you may want to start the emulator from a console/terminal window, so you can **see** at least `stderr`! However it's recommended to redirect the `stdout` into a file, as it can be used then to seek for some information, you need. One example (here is `stdout` was redirected into `/tmp/debug`):
 
-   $ grep SDCARD /tmp/debug  | sort | uniq -c | sort -n
+    $ grep SDCARD /tmp/debug  | sort | uniq -c | sort -n
       1 SDCARD: cool, SD-card image mega65.img is open
       1 SDCARD: reading SD status $D680 result is $00
       1 SDCARD: reading SD status $D680 result is $04
