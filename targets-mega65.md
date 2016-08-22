@@ -41,7 +41,9 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 
 ## Using Xemu UART-monitor
 
-Still, it's in development phase, but you can try it. First, it needs Xemu compiled for UNIX, as Windows does not have standard socket interface, so it won't work. Xemu Mega65 target by default tries to open a named (UNIX domain) socket in the current directory with the name of `uart.sock`. You need to connect that socket. You can try that with minicom for example: `minicom -D unix#/directory/to/the/socket/uart.sock`
+Still, it's in development phase, but you can try it. First, it needs Xemu compiled for UNIX, as Windows does not have standard socket interface, so it won't work. Xemu Mega65 target by default tries to open a named (UNIX domain) socket in the current directory with the name of `uart.sock`. It also means of course, that you need to run Xemu first, and you can connect then only. Please redirect `stderr` to /dev/null or a file! However on `stderr` **you will get important information, you should watch while using a monitor connection**!
+
+You need to connect to the mentioned socket. You can try that with minicom for example: `minicom -D unix#/directory/to/the/socket/uart.sock`
 
 Not only minicom is usable, in theory everything can be used which supports named sockets to connect to, for example with the quite common `socat` or `netcat` UNIX utilities:
 * `socat - unix-client:/directory/to/the/socket/uart.sock`
@@ -58,7 +60,9 @@ Supported commands and notes:
 * `r` command shows registers, the title is from the VHDL, though not *all* information is displayed, or some of them are incorrect (ie MAPL/MAPH is handled as a trick in Xemu for hypervisor, and you can't see for real, etc)
 * `d` (dump of memory) command displays 16 bytes from a given hex (parameter) CPU address, that's all
 * `t` (trace) with parameter `0` or `1` disables/enables trace mode. In trace mode, the Xemu window title says "TRACE/PAUSE" instead of "running" (note: for performance reasons the title change may take max of 1 sec to be updated). In trace mode, you can issue `t` (without parameters) for a step, registers are displayed after the step (I am not sure if it's the same behaviour as with the real thing). An empty command (just hit enter) is the same as `t` but only, if you are in trace mode already.
-* In case of execution code outside of $8000...$BFFF area in hypervisor mode, Xemu switches to TRACE mode by its own after a warning dialog box. So you can examine the situation with the monitor. However, it would badly need the backtrace/CPU history feature implemented, to be really useful ... (also, since kickstart is not able to "boot" within Xemu yet, it's not so much useful feature)
+* `b` (breakpoint) command sets a breakpoint to a given PC value (in hex). When this PC hit, Xemu switches into trace/pause mode by its own, and this fact is also told on the `stderr` of the emulator.
+* In case of execution code outside of $8000...$BFFF area in hypervisor mode, Xemu switches to TRACE mode by its own, and this fact is also told on `stderr` of the emulator. So you can examine the situation with the monitor. However, it would badly need the backtrace/CPU history feature implemented, to be really useful ... (also, since kickstart is not able to "boot" within Xemu yet, it's not so much useful feature)
 * Xemu is a single thread application. UART monitor is implemented with non-blocking I/O called from the main update loop, so sometimes it can be a bit slow. Please note, that SDL2 error/info dialog boxes stops the execution of the main program, so monitor won't respond either till you clicked on the window to acknowledge and close.
+* Hypervisor serial messages can be read on the `stderr` as well, they're displayed after `\n` or `\r` character received. In this, Xemu's buffer is printed onto the `stderr` and flushed.
 
 It seems even with only the `r` command, you can use m65dbg to learn where the execution is inside the kickstart with its `dis` command (if it can load its map files at least, if not, it can be a problem as it then uses the `d` command to get memory dump and disassemble, which is not well tested with Xemu yet).
