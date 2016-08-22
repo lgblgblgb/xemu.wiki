@@ -24,32 +24,54 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 * Super-ugly 16 bit text mode support to be able to see "something", currently only with incrementing video/colour pointers by two, but no extra data is interpreted at all.
 * Mega65 SD-card support (still doesn't work) only with the absolute needed features
 * F011 FDC is still the same as C65 target's. It will try to access the D81 disk image file, if one is specified, and it has no connection with the SD-card stuff.
-* CPU speed is still C65's, there is "Mega65-fast" mode and it would be also quite impossible with current Xemu (maybe with JIT-capable CPU emulation it would be ...).
+* CPU speed is still C65's, there is **no** "Mega65-fast" mode and it would be also quite impossible with current Xemu because of performance problem (maybe with JIT-capable CPU emulation it would be?).
 
 ## HIGH PRIORITY TODO
 
-* debug UART monitor interface support with more commands (still valid, until it reaches the real Mega65)
+* debug UART monitor interface support with more commands (still a valid issue, until it reaches the real Mega65)
 * debug UART monitor support should be tested with m65dbg better
-* SD card controller does not work, kickstart reads sector 0 some times but nothing happens
+* SD card controller does not work, kickstart reads sector 0 some times but nothing happens, it should be figured out what's going on
 * There is no write support for SD-card at all
 * More VIC-IV features, starting with acceptable 16 bit text support
-* True Mega65 favour of MAP opcode support with offsets up to 28 bits, switching to linear addressing of 256Mbyte
+* True Mega65 favour of MAP opcode support with offsets up to 28 bits, switching to linear addressing of 256Mbyte as the real Mega65 with the mapped colour ROM position, hypervisor memory, I/O in different I/O modes, etc etc
 * 28 bit load support for ZP Z indexed special opcode
 * 28 bit JMP/etc support?
-* Backtrace/CPU history support in case of hypervisor out-of-bound code execution?
+* Backtrace/CPU history support in case of hypervisor out-of-bound (of hypervisor memory) code execution?
 * F011 FDC implementation should use "emulated" stuff using the SD-card instead of the old C65's implementation for a discrete D81 image
+
+## Using the emulator
+
+**Please redirect `stderr` to /dev/null or into a file** (if you need those messages maybe)! However on `stderr` **you will get important information, you should watch while using a monitor connection**! If you haven't redirected `stdout` you will get **huge** number of debug messages and you won't see the important thing, also it slows the emulator down a lot, as your computer will be busy to do something with the large amount of data presented on `stdout`. This whole sections also means, that you may want to start the emulator from a console/terminal window, so you can **see** at least `stderr`! However it's recommended to redirect the `stdout` into a file, as it can be used then to seek for some information, you need. One example (here is `stdout` was redirected into `/tmp/debug`):
+
+   $ grep SDCARD /tmp/debug  | sort | uniq -c | sort -n
+      1 SDCARD: cool, SD-card image mega65.img is open
+      1 SDCARD: reading SD status $D680 result is $00
+      1 SDCARD: reading SD status $D680 result is $04
+      1 SDCARD: writing command register $D680 with $00
+      1 SDCARD: writing command register $D680 with $01
+      1 SDCARD: writing command register $D680 with $42
+      1 SDCARD: writing command register $D680 with $81
+      1 SDCARD: writing sector number register $D681 with $00
+      1 SDCARD: writing sector number register $D682 with $00
+      1 SDCARD: writing sector number register $D683 with $00
+      1 SDCARD: writing sector number register $D684 with $00
+     36 SDCARD: reading sector 0
+     36 SDCARD: writing command register $D680 with $02
+     73 SDCARD: reading SD status $D680 result is $08
 
 ## Using Xemu UART-monitor
 
-Still, it's in development phase, but you can try it. First, it needs Xemu compiled for UNIX, as Windows does not have standard socket interface, so it won't work. Xemu Mega65 target by default tries to open a named (UNIX domain) socket in the current directory with the name of `uart.sock`. It also means of course, that you need to run Xemu first, and you can connect then only. Please redirect `stderr` to /dev/null or a file! However on `stderr` **you will get important information, you should watch while using a monitor connection**!
+Still, it's in development phase, but you can try it. First, it needs Xemu compiled for UNIX, as Windows does not have standard socket interface, so it won't work. Xemu Mega65 target by default tries to open a named (UNIX domain) socket in the current directory with the name of `uart.sock`. Please note the previous chapter on `stdout` and `stderr` and redirection as well!
 
-You need to connect to the mentioned socket. You can try that with minicom for example: `minicom -D unix#/directory/to/the/socket/uart.sock`
+Then you need to connect to the mentioned socket. You can try that with minicom for example:
+* `minicom -D unix#/directory/to/the/socket/uart.sock`
 
 Not only minicom is usable, in theory everything can be used which supports named sockets to connect to, for example with the quite common `socat` or `netcat` UNIX utilities:
 * `socat - unix-client:/directory/to/the/socket/uart.sock`
 * `netcat -U /directory/to/the/socket/uart.sock`
 
-I've have a commit for m65dbg which supports the same, it also needs UNIX, and before the compilation you need to enable the UNIX domain socket support with editing serial.c near the beginning of the file (the #define may be commented out by default, thus wouldn't work with this modification). If you have this, you can try then (watch out the difference, minicom uses `-D`, while m65dbg uses `-d` for the same option ...): `m65dbg -d unix#/directory/to/the/socket/uart.sock`.
+I've have a commit for m65dbg which supports the same, it also needs UNIX, and before the compilation you need to enable the UNIX domain socket support with editing serial.c near the beginning of the file (the #define may be commented out by default, thus wouldn't work with this modification). If you have this, you can try then (watch out the difference, minicom uses `-D`, while m65dbg uses `-d` for the same option ...):
+* `m65dbg -d unix#/directory/to/the/socket/uart.sock`.
 
 Please note, that only a **ONE** client can be connected to the socket, so it won't work, if a process is already connected!
 
