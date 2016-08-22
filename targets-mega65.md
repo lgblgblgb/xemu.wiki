@@ -33,7 +33,7 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 * SD card controller does not work, kickstart reads sector 0 some times but nothing happens, it should be figured out what's going on
 * There is no write support for SD-card at all
 * More VIC-IV features, starting with acceptable 16 bit text support
-* True Mega65 favour of MAP opcode support with offsets up to 28 bits, switching to linear addressing of 256Mbyte as the real Mega65 with the mapped colour ROM position, hypervisor memory, I/O in different I/O modes, etc etc
+* True Mega65 favour of MAP opcode support with offsets up to 28 bits, switching to linear addressing of 256Mbyte as the real Mega65 with the mapped colour RAM position, hypervisor memory, I/O in different I/O modes, etc etc
 * 28 bit load support for ZP Z indexed special opcode
 * 28 bit JMP/etc support?
 * Backtrace/CPU history support in case of hypervisor out-of-bound (of hypervisor memory) code execution?
@@ -41,7 +41,7 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 
 ## Using the emulator
 
-**Please redirect `stderr` to /dev/null or into a file** (if you need those messages maybe)! However on `stderr` **you will get important information, you should watch while using a monitor connection**! If you haven't redirected `stdout` you will get **huge** number of debug messages and you won't see the important thing, also it slows the emulator down a lot, as your computer will be busy to do something with the large amount of data presented on `stdout`. This whole sections also means, that you may want to start the emulator from a console/terminal window, so you can **see** at least `stderr`! However it's recommended to redirect the `stdout` into a file, as it can be used then to seek for some information, you need. One example (here is `stdout` was redirected into `/tmp/debug`):
+**Please redirect `stderr` to /dev/null or into a file** (if you need those messages maybe)! However on `stderr` **you will get important information, you should watch while using a monitor connection**! If you haven't redirected `stdout` you will get **huge** number of debug messages and you won't see the important thing (`stderr`), also it slows the emulator down a lot, as your computer will be busy to do something with the large amount of data presented on `stdout`. This whole sections also means, that you may want to start the emulator from a console/terminal window, so you can **see** at least `stderr`! However it's recommended to redirect the `stdout` into a file, as it can be used then to seek for some information, you need. One example (here is `stdout` was redirected into `/tmp/debug`):
 
     $ grep SDCARD /tmp/debug  | sort | uniq -c | sort -n
       1 SDCARD: cool, SD-card image mega65.img is open
