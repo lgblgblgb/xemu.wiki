@@ -63,6 +63,8 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 * Backtrace/CPU history support in case of hypervisor out-of-bound (of hypervisor memory) code execution?
 * F011 FDC implementation should use "emulated" stuff using the SD-card instead of the old C65's implementation for a discrete D81 image
 
+Github issues page: https://github.com/lgblgblgb/xemu/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20Mega65%20in%3Atitle
+
 ## Using the emulator
 
 **Please read the section of "Important: logging"** above! However on `stderr` you will get important information, you should watch while using a monitor connection! There are *some* hot-keys:
