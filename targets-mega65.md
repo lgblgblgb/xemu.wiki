@@ -46,7 +46,7 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 * NOTE: currently, >1MByte MAP/linear access/etc is *NOT* supported at all (other than the special case of Hypervisor memory mapping $8000-$BFFF and the DMA hack, so Kickstart can use DMA)
 * Loading KICKUP.M65 by the emulator (if it does not work, "simple C65 mode" will be used, without any Mega65 feature)
 * Super-ugly 16 bit text mode support to be able to see "something", currently only with incrementing video/colour pointers by two, but no extra data is interpreted at all.
-* Mega65 SD-card support (still doesn't work) only with the absolute needed features
+* Mega65 SD-card support (still had problems, probably) only with the absolute needed features
 * F011 FDC is still the same as C65 target's. It will try to access the D81 disk image file, if one is specified, and it has no connection with the SD-card stuff.
 * CPU speed is still C65's, there is **no** "Mega65-fast" mode and it would be also quite impossible with current Xemu because of performance problem (maybe with JIT-capable CPU emulation it would be?).
 
@@ -54,7 +54,7 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 
 * debug UART monitor interface support with more commands (still a valid issue, until it reaches the real Mega65)
 * debug UART monitor support should be tested with m65dbg better
-* SD card controller does not work, kickstart reads sector 0 some times but nothing happens, it should be figured out what's going on
+* SD card controller does not work properly, however I am not sure if its my bug, the image is bad, or whatever ...
 * There is no write support for SD-card at all
 * More VIC-IV features, starting with acceptable 16 bit text support
 * True Mega65 favour of MAP opcode support with offsets up to 28 bits, switching to linear addressing of 256Mbyte as the real Mega65 with the mapped colour RAM position, hypervisor memory, I/O in different I/O modes, etc etc
