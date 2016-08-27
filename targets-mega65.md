@@ -10,7 +10,31 @@ You must also provide an *image file of the SD-card for the Mega65*. The file na
 
 In theory, there is Makefile support (in directory `rom`) for creating an SD-card image, but it's better to ignore it  for now, and provide a really working one :)
 
-You are recommended to redirect stdout to file (or to `/dev/null` if you don't need) as the large amount of output may slow down a things a lot, also you may need it (you can check the file then for various information).
+## Important: logging
+
+Xemu does some ugly printf's throughout the code. Almost all converted to use the `DEBUG()` macro. By default it does not do anything, but it is **not recommended** to use this way, if the intent is developing. You may want to set environment variable `XEMU_DEBUG_FILE` to a file name (possible with path info). In this case, Xemu/Mega65 will use that file to write those crazy messages. That file can be used to fancy purposes, just one example:
+
+    $ XEMU_DEBUG_FILE=/tmp/debug build/bin/xmega65.native
+
+(after exiting .. or even during the run, from another terminal, etc)
+
+    $ grep SDCARD /tmp/debug  | sort | uniq -c | sort -n
+      1 SDCARD: cool, SD-card image mega65.img is open
+      1 SDCARD: reading SD status $D680 result is $00
+      1 SDCARD: reading SD status $D680 result is $04
+      1 SDCARD: writing command register $D680 with $00
+      1 SDCARD: writing command register $D680 with $01
+      1 SDCARD: writing command register $D680 with $42
+      1 SDCARD: writing command register $D680 with $81
+      1 SDCARD: writing sector number register $D681 with $00
+      1 SDCARD: writing sector number register $D682 with $00
+      1 SDCARD: writing sector number register $D683 with $00
+      1 SDCARD: writing sector number register $D684 with $00
+     36 SDCARD: reading sector 0
+     36 SDCARD: writing command register $D680 with $02
+     73 SDCARD: reading SD status $D680 result is $08
+
+Still, Xemu prints some more important information to `stderr` though.
 
 ## NOTES
 
@@ -41,27 +65,21 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 
 ## Using the emulator
 
-**Please redirect `stderr` to /dev/null or into a file** (if you need those messages maybe)! However on `stderr` **you will get important information, you should watch while using a monitor connection**! If you haven't redirected `stdout` you will get **huge** number of debug messages and you won't see the important thing (`stderr`), also it slows the emulator down a lot, as your computer will be busy to do something with the large amount of data presented on `stdout`. This whole sections also means, that you may want to start the emulator from a console/terminal window, so you can **see** at least `stderr`! However it's recommended to redirect the `stdout` into a file, as it can be used then to seek for some information, you need. One example (here is `stdout` was redirected into `/tmp/debug`):
+**Please read the section of "Important: logging" above! However on `stderr` **you will get important information, you should watch while using a monitor connection**! There are *some* hot-keys:
 
-    $ grep SDCARD /tmp/debug  | sort | uniq -c | sort -n
-      1 SDCARD: cool, SD-card image mega65.img is open
-      1 SDCARD: reading SD status $D680 result is $00
-      1 SDCARD: reading SD status $D680 result is $04
-      1 SDCARD: writing command register $D680 with $00
-      1 SDCARD: writing command register $D680 with $01
-      1 SDCARD: writing command register $D680 with $42
-      1 SDCARD: writing command register $D680 with $81
-      1 SDCARD: writing sector number register $D681 with $00
-      1 SDCARD: writing sector number register $D682 with $00
-      1 SDCARD: writing sector number register $D683 with $00
-      1 SDCARD: writing sector number register $D684 with $00
-     36 SDCARD: reading sector 0
-     36 SDCARD: writing command register $D680 with $02
-     73 SDCARD: reading SD status $D680 result is $08
+* `F9` to exit emulator
+* `F10` initiates CPU reset, however this can be buggy, as no full Mega65 reset is done, merely the CPU stuff more
+* `F11` toggles between full-screen/windowed mode
+
+Title of the emulator window shows a value in percent. That is the used "real-time" for emulation. Ideally it should be a small value. Value of greater than 100% means that real-time emulation is not possible. The text "running" shows the emulator state, the other one is "TRACE/PAUSE" if Xemu/Mega65 is in tracing mode.
+
+If you plan to hack the source, you should change directory into `targets/mega65`, you can say `make` there, after some modification. The `Makefile` also supports building and running emulator in a single step for easier work, you can say `make run`, which will build the Mega65 target (if needed) then it also runs it, with debug messages enabled to file `debug.log` (however, note, that the file itself will be at the top directory of the project, not in the mega65 target's directory!).
 
 ## Using Xemu UART-monitor
 
-Still, it's in development phase, but you can try it. First, it needs Xemu compiled for UNIX, as Windows does not have standard socket interface, so it won't work. Xemu Mega65 target by default tries to open a named (UNIX domain) socket in the current directory with the name of `uart.sock`. Please note the previous chapter on `stdout` and `stderr` and redirection as well!
+This feature tries to emulate the "UART monitor" capability of a real Mega65 system.
+
+Still, it's in development phase, but you can try it. First, it needs Xemu compiled for UNIX, as Windows does not have standard socket interface, so it won't work. Xemu Mega65 target by default tries to open a named (UNIX domain) socket in the current directory with the name of `uart.sock`. Please note the chapter on `stdout` and `stderr` and redirection as well!
 
 Then you need to connect to the mentioned socket. You can try that with minicom for example:
 * `minicom -D unix#/directory/to/the/socket/uart.sock`
