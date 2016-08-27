@@ -2,6 +2,8 @@
 
 This is about Mega65, to learn more, visit this site: http://mega65.org/
 
+*Please read this page before you try to use Xemu/Mega65.*
+
 Mega65 target is a slightly modified Commodore 65 emulation. WARNING: This is NOT a full Mega65 emulation but only the minimal feature sub-set of Mega65 which is enough for some purproses, like Kickstart ROM development and debugging. Do NOT expect that it runs Mega65 specific software in general!
 
 Mega65 mode is **only** used if the emulator can load **KICKUP.M65** (case sensitive name ... at least on UNIX like machines). You should have one, placed into the rom/ directory for example (or the current directory, xemu tries different places, see emu_load_file() function in common/emutools.c about this). Without KICKUP.M65 the machine boots and functions like a C65, even C65GS I/O keying won't be supported (however this mode is not tested too much, for this, please use the c65 target instead of this one).
@@ -67,6 +69,13 @@ Github issues page: https://github.com/lgblgblgb/xemu/issues?utf8=%E2%9C%93&q=is
 
 ## Using the emulator
 
+Before the first run, you may need some files, namely:
+
+* The mentioned KICKUP.M65 and mega65.img files in `rom/` directory.
+* Commodore 65 ROM images (note: this is not needed in theory as Kickstart would load them, but currently it won't work without them, and also needed for the unfinished VIC-IV emulation to be able to **see** something on the screen ...). The most simple way to get them: change into the top level directory and say: `make roms`
+* Building the emulator in general, you need Linux or UNIX like (including OSX) machine for this. The emulator itself runs on Windows, but needs cross compiling done on Linux first to get your `exe` file! Please visit this page: [[Source]] to learn more about the compilation.
+* Another limitation of using Windows: UART monitor feature won't work (see later).
+
 **Please read the section of "Important: logging"** above! However on `stderr` you will get important information, you should watch while using a monitor connection! There are *some* hot-keys:
 
 * `F9` to exit emulator
@@ -77,7 +86,7 @@ Title of the emulator window shows a value in percent. That is the used "real-ti
 
 If you plan to hack the source, you should change directory into `targets/mega65`, you can say `make` there, after some modification. The `Makefile` also supports building and running emulator in a single step for easier work, you can say `make run`, which will build the Mega65 target (if needed) then it also runs it, with debug messages enabled to file `debug.log` (however, note, that the file itself will be at the top directory of the project, not in the mega65 target's directory!).
 
-## Using Xemu UART-monitor
+## Using Xemu/Mega65's UART-monitor
 
 This feature tries to emulate the "UART monitor" capability of a real Mega65 system.
 
