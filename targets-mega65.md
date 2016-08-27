@@ -65,7 +65,7 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 
 ## Using the emulator
 
-**Please read the section of "Important: logging" above! However on `stderr` **you will get important information, you should watch while using a monitor connection**! There are *some* hot-keys:
+**Please read the section of "Important: logging"** above! However on `stderr` you will get important information, you should watch while using a monitor connection! There are *some* hot-keys:
 
 * `F9` to exit emulator
 * `F10` initiates CPU reset, however this can be buggy, as no full Mega65 reset is done, merely the CPU stuff more
