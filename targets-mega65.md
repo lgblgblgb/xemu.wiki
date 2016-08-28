@@ -74,6 +74,7 @@ Before the first run, you may need some files, namely:
 * The mentioned KICKUP.M65 and mega65.img files in `rom/` directory.
 * Commodore 65 ROM images (note: this is not needed in theory as Kickstart would load them, but currently it won't work without them, and also needed for the unfinished VIC-IV emulation to be able to **see** something on the screen ...). The most simple way to get them: change into the top level directory and say: `make roms`
 * Building the emulator in general, you need Linux or UNIX like (including OSX) machine for this. The emulator itself runs on Windows, but needs cross compiling done on Linux first to get your `exe` file! Please visit this page: [[Source]] to learn more about the compilation.
+* You may try to donwload build version already, to learn more: [[Download]]
 * Another limitation of using Windows: UART monitor feature won't work (see later).
 
 **Please read the section of "Important: logging"** above! However on `stderr` you will get important information, you should watch while using a monitor connection! There are *some* hot-keys:
