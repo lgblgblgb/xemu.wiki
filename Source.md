@@ -1,5 +1,11 @@
 # XEMU compilation, targets/architectures organization/creation/modification
 
+## Foreword
+
+You can try to download binaries here: [[Download]]
+
+## Targets
+
 Directory `targets/` contains various targets, ie. the emulators themselves emulating the desired machines, one machine per target (and per target directory).
 
 ## Architectures
