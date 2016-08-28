@@ -1,3 +1,4 @@
+* [[Download already built binaries|Download]]
 * [[Compilation, source code organization|Source]]
 * Emulated machines ("targets" in Xemu)
  * [[Commodore 65|targets c65]]
