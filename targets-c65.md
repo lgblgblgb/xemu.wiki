@@ -1,5 +1,7 @@
 # Commodore 65 emulation of Xemu
 
+Some more "colourful" story: http://cubed-borka.blogspot.hu/2016/05/my-commodore-65-and-commodore-lcd.html
+
 C65 emulator? Yes. Or kind of (so to be clear: it's C65 not C64) ... Quite limited currently though. For me, it worked to the level for BASIC prompt, and even for typing commands, or switching to C64 mode (`GO64`), or you can try write BASIC programs (NOTE: ROM `911001.bin` seems **not to work** properly, but `910111.bin` does).
 
 ## What is emulated and what is not
