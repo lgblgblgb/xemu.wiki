@@ -8,7 +8,7 @@ Mega65 target is a slightly modified Commodore 65 emulation. WARNING: This is NO
 
 Mega65 mode is **only** used if the emulator can load **KICKUP.M65** (case sensitive name ... at least on UNIX like machines). You should have one, placed into the rom/ directory for example (or the current directory, xemu tries different places, see emu_load_file() function in common/emutools.c about this). Without KICKUP.M65 the machine boots and functions like a C65, even C65GS I/O keying won't be supported (however this mode is not tested too much, for this, please use the c65 target instead of this one).
 
-You must also provide an *image file of the SD-card for the Mega65*. The file name should be **mega65.img** with the same rules of placement as with KICKUP.M65 for sure. This is a simple image file, really. On UNIX-like system, you can even try to symlink the device node of a real SD-card reader, but be careful with the access rights, so Xemu can open it at all. Without this image Kickstart won't be able to use the emulated SD-card controller normally, of course.
+You must also provide an *image file of the SD-card for the Mega65*. The file name should be **mega65.img** with the same rules of placement as with KICKUP.M65 for sure. This is a simple image file, really. On UNIX-like system, you can even try to symlink the device node of a real SD-card reader, but be careful with the access rights, so Xemu can open it at all. Without this image Kickstart won't be able to use the emulated SD-card controller normally, of course. **Please visit the "[[Download]]" section for a working SD-card image.**
 
 In theory, there is Makefile support (in directory `rom`) for creating an SD-card image, but it's better to ignore it  for now, and provide a really working one :)
 
@@ -48,7 +48,7 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 * NOTE: currently, >1MByte MAP/linear access/etc is *NOT* supported at all (other than the special case of Hypervisor memory mapping $8000-$BFFF and the DMA hack, so Kickstart can use DMA)
 * Loading KICKUP.M65 by the emulator (if it does not work, "simple C65 mode" will be used, without any Mega65 feature)
 * Super-ugly 16 bit text mode support to be able to see "something", currently only with incrementing video/colour pointers by two, but no extra data is interpreted at all.
-* Mega65 SD-card support (still had problems, probably) only with the absolute needed features
+* Mega65 SD-card support (read only access is implemented) only with the absolute needed features
 * F011 FDC is still the same as C65 target's. It will try to access the D81 disk image file, if one is specified, and it has no connection with the SD-card stuff.
 * CPU speed is still C65's, there is **no** "Mega65-fast" mode and it would be also quite impossible with current Xemu because of performance problem (maybe with JIT-capable CPU emulation it would be?).
 
@@ -56,11 +56,10 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 
 * debug UART monitor interface support with more commands (still a valid issue, until it reaches the real Mega65)
 * debug UART monitor support should be tested with m65dbg better
-* SD card controller does not work properly, however I am not sure if its my bug, the image is bad, or whatever ...
 * There is no write support for SD-card at all
 * More VIC-IV features, starting with acceptable 16 bit text support
 * True Mega65 favour of MAP opcode support with offsets up to 28 bits, switching to linear addressing of 256Mbyte as the real Mega65 with the mapped colour RAM position, hypervisor memory, I/O in different I/O modes, etc etc
-* 28 bit load support for ZP Z indexed special opcode
+* 28 bit load support for ZP Z indexed special opcode, now only it works for STA, as it was needed for kickstart
 * 28 bit JMP/etc support?
 * Backtrace/CPU history support in case of hypervisor out-of-bound (of hypervisor memory) code execution?
 * F011 FDC implementation should use "emulated" stuff using the SD-card instead of the old C65's implementation for a discrete D81 image
@@ -72,11 +71,11 @@ Github issues page: https://github.com/lgblgblgb/xemu/issues?utf8=%E2%9C%93&q=is
 Before the first run, you may need some files, namely:
 
 * The mentioned KICKUP.M65 and mega65.img files in `rom/` directory.
-* Commodore 65 ROM images (note: this is not needed in theory as Kickstart would load them, but currently it won't work without them, and also needed for the unfinished VIC-IV emulation to be able to **see** something on the screen ...). The most simple way to get them: change into the top level directory and say: `make roms`
-* You may want to place `kickstart.list` file into `rom/` as well, so Xemu can use it for hypervisor debugging
+* Commodore 65 ROM images (note: this is not needed in theory as Kickstart would load them, but currently it won't work without them, and also needed for the unfinished VIC-IV emulation to be able to **see** something on the screen ...). The most simple way to get them: change into the top level directory and say: `make roms`.
+* You may want to place `kickstart.list` file into `rom/` as well, so Xemu can use it for hypervisor debugging (note: if you do this, and `kickstart.list` does not match with `KICKUP.M65`, it will likely cause Xemu to "panic" as the hypervisor check feature may found misaligned code execution)
 * You can review and/or modify settings in `mega65.h` before compiling
 * Building the emulator in general, you need Linux or UNIX like (including OSX) machine for this. The emulator itself runs on Windows, but needs cross compiling done on Linux first to get your `exe` file! Please visit this page: [[Source]] to learn more about the compilation.
-* You may try to donwload build version already, to learn more: [[Download]]
+* You may try to download build version already, to learn more: [[Download]]
 * Another limitation of using Windows: UART monitor feature won't work (see later).
 
 **Please read the section of "Important: logging"** above! However on `stderr` you will get important information, you should watch while using a monitor connection! There are *some* hot-keys:
