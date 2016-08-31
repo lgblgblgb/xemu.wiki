@@ -35,4 +35,5 @@ M65 "internally" (for the programmer too, if linear addressing opcodes are used,
 * $FFF0000 - $FFF0FFF - CPU far call stack (512x8 byte entries)
 * $FFF8000 - $FFFBFFF 16KB Kickstart/hypervisor ROM
  * $FFF8000  Hypervisor entry point when $D67F is written
+ * NOTE: entering hypervisor mode causes that this memory area is MAPped to the CPU addresses $8000-$BFFF
  * NOTE/FIXME: As far as I know, this memory area cannot be accessed even here at all, if CPU is not in hypervisor mode
