@@ -11,7 +11,7 @@ Directory `targets/` contains various targets, ie. the emulators themselves emul
 ## Architectures
 
 Do not confuse `targets` with the `architecture`: which is simply the OS/hardware the emulator will run on, for example `win32` for 32 bit Windows. Architecture dependent Makefile and (always included!) header files are in build/ (`Makefile.*`, but Makefile.common is the common one, not an architecture specific file) and common/ directories (`arch-sys-*.h`). Default architecture is the `native` one which assumes a UNIX-like machine with gcc. Other architectures like `win32` are cross compiled ones and also requires to build on UNIX-like machine (just the result
-will run on Windows).
+will run on Windows). **Again: even compiling Windows exe's you must do it on Linux/UNIX like machine, no native Windows compilation is supported**
 
 ### Windows warning
 
