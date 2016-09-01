@@ -13,7 +13,7 @@ M65 "internally" (for the programmer too, if linear addressing opcodes are used,
   * NOTE: there is a bit to signal if "ROM" is writeable or not
 * $0040000 - $00FFFFF - **UNUSED?**
   * NOTE: on C65 this area can be accessed (MAP'ing, DMA'ing), but there is nothing there too much (? I guess)
-  * NOTE: it would be nice to allow to have something here which can used then by "standard C65" stuffs as well, without the M65 specific linear addressing or the "extended MAP" method
+  * NOTE: it would be nice to allow to have something here which can used then by "standard C65" stuffs as well, without the M65 specific linear addressing or the "extended MAP" method, that is even usable by "only" C65 software then if run on M65
 
 **End of C65 addressing space**
 
