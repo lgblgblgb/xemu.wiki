@@ -8,7 +8,7 @@ M65 "internally" (for the programmer too, if linear addressing opcodes are used,
 * $001F800 - $001FFFF - First two 2KB of colour RAM (on C65 that's all). 1 wait state. VIC-IV can see this only for colour information, so don't try putting character sets or bitmap data there.
   * NOTE: On C65 this is the "true" colour RAM (mapped to I/O area as well)
   * NOTE: On M65, it's only the first 2K of a larger colour RAM (see at $FF80000)
-  * NOTE/FIXME: On C65 it may be possible to use this area by VIC-III for other purpose than colour RAM if you don't need colour information fetched, etc
+  * NOTE/FIXME: On C65 it may be possible to use this area by VIC-III for other purpose than colour RAM if you don't need colour information fetched, etc (it seems, that is not possible with M65 though!)
 * $0020000 - $003FFFF - 128KB C65 "ROM". Zero wait states. VIC-IV can't see this. Really a RAM! You can replace the contents.  Think of it as like fastram on an Amiga.
   * NOTE: there is a bit to signal if "ROM" is writeable or not
 * $0040000 - $00FFFFF - **UNUSED?**
