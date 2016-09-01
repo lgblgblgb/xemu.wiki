@@ -29,7 +29,10 @@ M65 "internally" (for the programmer too, if linear addressing opcodes are used,
   * FIXME: Other resources mentions "only" 32KB of colour RAM
 * $FFBF000 - $FFBFFFF : DEBUG allow writing directly to the bitplane data buffer.  Will be removed in production.
 * $FFC00A0 45GS10 slowram wait-states (write-only)
-* $FFD???? - I/O area stuffs?
+* $FFD0xxx - C64 I/O mode I/O registers (can be seen as $DXXX if mapped, and if VIC-2 I/O mode is used)
+* $FFD1xxx - C65 I/O mode I/O registers ( -- "" -- )
+* $FFD2xxx - **UNUSED?** - that is maybe invalid I/O mode
+* $FFD3xxx - MEGA65 I/O mode I/O registers ( -- "" -- )
 * $FFDE800 - $FFDEFFF Ethernet RX buffer (read only)
 * $FFDE800 - $FFDEFFF Ethernet TX buffer (write only)
   * NOTE: shared for RX/TX as RX is read-only and TX is write-only
