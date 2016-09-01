@@ -25,10 +25,11 @@ M65 "internally" (for the programmer too, if linear addressing opcodes are used,
 * $FF80000 - $FF8FFFF - 64KB colour RAM. 1 wait state. VIC-IV can see this only for colour information.
   * NOTE: the first 2K of this area is also mapped (for C65) to $001F800 - $001FFFF
   * NOTE: the first 1K is also mapped (for C64) to the usual I/O area place
-  * NOTE: the second 1K is also mapped to the "usual" I/O space optionally (on C65) "covering" even the CIAs then
+  * NOTE: the second 1K is also mapped to the "usual" I/O space optionally (on C65) "covering" even the CIAs then (giving 2K of colour RAM from $D800 in the I/O space)
   * FIXME: Other resources mentions "only" 32KB of colour RAM
 * $FFBF000 - $FFBFFFF : DEBUG allow writing directly to the bitplane data buffer.  Will be removed in production.
 * $FFC00A0 45GS10 slowram wait-states (write-only)
+* $FFD???? - I/O area stuffs?
 * $FFDE800 - $FFDEFFF Ethernet RX buffer (read only)
 * $FFDE800 - $FFDEFFF Ethernet TX buffer (write only)
   * NOTE: shared for RX/TX as RX is read-only and TX is write-only
