@@ -1,4 +1,4 @@
-M65 "internally" (for the programmer too, if linear addressing opcodes are used, or DMA, etc) uses 28 bit addresses (that is, 256MB of address space). C65 uses 20 bits (1MB of address space), the first 1Mbyte of these areas have the same meaning. The CPU itself (without the "linear addressing trick") can see only 64Kbyte of memory using 16 bit addresses, which is composed of using the MAP opcode, VIC-3 register $30 "mapping bits" and the state of the "C64-style CPU port". The purpose of this page would be to document the exact memory map without too much details (not here at least) on the actual I/O space layout etc. The rule: 256MB must be covered with information exactly :-D
+M65 "internally" (for the programmer too, if linear addressing opcodes are used, DMA, or MAP'ed) uses 28 bit addresses (that is, 256MB of address space). C65 uses 20 bits (1MB of address space), the first 1Mbyte of these areas have the same meaning. The CPU itself (without the "linear addressing trick") can see only 64Kbyte of memory using 16 bit addresses, which content is composed of different memory regions for real, using the MAP opcode, VIC-3 (well, VIC-4) register $30 "mapping bits" and the state of the "C64-style CPU port". The purpose of this page would be to document the exact memory map without too much details (not here at least) on the actual I/O space layout etc. The rule: 256MB must be covered with information exactly :-D
 
 * $0000000 - $0000001 - Same as $00/$01 on C64 (CPU port)
   * FIXME: can DMA access these for reading/writing, or only the CPU (it's interesting question for writing at least)?
@@ -29,10 +29,11 @@ M65 "internally" (for the programmer too, if linear addressing opcodes are used,
   * FIXME: Other resources mentions "only" 32KB of colour RAM
 * $FFBF000 - $FFBFFFF : DEBUG allow writing directly to the bitplane data buffer.  Will be removed in production.
 * $FFC00A0 45GS10 slowram wait-states (write-only)
-* $FFD0xxx - C64 I/O mode I/O registers (can be seen as $DXXX if mapped, and if VIC-2 I/O mode is used)
-* $FFD1xxx - C65 I/O mode I/O registers ( -- "" -- )
+* $FFD0xxx - I/O area for C64 I/O mode
+* $FFD1xxx - I/O area for C65 I/O mode
 * $FFD2xxx - **UNUSED?** - that is maybe invalid I/O mode
-* $FFD3xxx - MEGA65 I/O mode I/O registers ( -- "" -- )
+* $FFD3xxx - I/O area for M65 I/O mode
+  * NOTE: these areas actually the "classic" I/O areas, can be found on C64 too at $D000. Based on the actual I/O mode, and if enabled at all, the "right" one can be seen by the CPU at $D000, as it is the case with C64 (and C65) too
 * $FFDE800 - $FFDEFFF Ethernet RX buffer (read only)
 * $FFDE800 - $FFDEFFF Ethernet TX buffer (write only)
   * NOTE: shared for RX/TX as RX is read-only and TX is write-only
