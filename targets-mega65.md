@@ -4,7 +4,7 @@ This is about Mega65, to learn more, visit this site: http://mega65.org/
 
 *Please read this page before you try to use Xemu/Mega65.*
 
-Mega65 target is a slightly modified Commodore 65 emulation. WARNING: This is NOT a full Mega65 emulation but only the minimal feature sub-set of Mega65 which is enough for some purproses, like Kickstart ROM development and debugging. Do NOT expect that it runs Mega65 specific software in general!
+Mega65 target is a slightly modified Commodore 65 emulation. WARNING: This is NOT a full Mega65 emulation but only the minimal feature sub-set of Mega65 which is enough for some purproses, like Kickstart ROM development and debugging. Do NOT expect that it runs Mega65 specific software in general (at least *not yet* ...)!
 
 Mega65 mode is **only** used if the emulator can load **KICKUP.M65** (case sensitive name ... at least on UNIX like machines). You should have one, placed into the rom/ directory for example (or the current directory, xemu tries different places, see emu_load_file() function in common/emutools.c about this). Without KICKUP.M65 the machine boots and functions like a C65, even C65GS I/O keying won't be supported (however this mode is not tested too much, for this, please use the c65 target instead of this one).
 
@@ -44,8 +44,13 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 
 * $D02F keying support for Mega65 mode
 * Some Mega65 specific I/O support
-* Hypervisor MAP mode, limited load/save machine state (not all stuffs!)
-* NOTE: currently, >1MByte MAP/linear access/etc is *NOT* supported at all (other than the special case of Hypervisor memory mapping $8000-$BFFF and the DMA hack, so Kickstart can use DMA)
+* Hypervisor MAP mode, load/save machine state, hypervisor trapping
+* Custom built-in font for initial kickstart, taken from M65's VHDL
+* M65's kickstart can:
+  * "boot" into C65 mode (including the loading of C65 ROMs, it's done by kickstart!)
+  * upgrade itself from SD-card
+  * hypervisor traps should work, but there are problems with disk chooser now
+* Internal 28 bit address bus implementation, with M65 specific extra MAP support (DMAgic should also work)
 * Loading KICKUP.M65 by the emulator (if it does not work, "simple C65 mode" will be used, without any Mega65 feature)
 * Super-ugly 16 bit text mode support to be able to see "something", currently only with incrementing video/colour pointers by two, but no extra data is interpreted at all.
 * Mega65 SD-card support (read only access is implemented) only with the absolute needed features
@@ -58,11 +63,10 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 * debug UART monitor support should be tested with m65dbg better
 * There is no write support for SD-card at all
 * More VIC-IV features, starting with acceptable 16 bit text support
-* True Mega65 favour of MAP opcode support with offsets up to 28 bits, switching to linear addressing of 256Mbyte as the real Mega65 with the mapped colour RAM position, hypervisor memory, I/O in different I/O modes, etc etc
-* 28 bit load support for ZP Z indexed special opcode, now only it works for STA, as it was needed for kickstart
-* 28 bit JMP/etc support?
+* 28 bit JMP/etc support? ie "far jmp" stuff
 * Backtrace/CPU history support in case of hypervisor out-of-bound (of hypervisor memory) code execution?
 * F011 FDC implementation should use "emulated" stuff using the SD-card instead of the old C65's implementation for a discrete D81 image
+* Try to push speed up, I am not sure if 48MHz is possible at all without a brutal PC running the emulator on. Probably many parts of the emulation can be made much faster, but it's questionable if it's enough ... We will see.
 
 Github issues page: https://github.com/lgblgblgb/xemu/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20Mega65%20in%3Atitle
 
@@ -71,7 +75,7 @@ Github issues page: https://github.com/lgblgblgb/xemu/issues?utf8=%E2%9C%93&q=is
 Before the first run, you may need some files, namely:
 
 * The mentioned KICKUP.M65 and mega65.img files in `rom/` directory.
-* Commodore 65 ROM images (note: this is not needed in theory as Kickstart would load them, but currently it won't work without them, and also needed for the unfinished VIC-IV emulation to be able to **see** something on the screen ...). The most simple way to get them: change into the top level directory and say: `make roms`.
+* Commodore 65 ROM image is **not needed**, since kickstart will load it from the - emulated - SD-card as with a real Mega65! It also proves that emulation and card image is OK, that kickstart is able to provide you a working C65-like machine after a while.
 * You may want to place `kickstart.list` file into `rom/` as well, so Xemu can use it for hypervisor debugging (note: if you do this, and `kickstart.list` does not match with `KICKUP.M65`, it will likely cause Xemu to "panic" as the hypervisor check feature may found misaligned code execution)
 * You can review and/or modify settings in `mega65.h` before compiling
 * Building the emulator in general, you need Linux or UNIX like (including OSX) machine for this. The emulator itself runs on Windows, but needs cross compiling done on Linux first to get your `exe` file! Please visit this page: [[Source]] to learn more about the compilation.
