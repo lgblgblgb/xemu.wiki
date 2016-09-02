@@ -15,3 +15,4 @@ Note, that Win32/Win64/OSX builds are done on Travis, and I can't even test them
   * Note: this image won't work with a real M65, the included BIT-stream file is just a zero sized stub
 * Commodore-65 system ROM (also for Mega65): http://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c65/910111.bin
   * Note: you need to rename it as `c65-system.rom` for Xemu (for Mega65 **on the SD-card** different name is needed)
+  * Note: for Mega65, you need to have that file with different name on the - emulated - SD-card!!
