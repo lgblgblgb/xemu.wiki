@@ -4,6 +4,8 @@ This is about Mega65, to learn more, visit this site: http://mega65.org/
 
 *Please read this page before you try to use Xemu/Mega65.*
 
+**[[M65 project status]]** - **[[M65 C65 emulator differences explained]]**
+
 Mega65 target is a slightly modified Commodore 65 emulation. WARNING: This is NOT a full Mega65 emulation but only the minimal feature sub-set of Mega65 which is enough for some purproses, like Kickstart ROM development and debugging. Do NOT expect that it runs Mega65 specific software in general (at least *not yet* ...)!
 
 Mega65 mode is **only** used if the emulator can load **KICKUP.M65** (case sensitive name ... at least on UNIX like machines). You should have one, placed into the rom/ directory for example (or the current directory, xemu tries different places, see emu_load_file() function in common/emutools.c about this). Without KICKUP.M65 the machine boots and functions like a C65, even C65GS I/O keying won't be supported (however this mode is not tested too much, for this, please use the c65 target instead of this one).
