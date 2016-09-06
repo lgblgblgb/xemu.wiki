@@ -70,7 +70,7 @@ Mega65 target is basically similar (was forked from) my Commodore 65 emulator, h
 * F011 FDC implementation should use "emulated" stuff using the SD-card instead of the old C65's implementation for a discrete D81 image
 * Try to push speed up, I am not sure if 48MHz is possible at all without a brutal PC running the emulator on. Probably many parts of the emulation can be made much faster, but it's questionable if it's enough ... We will see.
 
-Github issues page: https://github.com/lgblgblgb/xemu/issues?q=is%3Aissue+label%3AMEGA65+is%3Aopen
+**[Github issues page](https://github.com/lgblgblgb/xemu/issues?q=is%3Aissue+label%3AMEGA65+is%3Aopen)**
 
 ## Using the emulator
 
