@@ -34,7 +34,7 @@ And again, the buffer with the CPU pointer is read as-is. What I mean here: if y
 
 FDC pointer itself "on long term" is zero. Why? Because FDC can read a physical block or write which is always 512 bytes long, thus the size of buffer exactly. Of course, in the real world, while reading or writing (RDREQ/WTREQ is high) that is incrementing, but at the end, it will be zero again. It's not the case with the CPU pointer, as you can read/write reg 7 as many times as you want.
 
-Note, that these two pointers are "virtual", in the manner, that you can't query or set them directly (well, the $01 command can reset both of them to zero, at least). The relation of these two pointers can be monitored though with inspecting the EQ bit.
+Note, that these two pointers are "virtual", in the manner, that you can't query or set them directly (well, the $01 command can reset both of them to zero, at least, also the SWAP bit may able to manipulate the MSB of the CPU pointer?). The relation of these two pointers can be monitored though with inspecting the EQ bit.
 
 Please note, that these "facts" are my ideas as well included, not so much "real facts". Again, a test program should be written for a real C65 to check these!
 
