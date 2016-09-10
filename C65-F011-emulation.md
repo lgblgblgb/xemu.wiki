@@ -20,6 +20,16 @@ About the SWAP bit: so it seems, SWAP bit was introduced later and even earlier 
 
 Still missing but seems DOS does not care too much: RUN bit, WGATE bit. And the ability that F011 can generate an IRQ.
 
+## Important things about the buffer
+
+For me, it seems, FDC allows basically free access to the 512 bytes buffer. That is, you can read/write it via register 7 without *any* disk operations as well, even for using your own custom RAM storage :-) EQ bit only gives you the "hint" to be able to remain in sync with buffer usage of the FDC itself, but nothing keeps you away to simply ignore what EQ bit or anything other means! However that surely means if you are not careful with EQ bit (with using it in a C65 software, or by emulating it well enough in case of an emulator) it will cause data corruption or something very odd, as FDC also reads/writes the buffer! EQ is meant to provide the ability for the user program to know, that you are at the "limit" where FDC doesn't referred data yet (ie if you would read/write buffer via reg 7, it would cause to overwrite a byte which is not yet written to the disk, or in case of read, you would read buffer which is not read from the disk by FDC to the buffer yet, that is, it would be invalid! Invalid yes, but you can READ the buffer, just the content will be not so sane, but the old byte in the buffer at that position!)
+
+Also, it seems EQ is always cleared at the beginning of disk operations. Even that it means, the two pointers are equal to set EQ bit rule is not universal. Moreover, I am **REALY NOT SURE** if EQ bit set/reset is done by FDC _only_ if CPU pointer is incremented, or by the FDC pointer change as well. This is very important in fact. Imagine, that you issued a disk block read command but your program is slow (that is the case with my emulator, since it reads one block with no emulated CPU time elapsed, that is, everything is slow compared to this speed). FDC happily read 512 bytes, thus FDC pointer wrapped to 0. However you haven't read anything (assume CPU pointer was zero before the operation) and it's still zero. Eg EQ should be set. What can be interpreted by the software that buffer is empty, but in fact buffer is **FULL NOW**. This is even documented (c65manual.txt):
+
+"_Buffered  operations  can be monitored by reading status register A.  The  DRQ  and  EQ bits indicate the immediate status of the buffer pointers.  During any operation,  the EQ bit, when set, indicates that both  the  disk  and  CPU  buffer  pointers  are  pointing to the same location. **This can mean that the buffer is full or empty**, depending on what  operation  is,  or will be performed.  The DRQ bit set indicates that  the disk was last to access the buffer, and clear indicates that CPU was last to access the buffer._"
+
+However still, according to my tests in emulator C65 DOS hangs waiting for EQ, if set EQ signalling that 512 bytes is read, so the reason of EQ is because being full, but DOS thinks it's empty. It's possible that the confusion in **my case** is given by the fact, that I do things in "one step" otherwise DOS would notice that there is one byte to read, then another etc, etc, but with my _current_ emulation it would face with full filled buffer already. Again, with my current implementation which does not sets EQ in case of FDC pointer change (only CPU pointer change) seems to solve the problem. Again, these things should be tested on a real C65 with some test cases and checking EQ bit then ...
+
 ## Example
 
 Some ugly C example (not mentioning the other parts of F011 emulation though!). Note, that it's a draft written by me _here_, my emulation does not do this way exactly, but it's maybe more clear to show this way as an exmple:
@@ -62,8 +72,7 @@ Some ugly C example (not mentioning the other parts of F011 emulation though!). 
         // Note about the LOST bit in the previous functions
         cache[cache_p_fdc] = data;
         cache_p_fdc = (cache_p_fdc + 1) & 511;
-        // NOTE: it's not tested by me, if FDC pointer change modified EQ bit as well, I guess *it DOES*
-        // however, as my emulator does "disk-op" in one step, I don't need this too much!
+        // NOTE: it's not tested by me, if FDC pointer change modified EQ bit as well
     }
     // FDC: Reading disk buffer (that is, FDC _writes_ disk, using one byte from buffer)
     static unsigned char fdc_read_buffer_by_fdc ( void )
@@ -73,8 +82,7 @@ Some ugly C example (not mentioning the other parts of F011 emulation though!). 
         // Note about the LOST bit in the previous functions
         data = cache[cache_p_fdc];
         cache_p_fdc = (cache_p_fdc + 1) & 511;
-        // NOTE: it's not tested by me, if FDC pointer change modified EQ bit as well, I guess *it DOES*
-        // however, as my emulator does "disk-op" in one step, I don't need this too much!
+        // NOTE: it's not tested by me, if FDC pointer change modified EQ bit as well
         return data;
     }
     // Used with $01 FDC command. Note; it seems NO OTHER cases the pointers needs to be reset by "hand"!!!!
