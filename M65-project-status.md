@@ -28,3 +28,5 @@ VIC-4 16 bit text mode|**TODO**|Currently only a hack exists to "skip" every sec
 VIC-4 advanced sprites|**TODO**|
 FDC F011 emulation|**TODO**|Write access also problematic on the real M65 currently!
 Ethernet|**TODO**|
+F011 read|**HACKY**|Only the C65 emulator does yet, no SWAP bit (do we really need this?)
+F011 **write**|**HACKY**|Only the C65 emulator, more tests needed as well to see if it's correct (no D81 corruption)
