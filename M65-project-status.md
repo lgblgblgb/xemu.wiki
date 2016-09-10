@@ -26,10 +26,9 @@ VIC-2 features|**INCOMPLETE**|No MCM, ECM modes, address mapping of 16K VIC bank
 VIC-3 bitplane modes|**INCOMPLETE**|Supported (320*200/256 colour mode works with 8 bitplanes), however interlacing etc is not supported, Sprites+bitplane modes are totally untested, bitplane mode with hardware attributes is not supported
 VIC-4 16 bit text mode|**TODO**|Currently only a hack exists to "skip" every second bytes
 VIC-4 advanced sprites|**TODO**|
-FDC F011 emulation|**TODO**|Write access also problematic on the real M65 currently!
 Ethernet|**TODO**|
 D81 mounting|**TODO**|
 SD card read access|**DONE**|
 SD card write access|**TODO**|
 F011 read|**HACKY**|Only the C65 emulator does yet, no SWAP bit (do we really need this?)
-F011 **write**|**HACKY**|Only the C65 emulator, more tests needed as well to see if it's correct (no D81 corruption)
+F011 **write**|**HACKY**|Only the C65 emulator, more tests needed as well to see if it's correct (no D81 corruption). Currently even real M65 has problems with this, my work on C65 seems to be about working!
