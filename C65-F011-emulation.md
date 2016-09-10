@@ -30,6 +30,10 @@ Also, it seems EQ is always cleared at the beginning of disk operations. Even th
 
 However still, according to my tests in emulator C65 DOS hangs waiting for EQ, if set EQ signalling that 512 bytes is read, so the reason of EQ is because being full, but DOS thinks it's empty. It's possible that the confusion in **my case** is given by the fact, that I do things in "one step" otherwise DOS would notice that there is one byte to read, then another etc, etc, but with my _current_ emulation it would face with full filled buffer already. Again, with my current implementation which does not sets EQ in case of FDC pointer change (only CPU pointer change) seems to solve the problem. Again, these things should be tested on a real C65 with some test cases and checking EQ bit then ...
 
+And again, the buffer with the CPU pointer is read as-is. What I mean here: if you make read a block by FDC then read a single byte from the buffer (read reg 7), then you make FDC to read another block into the buffer from the disk, another read from the buffer (reg 7) will access the buffer at position 1 and not zero, so you will read actually the **second** byte of the latter block read operation! That is, either you need to read the full buffer (512 bytes) after a block read FDC command to have CPU buffer pointer zero, or you need to utilize the buffer pointer reset command ($01). It seems C65 DOS often use this command, btw, as I've written before too.
+
+Please note, that these "facts" are my ideas as well included, not so much "real facts". Again, a test program should be written for a real C65 to check these!
+
 ## Example
 
 Some ugly C example (not mentioning the other parts of F011 emulation though!). Note, that it's a draft written by me _here_, my emulation does not do this way exactly, but it's maybe more clear to show this way as an exmple:
