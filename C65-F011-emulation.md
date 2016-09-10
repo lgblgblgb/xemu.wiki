@@ -19,3 +19,61 @@ About the PROT bit: as I have some experience with WD177x emulation, I thought i
 About the SWAP bit: so it seems, SWAP bit was introduced later and even earlier DOS versions didn't use it (also not by the currently used one by M65 project?). In theory - I think - it was designed to overcome the complexity of the "256 bytes dummy read" that is to bridge the logical/physical sector size differences in case of an operation meant to be an odd numbered logical sector. I'm not sure what it does exactly. The documentation states that it exchanges the buffer "halves" to be seen as the CPU. But how? Maybe just the 8th bit is inverted in the CPU buffer pointer in one step? So if you had CPU pointer for position #0 it becomes position #256, thus you can access the second half without needing the "dummy read" trick to "jump over" the lower half of the physical sector and being positioned at the second in the buffer cache. It can be tested on a real C65 (which I don't have) ie, $01 command to reset buffer pointer than fill (writing reg 7) the buffer with some bytes, then again $01 to reset pointers and try to use SWAP bit, and see, what is reading buffer (reg 7 again) will read ... Etc, so in theory it's possible to write some test program that can be used on a real C65 to figure things out (even some corner cases of the EQ bit etc). Though since I don't have C65, I could only see what DOS does by the DOS disassembly, and then trying to "mimic" the hardware in Xemu, and watching if at least **that** works :) However this does not cover some inner things DOS doesn't use anyway. It's a good question if **it worth to emulate F011 at all at a very precise level or C65 DOS compatibility is enough, specially because it seems even F011 has several versions, with/without SWAP bit, and maybe other chip revisions as well?**
 
 Still missing but seems DOS does not care too much: RUN bit, WGATE bit. And the ability that F011 can generate an IRQ.
+
+## Example
+
+Some ugly C example (not mentioning the other parts of F011 emulation though!). Note, that it's a draft written by me _here_, my emulation does not do this way exactly, but it's maybe more clear to show this way as an exmple:
+
+    static unsigned char cache[512];  // the 512 bytes long buffer cache used _internally_ by F011
+    static int cache_p_cpu = 0; // the "CPU pointer", NEVER sets to zero by "hand", ONLY in case of a $01 command!
+    static int cache_p_fdc = 0; // the "FDC pointer", NEVER sets to zero by "hand", ONLY in case of a $01 command!
+    static unsigned char status_a;  // FDC status-A register
+    static unsigned char status_b;  // FDC status-B register
+    // CPU: Writing disk buffer (that is, writing FDC register 7)
+    static void fdc_write_buffer_by_cpu ( unsigned char data )
+    {
+        status_a &= ~64;  // Clears DRQ
+        // Additional code here maybe: check if EQ was set already, if so, set LOST here!
+        cache[cache_p_cpu] = data;
+        cache_p_cpu = (cache_p_cpu + 1) & 511;
+        if (cache_p_cpu == cache_p_fdc)
+            status_a |=  32; // sets EQ
+        else
+            status_a &= ~32; // resets EQ
+    }
+    // CPU: Reading disk buffer (that is, reading FDC register 7)
+    static unsigned char fdc_read_buffer_by_cpu ( void )
+    {
+        unsigned char data;
+        status_a &= ~64; // Clears DRQ
+        // Additional code here maybe: check if EQ was set already, if so, set LOST here!
+        data = cache[cache_p_cpu];
+        cache_p_cpu = (cache_p_cpu + 1) & 511;
+        if (cache_p_cpu == cache_p_fdc)
+            status_a |=  32;  // sets EQ
+        else
+            status_a &= ~32;  // resets EQ
+        return data;
+    }
+    // FDC: Writing disk buffer (that is, FDC _reads_ disk, and fills buffer)
+    static void fdc_write_buffer_by_fdc ( unsigned char data )
+    {
+        status_a |= 64; // Sets DRQ
+        // Note about the LOST bit in the previous functions
+        cache[cache_p_fdc] = data;
+        cache_p_fdc = (cache_p_fdc + 1) & 511;
+        // NOTE: it's not tested by me, if FDC pointer change modified EQ bit as well, I guess *it DOES*
+        // however, as my emulator does "disk-op" in one step, I don't need this too much!
+    }
+    // FDC: Reading disk buffer (that is, FDC _writes_ disk, using one byte from buffer)
+    static unsigned char fdc_read_buffer_by_fdc ( void )
+    {
+        unsigned char data;
+        status_a |= 64;  // Sets DRQ
+        // Note about the LOST bit in the previous functions
+        data = cache[cache_p_fdc];
+        cache_p_fdc = (cache_p_fdc + 1) & 511;
+        // NOTE: it's not tested by me, if FDC pointer change modified EQ bit as well, I guess *it DOES*
+        // however, as my emulator does "disk-op" in one step, I don't need this too much!
+        return data;
+    }
