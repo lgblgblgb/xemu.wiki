@@ -77,3 +77,9 @@ Some ugly C example (not mentioning the other parts of F011 emulation though!). 
         // however, as my emulator does "disk-op" in one step, I don't need this too much!
         return data;
     }
+    // Used with $01 FDC command. Note; it seems NO OTHER cases the pointers needs to be reset by "hand"!!!!
+    static void fdc_execute_reset_pointer_command ( void )
+    {
+        cache_p_fdc = 0;
+        cache_p_cpu = 0;
+    }
