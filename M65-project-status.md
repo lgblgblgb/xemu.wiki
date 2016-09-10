@@ -13,6 +13,7 @@ C65 VIC-3 $30 ROM mapping | **DONE**
 M65 hypervisor memory mapping | **DONE** | Hypervisor memory can be only accessed in hypervisor mode even with flat 32 addressing
 M65 hypervisor state save/restore | **ALMOST DONE?** | Should be tested, maybe not fully complete!
 M65 hypervisor trapping | **MAYBE DONE** | Checking for all possibilities should be done!
+M65 boot test (original SD image)| **PASSING** | Though some minor issues with charrom load
 M65 internal 28-bit linear addresses | **DONE**
 I/O mapping|**INCOMPLETE**|No distinct areas in MB=$FF for different I/O modes
 Slow RAM area|**UNKNOWN**|I have not enough information how "ROM/RAM shadowing" works exactly, the current implementation **seems** allow kickstart to load C65 ROM by itself, and boot into C65 mode though
