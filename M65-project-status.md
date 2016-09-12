@@ -1,4 +1,6 @@
 **[Github issues page](https://github.com/lgblgblgb/xemu/issues?q=is%3Aissue+label%3AMEGA65+is%3Aopen)**
+**---**
+**[[M65 project log]]**
 
 Feature    | Status | Comments
 -----------|--------|----------
