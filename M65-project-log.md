@@ -4,7 +4,7 @@ This "diary" is more like a "blog" about my M65 related works/tasks (_not only t
 
 ## 2016/Sep/13-16
 
-Two long "bug hunting adventures" in kickstart code:
+Two long "bug hunting adventures" in kickstart code (with actually three results ...):
 
 * FAT32 EOC problem (FAT compatibility issue)
 * FAT32 directory read, end of directory marker (performance)
