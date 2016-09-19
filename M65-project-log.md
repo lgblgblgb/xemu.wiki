@@ -2,6 +2,14 @@ Somewhat more sane place on the status of planned/existing features of M65 emula
 
 This "diary" is more like a "blog" about my M65 related works/tasks (_not only the emulation!_) in a quite confusing manner :)
 
+## 2016/Sep/13-16
+
+Two long "bug hunting adventures" in kickstart code:
+
+* FAT32 EOC problem (FAT compatibility issue)
+* FAT32 directory read, end of directory marker (performance)
+* KS crash if no MEGA65.D81 (KS bug)
+
 ## 2016/Sep/12
 
 3) Writing is OK in C65 (with swap bit too!), however unknown problems on M65 (kinda odd, as the F011 emulation core is the really same ...)
