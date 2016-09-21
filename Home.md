@@ -16,3 +16,4 @@
  * [[M65 C65 emulator differences explained]]
  * [[M65 project status]]
  * [[M65 memory map|Mega65 memory map]]
+ * [[M65's VIC-IV: trying to collect information here|VIC-IV]]
