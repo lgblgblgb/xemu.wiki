@@ -19,9 +19,9 @@ M65 "internally" (for the programmer too, if linear addressing opcodes are used,
 
 * $0100000 - $7FFFFFF - **UNUSED?**
 * $8000000 - $FEFFFFF - "Slow RAM", 127MB of DDR RAM, well it will be when I get the DDR controller working. VIC-IV can't see this. yet.
-* $FF00800
 * $FF7Exxx VIC-IV CHARROM write area
-  * FIXME: I am not sure what it is good for exactly ...
+  * This is a "WOM" (Write-Only memory) like entity, you can write, but can't read (VIC-IV can read, not the CPU)
+  * It's the place what VIC-IV reads for real when VIC-II (and III) would read the "character ROM" (and not RAM)
 * $FF80000 - $FF8FFFF - 64KB colour RAM. 1 wait state. VIC-IV can see this only for colour information.
   * NOTE: the first 2K of this area is also mapped (for C65) to $001F800 - $001FFFF
   * NOTE: the first 1K is also mapped (for C64) to the usual I/O area place
