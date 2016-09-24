@@ -24,14 +24,14 @@ CIA speed/clock|**UNKNOWN**|Not enough information what clock "CIA" (actually pa
 CIA emulation|**PRIMITIVE**|Only sufficient for IRQ generation (primarily for C64 mode) and KBD scan, NMI is totally missing for example 
 DMAgic|**PARTLY DONE**|Supports for M65 full memory map. MIX/SWAP special operations can be wrong! No emulator control over long DMA operation. Unknown, if DMA operation can be "paused" in case of IRQ/NMI/possible hypervisor trap. May afffect the C65 emulator as well.
 SID/audio|**INCOMPLETE**|SIDs are emulated with the `webSID` project code base, but sync is totally wrong, so the result is kinda of well ... "interesting"
-Generic VIC features|**INCOMPLETE**|Frame-based emulation, no border is emulated, max of 200 lines, max of 640 pixels per scanlines
+Generic VIC features|**INCOMPLETE**|Frame-based emulation, no border is emulated, max of 200 lines, max of 640 pixels per scanlines. Ugly hack for "raster bars" can be seen somewhat with background colour buffer stored
 VIC-2 features|**INCOMPLETE**|No MCM, ECM modes, address mapping of 16K VIC bank is incomplete (the "also ROM" banks)
 VIC-3 bitplane modes|**INCOMPLETE**|Supported (320*200/256 colour mode works with 8 bitplanes), however interlacing etc is not supported, Sprites+bitplane modes are totally untested, bitplane mode with hardware attributes is not supported
-VIC-4 16 bit text mode|**TODO**|Currently only a hack exists to "skip" every second bytes
+VIC-4 16 bit text mode|**TODO**|Merely enough to show boot logo and KS screen
 VIC-4 advanced sprites|**TODO**|
 Ethernet|**TODO**|Hard to do, or must be done in an OS-specific way, maybe Windows cannot be supported (by me ...)
 D81 mounting|**DONE/TESTING**|
-SD card read access|**DONE**|
+SD card read access|**DONE**|However no BUSY-state, it's "ready" with no emulated CPU time passed
 SD card write access|**TODO**|
 F011 read|**WORKS/TESTING**|
 F011 **write**|**PROBLEMS**|C65 emulator works, M65 doesn't so much. However the real M65 has issues here as well.
