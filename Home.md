@@ -6,6 +6,7 @@
 
 * [[Download already built binaries|Download]]
 * [[Compilation, source code organization|Source]]
+* [[General usage]]
 * Emulated machines ("targets" in Xemu)
  * [[Commodore 65|targets c65]]
  * [[Commodore LCD|targets clcd]]
