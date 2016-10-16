@@ -11,11 +11,17 @@ Directory `targets/` contains various targets, ie. the emulators themselves emul
 ## Architectures
 
 Do not confuse `targets` with the `architecture`: which is simply the OS/hardware the emulator will run on, for example `win32` for 32 bit Windows. Architecture dependent Makefile and (always included!) header files are in build/ (`Makefile.*`, but Makefile.common is the common one, not an architecture specific file) and common/ directories (`arch-sys-*.h`). Default architecture is the `native` one which assumes a UNIX-like machine with gcc. Other architectures like `win32` are cross compiled ones and also requires to build on UNIX-like machine (just the result
-will run on Windows). **Again: even compiling Windows exe's you must do it on Linux/UNIX like machine, no native Windows compilation is supported**
+will run on Windows).
 
 ### Windows warning
 
-Please note, that I don't have (really!) Windows at home or at my workplace. So I can only test with `wine`, not so much serious testing/work behind the Windows architectures, but "it should work" at least.
+Please note, that I don't have (really!) Windows at home or at my workplace. So I can only test with `wine`, not so much serious testing/work behind the Windows architectures, but "it should work" at least. **Again: even compiling Windows exe's you must do it on Linux/UNIX like machine, no native Windows compilation is supported** (comment: it seems Microsoft released "Linux on Windows" which basically makes possible to run Ubuntu Linux userland on top of Windows 10 kernel ... I can't say too much on this, maybe you can try to compile using that, but don't forget that it uses an older Ubuntu, lacks of SDL 2.0.4 by default - as far as I can say, since I never had Windows, I can't try).
+
+### Let's compile for the web?!
+
+The is an experimental architecture in Xemu now named as "html". It uses emscripten compiler to compile into html/javascript, so the result can be used in a web browser. However since it's more than non-trivial currently, I can't give detailed instructions, and needs code edition as well (currently). However this is a quick and dirty demo, how it behaves (note: you need decent browser, with JS/html5 features, IE may not work for example):
+
+http://c65.lgb.hu/web-xemu/xc65.html
 
 ## Compilation
 
