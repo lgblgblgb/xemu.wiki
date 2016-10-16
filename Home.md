@@ -5,6 +5,7 @@
 [![Download](https://api.bintray.com/packages/lgblgblgb/generic/xemu/images/download.svg)](https://bintray.com/lgblgblgb/generic/xemu/_latestVersion)
 
 * [[Download already built binaries|Download]]
+* [[On-line demo, C65 emulator in your browser!|On line demo]]
 * [[Compilation, source code organization|Source]]
 * [[General usage]]
 * Emulated machines ("targets" in Xemu)
