@@ -1,3 +1,5 @@
+**Note**: this is the old README file, quite outdated, you should not use it any more. Instead, refer the index page here: https://github.com/lgblgblgb/xemu/wiki
+
 # X-Emulators
 
 [![Gitter](https://badges.gitter.im/lgblgblgb/xemu.svg)](https://gitter.im/lgblgblgb/xemu?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
