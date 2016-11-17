@@ -21,20 +21,31 @@ Header offs | Size | Field | Comments
 +12 | BE32 | block-flags | block flags, currently all bits should be zero (in the future bit-0 will signal compressed block payload. loader must refuse block/file with unknown bits (to it) set to '1'
 +16 | BE32 | block-version | version of the block data payload interpretation (not the framing) for the given block!
 +20 | BE32 | header-size | size of the header of the current block
-+24 | BE32 | data-size | size of the data payload of the current block
-+28 | ? bytes | block-identify | the identify of the block as ASCII string, without NUL terminator. Its size is calculated with subtracting the fixed size part of the header from the header-size field. This field identifies the purpose of the block.
++24 | ? bytes | block-identify | the identify of the block as ASCII string, without NUL terminator. Its size is calculated with subtracting the fixed size part of the header from the header-size field. This field identifies the purpose of the block.
 
-After the header, data payload follows, in size specified by "data-size" in the header (can be zero, if the block type allows it). The interpretation of data payload is the task of the emulator which uses the given block type, which is identified by the "block-identify" **and** "block-version" fields together. Usually it's expected, that a given block has some well defined (or calculateable, etc) "data-size".
+## Data part of blocks, sub-blocks
+
+After the header, each blocks has the data part. Every block has it, though it's possible that the block effectively does not carry any information in its data part. The theory is the following:
+
+Data part of blocks are divided into primitive sub-blocks. Each sub block has a single BE32 "header" defining the size of the sub-block, excluding the BE32 itself. The data part of the block must be end with a BE32 with value of the zero. That is, a block with no data payload at all has a single BE32 with zero value after the block header itself as the block data. The sub-block data structure is up to the given block-type (it's also possible that the handler uses internal header like info - not handled by the core snapshot parser - for the given sub-block).
+
+The purpose of sub-blocks can be to encode state of more, similar emulated hardware elements, like two CIAs in the C64. Other example: memory content of different part of the system memory map. This would require multiple blocks, but with this solution, you only need one block, with multiple sub-blocks though.
 
 ## Block of Ident
 
-There is one strict format level rule though: the first block must be the `Ident block`, to help the emulator to decide if it is its format or not. This block has - of course - the standard block header, with block-identify field with the value of `Ident` (non-NUL terminated ASCII values). The current block-version is zero, and data payload of this block must be:
+There is one strict format level rule though: the first block must be the `Ident block`, to help the emulator to decide if it is its format or not. This block has - of course - the standard block header, with block-identify field with the value of `Ident:UUID` (non-NUL terminated ASCII values). The current block-version is zero. Each sub-blocks data - if any (it's not compulsory!) - contains a single byte identifying the 
 
 Size | Field | Comments
 -----|-------|----------
-BE64 | time | 64 bit Unix timestamp of the creation of the snapshot
-? bytes | emulator | the target emulator name, which should use this file, as **NUL-terminated** ASCIIZ string
-? bytes | comment  | up to 1024 bytes of **NUL-terminated** UTF-8 ASCIIZ string with any user comment
+BE64 | time | 64 bit Unix timestamp of the creation of the snapshot (can be zero if not-used)
+? bytes | comment  | **NUL-terminated** UTF-8 ASCIIZ string with any user comment (if no comment, only one byte with zero value, that is a NUL terminator of an empty string)
+
+The "UUID" value should identify the emulator uniquely globally, for example the C65 and M65 emulators in **my** Xemu project:
+
+**Ident:github.com/lgblgblgb/xemu@c65**
+**Ident:github.com/lgblgblgb/xemu@m65**
+
+For the view point of the format, the only important part which identifies the block type is the "Ident:" part, not the rest! The rest should be handled by the emulator itself, not the format parser. This allows the format to be used by multiple emulators, and maybe other projects as well than Xemu.
 
 ## Reading blocks
 
@@ -42,7 +53,7 @@ The snapshot file is divided into blocks, no other extra information can be at t
 
 ## 65xx-like CPU state block
 
-Current block-version is 0. Block-ident string is "CPU:65xx". Data payload format is (data-size must reflect the described structure):
+Current block-version is 0. Block-ident string is "CPU:65xx". Data payload format of a sub-block is (data-size must reflect the described structure):
 
 type | name | comment
 -----|------|-------
@@ -67,9 +78,11 @@ byte | SPHI | stack-page
 byte | noIRQ-MAP  | IRQ is forbidden because of MAP opcode (if non-zero)
 byte | noIRQ-CYC1 | IRQ is forbidden because of previous 1 cycle length opcode (if non-zero)
 
+Currently, only one sub-block is expected to have.
+
 ## Memory content block
 
-General purpose memory content block. Data payload is simply two BE32s describing some information (up to the given emulator), then the data bytes. Of course, data-size must reflect the 2xBE32+data size together. Ident string is "MemoryContent". Current version is 0. There can be more memory content blocks in the file.
+General purpose memory content block. Data payload of a sub-block is simply two BE32s describing some information (up to the given emulator), then the data bytes. Of course, data-size of the sub-block size BE32 must reflect the 2xBE32+data size together. Ident string is "MemoryContent". Current version is 0.
 
 ## Other blocks
 
