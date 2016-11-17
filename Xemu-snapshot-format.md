@@ -4,7 +4,11 @@ Xemu snapshot has a "standard skeleton" should be the same for every emulators, 
 
 Each block has the two parts: header and data. Header is the same structure for all blocks in the file. Interpretation of the data part is up to the emulator target and block purpose though.
 
+## Warnings and definitions
+
 **Definitions**: `BE32` means big-endian 32 bit machine word, so you can imagine `BE16` and `BE64` too. The format uses a fixed endian, to be able to have portable snapshot files between architectures with different byte order.
+
+**Warning**: I am sure, the exact format will change, especially the block data payloads. The current goal is to have some "barely working" snapshot feature without too much precise state save/restore. Later more and more info should be added. Generally, you can't expect the emulator to be able to load snapshot taken with a previous version, since it's in early development stage. Later, the version information can be used to support older (but not very old ...) versions to be handled as well, though, if the format and the emulator is mature enough. 
 
 ## Block headers
 
@@ -42,25 +46,26 @@ Current block-version is 0. Block-ident string is "CPU:65xx". Data payload forma
 
 type | name | comment
 -----|------|-------
-byte | cpu | cpu identifier: 0=NMOS 6502, 1=CMOS 65C02, 2=65CE02/4510
-BE16 | PC | PC value of the CPU
-byte  | A  | Accumlator of the CPU
-byte  | X  | X-register of the CPU
-byte  | Y  | Y-register of the CPU
-byte  | S  | stack pointer of the CPU
-byte  | P  | flags of the CPU
-byte  | IRQ | IRQ input info
-byte  | NMI | NMI input info
+byte | cpu  | cpu identifier: 0=NMOS 6502, 1=CMOS 65C02, 2=65CE02/4510
+byte | PCL  | low byte of PC value of the CPU
+byte | PCH  | high byte of PC value of the CPU
+byte | A    | Accumlator of the CPU
+byte | X    | X-register of the CPU
+byte | Y    | Y-register of the CPU
+byte | S    | stack pointer of the CPU
+byte | P    | flags of the CPU
+byte | IRQ  | IRQ input info
+byte | NMI  | NMI input info
 
 If CPU is "2", it continues as:
 
 type | name | comment
 -----|------|---------
-byte | Z | Z register
-byte | B | base-page
+byte | Z    | Z register
+byte | B    | base-page
 byte | SPHI | stack-page
-byte | noIRQ-MAP | IRQ is forbidden because of MAP opcode
-byte | noIRQ-CYC1 | IRQ is forbidden because of previous 1 cycle length opcode
+byte | noIRQ-MAP  | IRQ is forbidden because of MAP opcode (if non-zero)
+byte | noIRQ-CYC1 | IRQ is forbidden because of previous 1 cycle length opcode (if non-zero)
 
 ## Memory content block
 
