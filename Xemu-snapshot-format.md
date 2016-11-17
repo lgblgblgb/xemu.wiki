@@ -49,6 +49,8 @@ byte  | X  | X-register of the CPU
 byte  | Y  | Y-register of the CPU
 byte  | S  | stack pointer of the CPU
 byte  | P  | flags of the CPU
+byte  | IRQ | IRQ input info
+byte  | NMI | NMI input info
 
 If CPU is "2", it continues as:
 
