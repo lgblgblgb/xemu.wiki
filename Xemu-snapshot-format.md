@@ -20,8 +20,8 @@ Header offs | Size | Field | Comments
 +8 | BE32  | framing-version  | version of framing, must use the current version, in **all** blocks, this version number only changes, if block header specification changes in the future
 +12 | BE32 | block-flags | block flags, currently all bits should be zero (in the future bit-0 will signal compressed block payload. loader must refuse block/file with unknown bits (to it) set to '1'
 +16 | BE32 | block-version | version of the block data payload interpretation (not the framing) for the given block!
-+20 | BE32 | header-size | size of the header of the current block
-+24 | ? bytes | block-identify | the identify of the block as ASCII string, without NUL terminator. Its size is calculated with subtracting the fixed size part of the header from the header-size field. This field identifies the purpose of the block.
++20 | byte | header-size | size of the header of the current block
++21 | ? bytes | block-identify | the identify of the block as ASCII string, without NUL terminator. Its size is calculated with subtracting the fixed size part of the header from the header-size field. This field identifies the purpose of the block.
 
 ## Data part of blocks, sub-blocks
 
@@ -33,23 +33,33 @@ The purpose of sub-blocks can be to encode state of more, similar emulated hardw
 
 ## Block of Ident
 
-There is one strict format level rule though: the first block must be the `Ident block`, to help the emulator to decide if it is its format or not. This block has - of course - the standard block header, with block-identify field with the value of `Ident:UUID` (non-NUL terminated ASCII values). The current block-version is zero. Each sub-blocks data - if any (it's not compulsory!) - contains a single byte identifying the 
+There is one strict format level rule though: the first block must be the `Ident block`, to help the emulator to decide if it is its format or not. This block has - of course - the standard block header, with block-identify field with the value of `Ident:UUID` (non-NUL terminated ASCII values). The current block-version is zero.
 
-Size | Field | Comments
------|-------|----------
-BE64 | time | 64 bit Unix timestamp of the creation of the snapshot (can be zero if not-used)
-? bytes | comment  | **NUL-terminated** UTF-8 ASCIIZ string with any user comment (if no comment, only one byte with zero value, that is a NUL terminator of an empty string)
+The "UUID" value should identify the emulator uniquely globally, for example the C65 and M65 emulators in **my** Xemu project, for example:
 
-The "UUID" value should identify the emulator uniquely globally, for example the C65 and M65 emulators in **my** Xemu project:
+ * Ident:github.com/lgblgblgb/xemu@c65
+ * Ident:github.com/lgblgblgb/xemu@m65
 
-**Ident:github.com/lgblgblgb/xemu@c65**
-**Ident:github.com/lgblgblgb/xemu@m65**
 
-For the view point of the format, the only important part which identifies the block type is the "Ident:" part, not the rest! The rest should be handled by the emulator itself, not the format parser. This allows the format to be used by multiple emulators, and maybe other projects as well than Xemu.
+From the view point of the format, the only important part which identifies the block type is the "Ident:" part, not the rest! The rest should be handled by the emulator itself, not the format parser. This allows the format to be used by multiple emulators, and maybe other projects as well than Xemu.
+
+Each sub-blocks data - if any (it's not compulsory!) - contains a single byte identifying the purpose of the sub block and some data. It's allowed to have an ident block with NO data at all (that is, block-data payload is a single BE32 of zero value). Sub block types for Ident:
+
+id-byte|content|meaning
+-------|-------|-------
+0      |BE64   |64 bit Unix timestamp of the creation of the snapshot
+1      |? bytes|non-NUL terminated UTF-8 string of free-format textual comment
+2      |? bytes|non-NUL terminated UTF-8 string of free-format HTML-like encoding comment, info
+
+Currently, I don't implement these at all. Since sub-block "headers" contains the size, they can be simply skipped without the need of any parsing!
 
 ## Reading blocks
 
 The snapshot file is divided into blocks, no other extra information can be at the end "outside of any block". However, for future purposes, it's supported to append more snapshot files together. That is, in case of an Ident block other than the very first (or at the end of file) the parsing must end, currently.
+
+Reading a given block is about reading the fixed size part of the header, sanity checking ("XemuSnap", version, etc), then calculating the size of identify string from size header, and reading that too. If the block is Ident block (first block in file must be that, otherwise it's an error!) and there was already another ident block before, it means end of snapshot, without format violation, the rest of the file should not be read/parsed/etc. Selection of the block handler is based on the identify string. If it's the first block and not an ident block, it's an error. The block handler (already the data section!) should read a BE32, if it's zero, end of block. If it's not zero, that amount of bytes should be read, and passed to the sub-block parser, or something like that. Etc.
+
+Surely, a mature implementation of this format should use "read cache" to avoid reading short data, like a BE32 only. Xemu currently does not use too sophisticated algorithm for this :) One of the design goals, was to able to read and write this file linearly, without "going back" or too much write caching (ie: no data size in the block header, since you may not know already with many sub blocks, etc). Currently, these is not so much CRC, or other protection ...
 
 ## 65xx-like CPU state block
 
