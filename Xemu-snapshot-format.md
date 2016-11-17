@@ -18,7 +18,7 @@ Header offs | Size | Field | Comments
 +16 | BE32 | block-version | version of the block data payload interpretation (not the framing) for the given block!
 +20 | BE32 | header-size | size of the header of the current block
 +24 | BE32 | data-size | size of the data payload of the current block
-+28 | ? bytes | block-identify | the identify of the block as ASCII string, without NUL terminator. It's size is calculated with subtracting the fixed size part of the header from the header-size field. This field identfies the purpose of the block.
++28 | ? bytes | block-identify | the identify of the block as ASCII string, without NUL terminator. Its size is calculated with subtracting the fixed size part of the header from the header-size field. This field identifies the purpose of the block.
 
 After the header, data payload follows, in size specified by "data-size" in the header (can be zero, if the block type allows it). The interpretation of data payload is the task of the emulator which uses the given block type, which is identified by the "block-identify" **and** "block-version" fields together. Usually it's expected, that a given block has some well defined (or calculateable, etc) "data-size".
 
@@ -28,6 +28,42 @@ There is one strict format level rule though: the first block must be the `Ident
 
 Size | Field | Comments
 -----|-------|----------
-BE64 | time | Unix timestamp of the creation of the snapshot
+BE64 | time | 64 bit Unix timestamp of the creation of the snapshot
 ? bytes | emulator | the target emulator name, which should use this file, as **NUL-terminated** ASCIIZ string
 ? bytes | comment  | up to 1024 bytes of **NUL-terminated** UTF-8 ASCIIZ string with any user comment
+
+## Reading blocks
+
+The snapshot file is divided into blocks, no other extra information can be at the end "outside of any block". However, for future purposes, it's supported to append more snapshot files together. That is, in case of an Ident block other than the very first (or at the end of file) the parsing must end, currently.
+
+## 65xx-like CPU state block
+
+Current block-version is 0. Block-ident string is "CPU:65xx". Data payload format is (data-size must reflect the described structure):
+
+type | name | comment
+-----|------|-------
+byte | cpu | cpu identifier: 0=NMOS 6502, 1=CMOS 65C02, 2=65CE02/4510
+BE16 | PC | PC value of the CPU
+byte  | A  | Accumlator of the CPU
+byte  | X  | X-register of the CPU
+byte  | Y  | Y-register of the CPU
+byte  | S  | stack pointer of the CPU
+byte  | P  | flags of the CPU
+
+If CPU is "2", it continues as:
+
+type | name | comment
+-----|------|---------
+byte | Z | Z register
+byte | B | base-page
+byte | SPHI | stack-page
+byte | noIRQ-MAP | IRQ is forbidden because of MAP opcode
+byte | noIRQ-CYC1 | IRQ is forbidden because of previous 1 cycle length opcode
+
+## Memory content block
+
+General purpose memory content block. Data payload is simply two BE32s describing some information (up to the given emulator), then the data bytes. Of course, data-size must reflect the 2xBE32+data size together. Ident string is "MemoryContent". Current version is 0. There can be more memory content blocks in the file.
+
+## Other blocks
+
+Surely, it's not enough to encode the state of an emulator, but other block types are too emulator specific to give a cross-emulation description of them.
