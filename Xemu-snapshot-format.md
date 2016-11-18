@@ -59,7 +59,7 @@ The snapshot file is divided into blocks, no other extra information can be at t
 
 Reading a given block is about reading the fixed size part of the header, sanity checking ("XemuSnap", version, etc), then calculating the size of identify string from size header, and reading that too. If the block is Ident block (first block in file must be that, otherwise it's an error!) and there was already another ident block before, it means end of snapshot, without format violation, the rest of the file should not be read/parsed/etc. Selection of the block handler is based on the identify string. If it's the first block and not an ident block, it's an error. The block handler (already the data section!) should read a BE32, if it's zero, end of block. If it's not zero, that amount of bytes should be read, and passed to the sub-block parser, or something like that. Etc.
 
-Surely, a mature implementation of this format should use "read cache" to avoid reading short data, like a BE32 only. Xemu currently does not use too sophisticated algorithm for this :) One of the design goals, was to able to read and write this file linearly, without "going back" or too much write caching (ie: no data size in the block header, since you may not know already with many sub blocks, etc). Currently, these is not so much CRC, or other protection ...
+Surely, a mature implementation of this format should use "read cache" to avoid reading short data, like a BE32 only. Xemu currently does not use too sophisticated algorithm for this :) One of the design goals, was to able to read and write this file linearly, without "going back" or too much write caching (ie: no data size in the block header, since you may not know already with many sub blocks, etc). Currently, there is not so much CRC, or other protection ...
 
 ## 65xx-like CPU state block
 
@@ -92,7 +92,19 @@ Currently, only one sub-block is expected to have.
 
 ## Memory content block
 
-General purpose memory content block. Data payload of a sub-block is simply two BE32s describing some information (up to the given emulator), then the data bytes. Of course, data-size of the sub-block size BE32 must reflect the 2xBE32+data size together. Ident string is "MemoryContent". Current version is 0.
+Identify string is "Memory".
+
+General purpose memory content block. Each sub-blocks has a short header (but for sure, from the point of view of the format, that is already the data part, not the sub-block header, so its size is in the sub-block size BE32):
+
+  data | description
+-------|-------------
+  BE32 | Memory block address
+  BE32 | Memory block "type"
+  BE32 | Memory block flags
+  BE32 | Sub-block data "real" size
+  .... | this is where data begins, that is `sub_block_length - 16` bytes of data follows
+
+Sub-block data real size, is the size of the actual data, which can be different than the actual stored number of bytes of these BE32s if it's compressed (in the future?). It's the original size, after decompression, and must be not used for decoding the format, for that, as always, the format level sub-block-length field must be used!
 
 ## Other blocks
 
