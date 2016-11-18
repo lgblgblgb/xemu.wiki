@@ -87,6 +87,7 @@ offs | type | name | comment
 64   | byte | Z    | Z register
 65   | byte | B    | base-page
 66   | byte | SPHI | stack-page
+96   | byte | NOIRQ | IRQ inhibit state
 
 Currently, only one sub-block is expected to have. Other information, like MAP memory mapping, etc with eg 4510 is not stored here, as from the view point of the emulator, it's not the CPU part (and Xemu design is about having call-backs for load/save state for components, so the CPU emulator can only restore its state, not other parts'), but the machine state. CPU 65xx state info is currently expected to be exactly 256 bytes of sub-block size, though most if it is not used too much.
 
