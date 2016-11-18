@@ -63,32 +63,32 @@ Surely, a mature implementation of this format should use "read cache" to avoid 
 
 ## 65xx-like CPU state block
 
-Current block-version is 0. Block-ident string is "CPU:65xx". Data payload format of a sub-block is (data-size must reflect the described structure):
+Current block-version is 0. Block-ident string is "CPU:65xx". Data payload format of a single sub-block is:
 
-type | name | comment
------|------|-------
-byte | cpu  | cpu identifier: 0=NMOS 6502, 1=CMOS 65C02, 2=65CE02/4510
-byte | PCL  | low byte of PC value of the CPU
-byte | PCH  | high byte of PC value of the CPU
-byte | A    | Accumlator of the CPU
-byte | X    | X-register of the CPU
-byte | Y    | Y-register of the CPU
-byte | S    | stack pointer of the CPU
-byte | P    | flags of the CPU
-byte | IRQ  | IRQ input info
-byte | NMI  | NMI input info
+offs | type | name | comment
+-----|------|------|--------
+0    | byte | cpu  | cpu identifier: 0=NMOS 6502, 1=CMOS 65C02, 2=65CE02/4510
+1    | BE16 | PC   | PC
+3    | byte | A    | Accumlator of the CPU
+4    | byte | X    | X-register of the CPU
+5    | byte | Y    | Y-register of the CPU
+6    | byte | S    | stack pointer of the CPU
+7    | byte | P    | flags of the CPU
+32   | byte | IRQ  | IRQ input info
+33   | byte | NMI  | NMI input info
+34   | BE16 | PC-old | PC value of previous opcode (may be not used?)
+36   | byte | cyc  | Execution time (in cycles) of the previous opcode
+37   | byte | opc  | Previous opcode
 
-If CPU is "2", it continues as:
+If CPU is "2", it continues as (note, that there is no continuous offset numbering, there is "hole"):
 
-type | name | comment
------|------|---------
-byte | Z    | Z register
-byte | B    | base-page
-byte | SPHI | stack-page
-byte | noIRQ-MAP  | IRQ is forbidden because of MAP opcode (if non-zero)
-byte | noIRQ-CYC1 | IRQ is forbidden because of previous 1 cycle length opcode (if non-zero)
+offs | type | name | comment
+-----|------|------|---------
+64   | byte | Z    | Z register
+65   | byte | B    | base-page
+66   | byte | SPHI | stack-page
 
-Currently, only one sub-block is expected to have.
+Currently, only one sub-block is expected to have. Other information, like MAP memory mapping, etc with eg 4510 is not stored here, as from the view point of the emulator, it's not the CPU part (and Xemu design is about having call-backs for load/save state for components, so the CPU emulator can only restore its state, not other parts'), but the machine state. CPU 65xx state info is currently expected to be exactly 256 bytes of sub-block size, though most if it is not used too much.
 
 ## Memory content block
 
