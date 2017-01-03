@@ -35,8 +35,8 @@ Ethernet|**TODO**|Hard to do, or must be done in an OS-specific way, maybe Windo
 D81 mounting|**DONE/TESTING**|
 SD card read access|**DONE**|However no BUSY-state, it's "ready" with no emulated CPU time passed
 SD card write access|**TODO**|
-F011 read|**WORKS/TESTING**|
-F011 **write**|**PROBLEMS**|C65 emulator works, M65 doesn't so much. However the real M65 has issues here as well.
+F011 (disk) read|**WORKS/TESTING**|
+F011 (disk) **write**|**PROBLEMS**|C65 emulator works, M65 doesn't so much. However the real M65 has issues here as well.
 
 ## Emulator specific features
 
