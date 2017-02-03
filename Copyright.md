@@ -9,4 +9,4 @@ Other than my own work, Xemu uses:
 
 Help from other people (maybe not a full list, sorry about that), I would like to thank:
 
-* Paul Gardner-Stephen: for tons of help on answering my questions and problems with Commodore 65 and Mega 65 emulation
+* Paul Gardner-Stephen: for **tons** of help on answering my questions and problems with Commodore 65 and Mega 65, so I could start to emulate them (and also for creating GS65/Mega65 at all, btw)
