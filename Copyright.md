@@ -6,7 +6,7 @@ Other than my own work, Xemu uses:
 
 * SDL2 (externally linked, not in Xemu)
 * Heavily modified Z80ex, original project: https://sourceforge.net/projects/z80ex/
-* Modified version of "TinySID"
+* Modified version of "WebSid" which seems to be from "TinySID for Linux": https://github.com/wothke/websid
 
 Help from other people (maybe not a full list, sorry about that), I would like to thank:
 
