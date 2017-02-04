@@ -4,8 +4,9 @@ Xemu is licensed under the terms of GNU/GPL v2, for more information please read
 
 Other than my own work, Xemu uses:
 
-* SDL2 (externally linked)
-* Heavily modified Z80ex (in my repository) for my own purposes. Original Z80ex: https://sourceforge.net/projects/z80ex/
+* SDL2 (externally linked, not in Xemu)
+* Heavily modified Z80ex, original project: https://sourceforge.net/projects/z80ex/
+* Modified version of "TinySID"
 
 Help from other people (maybe not a full list, sorry about that), I would like to thank:
 
