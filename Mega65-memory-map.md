@@ -33,12 +33,14 @@ M65 "internally" (for the programmer too, if linear addressing opcodes are used,
 * $FFD1xxx - I/O area for C65 I/O mode
 * $FFD2xxx - **UNUSED?** - that is maybe invalid I/O mode
 * $FFD3xxx - I/O area for M65 I/O mode
-  * NOTE: these areas actually the "classic" I/O areas, can be found on C64 too at $D000. Based on the actual I/O mode, and if enabled at all, the "right" one can be seen by the CPU at $D000, as it is the case with C64 (and C65) too
+  * NOTE: these areas actually the "classic" I/O areas, can be found on C64 too at $D000. Based on the actual I/O mode, and if enabled at all, the "proper" one can be seen by the CPU at $D000, as it is the case with C64 (and C65) too
+* $FFD6000 - $FFD61FF SD-card I/O buffer
+  * seems to be always here, while on I/O area can be only found, if mapped
 * $FFDE800 - $FFDEFFF Ethernet RX buffer (read only)
 * $FFDE800 - $FFDEFFF Ethernet TX buffer (write only)
   * NOTE: shared for RX/TX as RX is read-only and TX is write-only
 * $FFF0000 - $FFF0FFF - CPU far call stack (512x8 byte entries)
 * $FFF8000 - $FFFBFFF 16KB Kickstart/hypervisor ROM
- * $FFF8000  Hypervisor entry point when $D67F is written
- * NOTE: entering hypervisor mode causes that this memory area is MAPped to the CPU addresses $8000-$BFFF
- * NOTE/FIXME: As far as I know, this memory area cannot be accessed even here at all, if CPU is not in hypervisor mode
+  * $FFF8000  Hypervisor entry point when $D67F is written
+  * NOTE: entering hypervisor mode causes that this memory area is MAPped to the CPU addresses $8000-$BFFF
+  * NOTE/FIXME: As far as I know, this memory area cannot be accessed even here at all, if CPU is not in hypervisor mode
