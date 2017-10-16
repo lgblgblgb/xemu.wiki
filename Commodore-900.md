@@ -9,3 +9,6 @@ Chip-list: http://www.zimmers.net/cbmpics/cbm/900/c900-chips.txt
 Schematics: http://www.zimmers.net/anonftp/pub/cbm/schematics/computers/Z8000_Schematics.pdf.gz
 
 "Firmware" related stuff: http://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c900/index.html
+
+http://www.zimmers.net/cbmpics/c900.html
+http://www.floodgap.com/retrobits/ckb/secret/900.html
