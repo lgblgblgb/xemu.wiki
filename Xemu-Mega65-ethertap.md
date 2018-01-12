@@ -23,3 +23,7 @@ Couple of thins you must modify in this example:
 Then, you can start xemu's mega65 emulator with the following command line switch part included: `-ethertap mega65`. Surely, run the emulator as your user name, as usual, with the username you also specified at the first `ip` command, for sure.
 
 Surely, here the `mega65` must much the interface name you used with the `ip` commands above.
+
+### Accessing the internet from Mega65
+
+The above scheme works with the right Mega65 software on the emulator to have communication between the host OS (what runs the emulator, in our example the IP is `10.10.10.1` for that) and your mega65. If you have some software want to access the Internet, you need to have the proper network admin knowledge to do this. You must enable IP forwarding on your Linux box, the right netfilter (iptables) forwarding settings, and probably also NAT (network address translation) there too. Surely, these cannot be avoided, as this emulation emulates network interface, thus you need knowledge on this, it's quite natural thing then ...
