@@ -20,8 +20,6 @@ Couple of thins you must modify in this example:
 * `10.10.10.1/24` is an IP address and netmask used by the TAP device, you can have this, but it may conflict with your LANs if you use especially this address range!
 * `mega65` in all lines is the name of the interface, you can choose another as well, if you really want
 
-Then, you can start xemu's mega65 emulator with the following command line switch part included: `-ethertap mega65`.
+Then, you can start xemu's mega65 emulator with the following command line switch part included: `-ethertap mega65`. Surely, run the emulator as your user name, as usual, with the username you also specified at the first `ip` command, for sure.
 
 Surely, here the `mega65` must much the interface name you used with the `ip` commands above.
-
-
