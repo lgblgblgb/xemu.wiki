@@ -17,7 +17,7 @@ Anyway, so, you need to give commands like these in a terminal window for exampl
 Couple of thins you must modify in this example:
 
 * `lgb` in the first line if my user name I use my Linux system as. Clearly, you must replace with your user name!
-* `10.10.10.1/24` is an IP address and netmask used by the TAP device, you can have this, but it may conflict with your LANs if you use especially this address range!
+* `10.10.10.1/24` is an IP address and netmask used by the TAP device, you can have this, but it may conflict with your LANs if you use especially this address range! Surely, you need to choose IP in your mega65 software you run with the emulator itself to use an IP within this range, but not the `10.10.10.1` itself, as it's your Linux box itself (the TAP interface called `mega65` in our examples)
 * `mega65` in all lines is the name of the interface, you can choose another as well, if you really want
 
 Then, you can start xemu's mega65 emulator with the following command line switch part included: `-ethertap mega65`. Surely, run the emulator as your user name, as usual, with the username you also specified at the first `ip` command, for sure.
