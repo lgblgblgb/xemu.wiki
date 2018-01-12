@@ -14,21 +14,22 @@ Anyway, so, you need to give commands like these in a terminal window for exampl
     sudo ip addr add 10.10.10.1/24 dev mega65
     sudo ip link set mega65 up
 
-Couple of thins you must modify in this example:
-
-    ifconfig mega65
-
-You can see, that after issuing the `ip` command above, there is no `RUNNING` state reported by `ifconfig`. However after starting Xemu's mega65 emulator (see later), you can check it again, and you should see that too, then.
+Couple of thins you must or can modify in this example:
 
 * `lgb` in the first line if my user name I use my Linux system as. Clearly, you must replace with your user name! This is needed, so that Xemu running as only a user (not root, `lgb` in our example) can attach to the TAP interface (named `mega65` in our example)
 * `10.10.10.1/24` is an IP address and netmask used by the TAP device, you can have this, but it may conflict with your LANs if you use especially this address range! Surely, you need to choose IP in your mega65 software you run with the emulator itself to use an IP within this range, but not the `10.10.10.1` itself, as it's your Linux box itself (the TAP interface called `mega65` in our examples). **Again, be sure, you specify an address (range) which is not used, do not try to use the same what your LAN settings also use, or any other used by somewhere else (ie on the Internet), since then it would render that range to be inaccessible the normal way from your Linux box!**
 * `mega65` in all lines is the name of the interface, you can choose another as well, if you really want
+* Note, that it's not a valid question "where can I set the IP address of the emulated Mega65". You can't. The TAP interface itself emulates some kind of ethernet network, and you can set the IP of your Linux box at its 'end'. For the emulated Mega65, the IP must be set inside the emulator itself, by the program which implements the network communication running on Mega65. Please note, that in case of DHCP you would need a DHCP server on your Linux box listening for DHCP requests on your TAP device (`mega65` in our example).
 
 Then, you can start xemu's mega65 emulator with the following command line switch part included: `-ethertap mega65`. Surely, run the emulator as your user name, as usual, with the username you also specified at the first `ip` command, for sure.
 
 Surely, here the `mega65` must much the interface name you used with the `ip` commands above.
 
 Optionally, you can check the interface status:
+
+    ifconfig mega65
+
+You can see, that after issuing the `ip` command above, there is no `RUNNING` state reported by `ifconfig`, if you check that before running the emulator. However after starting Xemu's mega65 emulator (see later), you can check it again, and you should see that too, then.
 
 ### Accessing the internet from Mega65
 
