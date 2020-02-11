@@ -1,4 +1,4 @@
-Xemu (C)2016,2017 LGB Gábor Lénárt lgblgblgb@gmail.com
+Xemu (C)2016-2020 LGB Gábor Lénárt lgblgblgb@gmail.com
 
 Xemu is licensed under the terms of GNU/GPL v2, for more information please read: https://raw.githubusercontent.com/lgblgblgb/xemu/master/LICENSE
 
