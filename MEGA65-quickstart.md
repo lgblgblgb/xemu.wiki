@@ -1,3 +1,5 @@
+[[Go back to MEGA65 help summary main page|MEGA65 help]]
+
 **Foreword: if you're in hurry, you can more-or-less read only the bold style text in this page and follow those advises.**
 
 Since Xemu/MEGA65 emulates the MEGA65, it must reflect one of its key features as well, the usage of an SD-card. Thus, for usable MEGA65 emulation you need the emulation of an SD-card, in the form of an (at least 4 Gbytes long) SD-card image file with the proper content, more like a real MEGA65 needs a real (at least 4 Gbytes long, SDHC) SD-card with the expected content. However preparing a proper SD-card image can be problematic for newcomers (since it’s not a “real” card), thus there is some helper functionality in Xemu/MEGA65 to ease this process.
