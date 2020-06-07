@@ -44,3 +44,5 @@ After this step, your MEGA65 emulation should work basically. Note, that you can
 * Other version of C65 ROM you want to use/try
 
 However, it's important to mention, that even the default D81 on your SD-card image is overwritten, be careful with that, if you saved something onto the default "mounted" D81 (drive 8)!
+
+**Your selected ROM image is saved as file MEGA65.ROM in the so called preferences directory of the emulator which is also the default directory open when asked for the ROM. Thus, if you need later to repeat the updating files process, you can simply select MEGA65.ROM from that directory instead of your download one. Surely at the first time, it does not apply, since you haven't specified any ROM images yet.**
