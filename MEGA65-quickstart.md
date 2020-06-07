@@ -1,4 +1,4 @@
-[[Go back to MEGA65 help summary main page|MEGA65 help]]
+[[Click here to access the MEGA65 help summary main page|MEGA65 help]]
 
 **Foreword: if you're in hurry, you can more-or-less read only the bold style text in this page and follow those advises.**
 
