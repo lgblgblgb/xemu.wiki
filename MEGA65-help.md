@@ -1,3 +1,5 @@
 Xemu is a multi-target emulator, capable of emulating MEGA65 as well (currently work in progress to enhance its capabilities to match the MEGA65). Please note, that Xemu also contains a “pure” C65 emulator (which is not the same as the MEGA65 emulator) if someone wants to try a “strict C65 only” kind of emulation, though MEGA65 itself is C65 compatible (excluding some rarely / never used or even known features), with many of its optionally usable great features. This chapter though explains the MEGA65 emulator, not the C65.
 
+## Help topics:
+
 * [[MEGA65 quickstart]] - first time preparation (SD-card image file, ROM image, ...)
