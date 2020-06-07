@@ -1,3 +1,1 @@
-# Xemu/MEGA65 Online Help
-
-[[MEGA65 quickstart]]
+* [[MEGA65 quickstart]] - first time preparation (SD-card image file, ROM image, ...)
