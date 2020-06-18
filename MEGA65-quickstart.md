@@ -16,6 +16,10 @@ Xemu/MEGA65 needs the Commodore 65 ROM file. This file is copyrighted by its res
 
 **In nutshell, download the mentioned 128K sized file and save it somewhere on your computer ready to be used later. Do not forget where you put that file, Xemu will ask for it!**
 
+## Some UI experience
+
+It's important to remember, that **accessing Xemu's menu is done by right mouse clicking into the emulator window**. Left click will does something different: it grabs your mouse and enter into mouse emulation mode (you can cancel it with pressing both SHIFTs together on your keyboard).
+
 ## First launch of the Xemu/MEGA65 emulator
 
 After launching Xemu/MEGA65 at the first time you'll prompted with a question if it's OK to create a 4Gbyte sized SD-card image file for you. Note, as it's written before, it's a must, as MEGA65 based on the SD-card presence, thus an emulated SD-card. Even if you think 4Gbyte is too much space, it won't work otherwise, this is the only way. Also please note: on most modern OSes the image file itself is a so called "sparse file" which means, it really does not take 4Gbyte disk space, even if you see its length is 4Gbyte.
