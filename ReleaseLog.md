@@ -1,5 +1,7 @@
 # Master branch release log
 
+This rough log shows the most important features of a given "release" in the master branch (and only the master branch!). The most important facts are emphasized with bold font. If possible, the given merge commit and/or pull request is mentioned as well.
+
 ## 2020-08-02
 
 https://github.com/lgblgblgb/xemu/pull/131
