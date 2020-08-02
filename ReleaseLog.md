@@ -1,6 +1,6 @@
 # Master branch release log
 
-This rough log shows the most important features of a given "release" in the master branch (and only the master branch!). The most important facts (from the view point of an average user, that is, not necessarly for a developer or power user) are emphasized with bold font. If possible, the given merge commit and/or pull request is mentioned as well.
+This rough log shows the most important features of a given "release" in the master branch (and only the master branch!). The most important facts (from the view point of an average user, that is, not necessarily for a developer or power user) are emphasized with bold font. If possible, the given merge commit and/or pull request is mentioned as well.
 
 ## 2020-08-02
 
