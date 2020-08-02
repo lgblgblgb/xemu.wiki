@@ -10,5 +10,7 @@
 * MEGA65: enable 8Mbyte of "slow RAM" by default from now
 * MEGA65: finally, MEGA65 compatible VIC-IV palette handling with full colour resolution (not just C65 ...) and multiple colour banks
 * MEGA65: experimental OPL3 emulation using Nuked-OPL3 (OPL3 is in MEGA65 VHDL but not working yet)
+* MEGA65: added audio DMA emulation, though at this stage _it is totally untested!_
+* MEGA65: added audio mixing, with fixed settings for now (not MEGA65 compatible or can be altered in any way, currently!)
 * Adding AUTHORS file
 * MEGA65+C65: adding an OSD display for "keyboard debugging" (showing SDL2 scancode names). Can be enabled/disabled from UI menu (Display submenu)
