@@ -1,6 +1,6 @@
 # Master branch release log
 
-## Next
+## 2020-08-02
 
 https://github.com/lgblgblgb/xemu/pull/131
 
