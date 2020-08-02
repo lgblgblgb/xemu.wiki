@@ -4,6 +4,7 @@
 [![Gitter](https://badges.gitter.im/lgblgblgb/xemu.svg)](https://gitter.im/lgblgblgb/xemu)
 [![Download](https://api.bintray.com/packages/lgblgblgb/generic/xemu/images/download.svg)](http://xemu-dist.lgb.hu/)
 
+* [[ReleaseLog]]
 * [[Download already built binaries|Download]]
 * [[On-line demo, C65 emulator in your browser!|On line demo]]
 * [[Compilation, source code organization|Source]]
