@@ -2,6 +2,8 @@
 
 ## Next
 
+https://github.com/lgblgblgb/xemu/pull/131
+
 * MEGA65: updated hardware accelerated keyboard decoder (from Hernan, by following the actual VHDL of MEGA65)
 * MEGA65+C65: **0.1sec resolution for CIA TODs** (also affects TI/TI$ in BASIC10) (reported/asked by steph72)
 * MEGA65: more clear error message of external D81 when there is no default D81 for Hyppo (suggested by Paul)
