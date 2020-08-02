@@ -2,4 +2,13 @@
 
 ## Next
 
-Ez
+* MEGA65: updated hardware accelerated keyboard decoder (from Hernan, following the actual VHDL of MEGA65)
+* MEGA65+C65: 0.1sec resolution for CIA TODs
+* MEGA65: more clear error message of external D81 when there is no default D81 for Hyppo (suggested by Paul)
+* MEGA65: DMA enhanced option list should skip one byte on unknown option >= $80
+* MEGA65: ability to "inject" a .PRG into the memory directly with -prg command line option, or using the UI menu. Also, this can be used from the UI as well.
+* MEGA65: enable 8Mbyte of "slow RAM" by default from now
+* MEGA65: finally, MEGA65 compatible VIC-IV palette handling with full colour resolution (not just C65 ...) and multiple colour banks
+* MEGA65: experimental OPL3 emulation using Nuked-OPL3 (OPL3 is in MEGA65 VHDL but not working yet)
+* Adding AUTHORS file
+* MEGA65+C65: adding an OSD display for "keyboard debugging" (showing SDL2 scancode names). Can be enabled/disabled from UI menu (Display submenu)
