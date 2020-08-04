@@ -21,7 +21,7 @@ Please note, that I don't have (really!) Windows at home or at my workplace. So 
 
 The is an experimental architecture in Xemu now named as "html". It uses emscripten compiler to compile into html/javascript, so the result can be used in a web browser. However since it's more than non-trivial currently, I can't give detailed instructions, and needs code edition as well (currently). However this is a quick and dirty demo, how it behaves (note: you need decent browser, with JS/html5 features, IE may not work for example):
 
-http://c65.lgb.hu/web-xemu/xc65.html
+http://xemu-dist.lgb.hu/dist/xemu-xc65-sample.html
 
 ## Compilation
 
