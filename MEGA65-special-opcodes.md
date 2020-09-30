@@ -4,6 +4,8 @@
 
 * these opcodes can be used only if enabled by hypervisor (_$D67D.1_)
 * these opcodes are unsafe to be used at 1MHz or 2MHz speeds, since atomic execution of prefix+opcodes are **not guaranteed at 6502-timing mode**!
+* **FIXME**: what happens if an opcode only supports prefix NEG-NEG but NEG-NEG-NOP is tried to be applied? The whole prefix sequence is ignored, or only the NEG-NEG part is applied?
+* It seems for ADC/SBC, the "D" (decimal flag) is ignored for "Q" data mode, or at least it's a "not defined behaviour"
 
 ## The list
 
