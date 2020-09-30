@@ -7,6 +7,7 @@
 * **FIXME**: what happens if an opcode only supports prefix NEG-NEG but NEG-NEG-NOP is tried to be applied? The whole prefix sequence is ignored, or only the NEG-NEG part is applied?
 * It seems for ADC/SBC, the "D" (decimal flag) is ignored for "Q" data mode, or at least it's a "not defined behaviour"
 * Things like "ASLQ" alone means "ASLQ Q" for real, the same way as "ASL A" is usually allowed to be written as only "ASL" by assemblers (though you can write things like ASL $nnnn if it's not meant for the accumulator, just for 32 bit data mode the accumulator itself is Q, being AXYZ for real)
+* Do not confuse 32 bit addressing (NOP in the prefix) with 32 bit data (NEG NEG in prefix) notions!
 
 ## The list
 
