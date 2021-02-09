@@ -1,5 +1,7 @@
 # The Mega65 emulator of Xemu
 
+**Beware, this is a highly OUTDATED and OLD page, which is here only for some still relevant references. You can be about 99.9999% sure that you want to visit this link instead (especially if you are not involved in Xemu development, ie being a "regular user"): https://github.com/lgblgblgb/xemu/wiki/MEGA65-quickstart**
+
 This is about Mega65, to learn more, visit this site: http://mega65.org/
 
 *Please read this page before you try to use Xemu/Mega65.*
