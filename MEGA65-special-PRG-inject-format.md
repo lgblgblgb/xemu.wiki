@@ -12,20 +12,21 @@ Like a real PRG, the two first bytes should be the load address. In case of the 
 
 ### Section header
 
-| size    | description                                          |
-|---------|------------------------------------------------------|
-| 4 bytes | magic bytes, the string Xemu! in ASCII               |
-| word    | type of the section aka type-ID                      |
-| word    | length of the section data                           |
-| word    | bank number (ie in this context: 64K block number)   |
-| word    | offset of the section                                |
-| n bytes | data, size is "length of the section data" **PLUS ONE** (1...65536) |
+(word = 16 bits long unsigned value, long-word = 28 bits - 4 highest bits are ignored - long unsigned value, both are in C64-native byte order)
 
-Data/fill/etc cannot cross 64K boundaries, there must be multiple sections to overcome this limitation. The length information have a shifted meaning, ie `0` length means `1`, and `$FFFF` length means a full 64K (`$10000` bytes). Note, that **not all sections uses all the section header fields in the same way or at all**.
+| size       | description                                          |
+|------------|------------------------------------------------------|
+| 4 bytes    | magic bytes, the string Xemu! in ASCII               |
+| word       | type of the section aka type-ID                      |
+| long-word  | length of the section data                           |
+| long-word  | offset of the section in memory (starting address)   |
+| n bytes    | data, size is "length of the section data"           |
 
-Memory addresses composed from bank number (ie: 64K slice of memory) and offset means the physical memory map of MEGA65. Thus, `bank=0` + `offset $D000` is always RAM, there is no notion that "I/O is mapped there" since that's only a consequence of memory banking already.
+Note, that **not all sections uses all the section header fields in the same way or at all**.
 
-Note, that bank 2 and 3 are the ROM. You can overwrite it, however, your program won't be able to do that! It's your task then, to remove ROM protection if you really want to modify ROM as your own too.
+Addresses are meant in MEGA65 physical address. Example: $0000D000 does not mean "I/O is mapped there" since that's only a consequence of memory banking already, and not physical addresses.
+
+Note, that memory region `$00020000` - `$0003FFFF` is the ROM. You can overwrite it here, however, your program won't be able to do that! It's your task then, to remove ROM protection if you really want to modify ROM as your own too.
 
 In theory you can also modify any part of MEGA65 memory map, even I/O area with the MEGA65 "high address" location of that regions, if you really want.
 
@@ -35,6 +36,6 @@ Processing of sections are done in order in the file, you can even re-write the 
 
 | type-ID | Description|
 |---------|------------|
-| `$0000` | Run section, specifies address to start execution. Must be the last section! Bank is ignored and always zero. Offset is used to jump there. Length word must be zero, ie meaning length of 1. Section data must be a byte: zero to disable interrupts before jump, or non-zero to not bother it. Processing of the special-formatted-PRG file is stopped after this section. If offset is zero, no jump will be performed it can be used to denote a "fill memory only" kind of operation. |
+| `$0000` | Run section, specifies address to start execution. Must be the last section! Only the low 16 bits of offset used, and in this very case, the actual mapping of emulated machine **counts**. Length word must be **one** meaning one section data byte which means: zero to disable interrupts before jump, or non-zero to not bother it. Processing of the special-formatted-PRG file is stopped after this section. If offset is zero, no jump will be performed it can be used to denote a "fill/copy memory only" kind of operation without actual execution. Every file must have a type-0 section, at the end. |
 | `$0001` | Data, used to put data into memory, "Data" describes the memory layout must be copied into the memory. |
-| `$0002` | Initialize memory region (ie: fill) with a byte (described by "data"). Length must be zero (ie meaning ONE) which holds the filler byte. |
+| `$0002` | Initialize memory region (ie: fill) with a byte (described by "data"). Length must be ONE which holds the filler byte. |
