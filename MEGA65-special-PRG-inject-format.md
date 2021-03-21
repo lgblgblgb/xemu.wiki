@@ -35,6 +35,6 @@ Processing of sections are done in order in the file, you can even re-write the 
 
 | type-ID | Description|
 |---------|------------|
-| `$0000` | Run section, specifies address to start execution. Must be the last section! Bank is ignored and always zero. Offset is used to jump there. Section data byte must be zero to disable interrupts before jump, or non-zero to not bother it. Processing of the special-formatted-PRG file is stopped after this section. If offset is zero, no jump will be performed it can be used to denote a "fill memory only" kind of operation. |
-| `$0001` | Data, used to put data in memory |
-| `$0002` | Initialize memory region (ie: fill) with a byte. Length  (ie, value of zero), which tells the byte the memory region must filled with |
+| `$0000` | Run section, specifies address to start execution. Must be the last section! Bank is ignored and always zero. Offset is used to jump there. Length word must be zero, ie meaning length of 1. Section data must be a byte: zero to disable interrupts before jump, or non-zero to not bother it. Processing of the special-formatted-PRG file is stopped after this section. If offset is zero, no jump will be performed it can be used to denote a "fill memory only" kind of operation. |
+| `$0001` | Data, used to put data into memory, "Data" describes the memory layout must be copied into the memory. |
+| `$0002` | Initialize memory region (ie: fill) with a byte (described by "data"). Length must be zero (ie meaning ONE) which holds the filler byte. |
