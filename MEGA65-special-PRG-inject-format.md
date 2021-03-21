@@ -1,10 +1,12 @@
 # PRG injection
 
-The 'inject prg' feature is designed to quickly load a PRG file as it would be a simple `LOAD` and auto-`RUN` combined. It's can be requested by the command line option `-prg` or via the context-UI-menu.
+The 'inject prg' feature is designed to quickly load a PRG file as it would be a simple `LOAD` and auto-`RUN` combined. It can be requested by the command line option `-prg` or via the context-UI-menu.
 
-However this document now is about a special variant of it, designed for software development for MEGA65 using Xemu/MEGA65 emulator. It uses the same command line option (or the context-menu activation), Xemu decides about the "special" format based on the content of the PRG file.
+However this document now is about a special variant of it, designed for software development for MEGA65 using Xemu/MEGA65 emulator. It uses the same command line option (or the context-menu activation), Xemu decides about the "special" format based on the content of the PRG file. The idea, is to allow to load data into any part of the MEGA65's memory, even at various, multiple places, and also allow to fine control how to start something then to execute.
 
 ## Format
+
+The file size is limit is 32Mbytes. This must be well enough for everybody even with filling the "attic" RAM which is 8Mbyte in size. Xemu (because of design roots) needs to keep the PRG file in memory, thus allowing much more would be a bit dangerous and - IMHO - useless.
 
 ### Header
 
@@ -20,11 +22,11 @@ After this header, one or more sections follows, each section has a section head
 
 ### Section header
 
-(word = 16 bits long unsigned value, long-word = 28 bits - 4 highest bits are ignored - long unsigned value, both are in C64-native byte order)
+(word = 16 bits long unsigned value, long-word = 28 bits - 4 highest bits must be zero - long unsigned value, both are in C64-native byte order)
 
 | size       | description                                          |
 |------------|------------------------------------------------------|
-| 4 bytes    | magic bytes, `$58 $65 $6D $75 $21`                   |
+| 5 bytes    | magic bytes, `$58 $65 $6D $75 $21`                   |
 | word       | type of the section aka type-ID                      |
 | long-word  | length of the section data, **cannot be zero**       |
 | long-word  | offset of the section in memory (starting address)   |
@@ -34,7 +36,7 @@ Note, that **not all sections uses all the section header fields in the same way
 
 Addresses are meant in MEGA65 physical address. Example: $0000D000 does not mean "I/O is mapped there" since that's only a consequence of memory banking already, and not physical addresses.
 
-Note, that memory region `$00020000` - `$0003FFFF` is the ROM. You can overwrite it here, however, your program won't be able to do that! It's your task then, to remove ROM protection if you really want to modify ROM as your own too.
+Note, that memory region `$00020000` - `$0003FFFF` is the ROM. You can overwrite it with the right section offset, however, your program won't be able to do that as its own! It's your task then, to remove ROM protection if you really want to modify ROM as your own too. The reason that MEGA65's ROM is actually RAM, but normally it's write protected to "fake" being a ROM. Enabling to writing it requires a hypervisor call, though the PRG loader can just "poke" the underlying memory without problem.
 
 In theory you can also modify any part of MEGA65 memory map, even I/O area with the MEGA65 "high address" location of that regions, if you really want.
 
