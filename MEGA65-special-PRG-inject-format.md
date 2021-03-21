@@ -49,3 +49,9 @@ Processing of sections are done in order in the file, you can even re-write the 
 | `$0000` | Run section, specifies address to start execution. Must be the last section! Only the low 16 bits of offset used, and in this very case, the actual mapping of emulated machine **counts**. Length word must be **one** meaning one section data byte which means: zero to disable interrupts before jump, or non-zero to not bother it. Processing of the special-formatted-PRG file is stopped after this section. If offset is zero, no jump will be performed it can be used to denote a "fill/copy memory only" kind of operation without actual execution. Every file must have a type-0 section, at the end. |
 | `$0001` | Data, used to put data into memory, "Data" describes the memory layout must be copied into the memory. |
 | `$0002` | Initialize memory region (ie: fill) with a byte (described by "data"). Length must be ONE which holds the filler byte. |
+
+## Tips
+
+Some can even write a loader for this format for the MEGA65, so basically the same file can be loaded into Xemu and a real MEGA65 as well, allowing to reduce the needed amount of work to put development (done on Xemu) into production and/or testing phase on a real MEGA65.
+
+Some compressed section data would be useful, though currently it's not supported.
