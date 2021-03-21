@@ -24,13 +24,13 @@ After this header, one or more sections follows, each section has a section head
 
 (word = 16 bits long unsigned value, long-word = 28 bits - 4 highest bits must be zero - long unsigned value, both are in C64-native byte order)
 
-| size       | description                                          |
-|------------|------------------------------------------------------|
-| 5 bytes    | magic bytes, `$58 $65 $6D $75 $21`                   |
-| word       | type of the section aka type-ID                      |
-| long-word  | length of the section data, **cannot be zero**       |
-| long-word  | offset of the section in memory (starting address)   |
-| n bytes    | data, size is "length of the section data" (unless stated otherwise later!!) |
+| size       | field name  | description                            |
+|------------|-------------|----------------------------------------|
+| 5 bytes    | magic_bytes | magic bytes, `$58 $65 $6D $75 $21`     |
+| word       | type-ID     | type of the section aka type-ID        |
+| long-word  | length      | length of data, **cannot be zero**     |
+| long-word  | offset      | offset of the section in memory (starting address)   |
+| n bytes    | data        | data, size is "length of the section data" (unless stated otherwise later!!) |
 
 Note, that **not all sections uses all the section header fields in the same way or at all**.
 
@@ -44,9 +44,9 @@ Processing of sections are done in order in the file, you can even re-write the 
 
 ### Type of sections
 
-| type-ID | Description|
-|---------|------------|
-| `$0000` | Run section, specifies address to start execution. Must be the last section! Only the low 16 bits of offset used, and in this very case, the actual mapping of emulated machine **counts**. Length word must be **one** meaning one section data byte which means: zero to disable interrupts before jump, or non-zero to not bother it. Processing of the special-formatted-PRG file is stopped after this section. If offset is zero, no jump will be performed it can be used to denote a "fill/copy memory only" kind of operation without actual execution. Every file must have a type-0 section, at the end. The machine initial state after execution will be the "boot state" of C64 or C65 mode, including memory mapping, and anything **expect** the mentioned IRQ disable ability. |
+| type-ID | Description |
+|---------|-------------|
+| `$0000` | "Run/terminate" section, specifies address to start execution. Must be the last section! Only the low 16 bits of offset used, and in this very case, the actual mapping of emulated machine **counts**. Length word must be **one** meaning one section data byte which means: zero to disable interrupts before jump, or non-zero to not bother it. Processing of the special-formatted-PRG file is stopped after this section. If offset is zero, no jump will be performed it can be used to denote a "fill/copy memory only" kind of operation without actual execution. Every file must have a type-0 section, at the end. The machine initial state after execution will be the "boot state" of C64 or C65 mode, including memory mapping, and anything **expect** the mentioned IRQ disable ability. |
 | `$0001` | Data, used to put data into memory, "Data" describes the memory layout must be copied into the memory. |
 | `$0002` | Initialize memory region (ie: fill) with a byte (described by "data"). Length is special here: though it indicates the number of bytes to fill, for real, the section holds only a **single byte** as data, the filler byte. |
 
