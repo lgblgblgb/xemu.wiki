@@ -8,7 +8,15 @@ However this document now is about a special variant of it, designed for softwar
 
 ### Header
 
-Like a real PRG, the two first bytes should be the load address. In case of the special format, it's restricted to have two different load address, either `$801` to denote that C64 mode is requested, or `$2001` for C65 mode. This is about the same as the normal case of PRG file, the difference is after it. After the two bytes (a word) of "mode selector", there must be 5 bytes of zero. This distinguish a normal PRG file from the special format. After this, one or more **sections** follows, each have its own simple header.
+To easy emulation task not to invent a totally new code path, this special formatted "fake" PRG file has a very strict construction to be able to be recognized as such. Exactly these two formats are supported only being the first bytes of the file:
+
+`$01 $08 $00 $00 $00 $00 $00 $58 $65 $6d $75 $2f $4d $45 $47 $41 $36 $35`
+
+`$01 $20 $00 $00 $00 $00 $00 $58 $65 $6d $75 $2f $4d $45 $47 $41 $36 $35`
+
+The first version causes RESET into C64 mode, and then process the file, the second for the default C65 mode. Any other file header causes Xemu to treat the PRG file as a straight PRG file (like even a C64 ...), not this special formatted one! The first two bytes of "load address" here is not a real load address any more, just to help to distinguish the mode (C64/C65) needed.
+
+After this header, one or more sections follows, each section has a section header, and at least one (or more) bytes of data for the section. All sections have the very same section header format, however the section header fields can mean different thing for different type of sections.
 
 ### Section header
 
@@ -16,9 +24,9 @@ Like a real PRG, the two first bytes should be the load address. In case of the 
 
 | size       | description                                          |
 |------------|------------------------------------------------------|
-| 4 bytes    | magic bytes, the string Xemu! in ASCII               |
+| 4 bytes    | magic bytes, `$58 $65 $6D $75 $21`                   |
 | word       | type of the section aka type-ID                      |
-| long-word  | length of the section data                           |
+| long-word  | length of the section data, **cannot be zero**       |
 | long-word  | offset of the section in memory (starting address)   |
 | n bytes    | data, size is "length of the section data"           |
 
