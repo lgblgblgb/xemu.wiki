@@ -16,16 +16,25 @@ Like a real PRG, the two first bytes should be the load address. In case of the 
 |---------|------------------------------------------------------|
 | 4 bytes | magic bytes, the string Xemu! in ASCII               |
 | word    | type of the section aka type-ID                      |
-| word    | length of the section data **- 1**                   |
+| word    | length of the section data                           |
 | word    | bank number (ie in this context: 64K block number)   |
 | word    | offset of the section                                |
-| n bytes | data, size is "length of the section data" (1...65536) |
+| n bytes | data, size is "length of the section data" **PLUS ONE** (1...65536) |
 
-As we can see, data cannot cross 64K boundaries, there must be multiple sections to overcome this limitation. The length information have a shifted meaning, ie `0` length means `1`, and `$FFFF` length means a full 64K (`$10000` bytes). Note, that **not all sections uses all the section header fields in the same way or at all**.
+Data/fill/etc cannot cross 64K boundaries, there must be multiple sections to overcome this limitation. The length information have a shifted meaning, ie `0` length means `1`, and `$FFFF` length means a full 64K (`$10000` bytes). Note, that **not all sections uses all the section header fields in the same way or at all**.
+
+Memory addresses composed from bank number (ie: 64K slice of memory) and offset means the physical memory map of MEGA65. Thus, `bank=0` + `offset $D000` is always RAM, there is no notion that "I/O is mapped there" since that's only a consequence of memory banking already.
+
+Note, that bank 2 and 3 are the ROM. You can overwrite it, however, your program won't be able to do that! It's your task then, to remove ROM protection if you really want to modify ROM as your own too.
+
+In theory you can also modify any part of MEGA65 memory map, even I/O area with the MEGA65 "high address" location of that regions, if you really want.
+
+Processing of sections are done in order in the file, you can even re-write the same area twice, or more.
 
 ### Type of sections
 
 | type-ID | Description|
 |---------|------------|
-| `$0000` | Run section, specifies address to start execution. Must be the last section! Bank is ignored and always zero. Offset is used to jump there. Section data is ignored. Processing of the special-formatted-PRG file is stopped after this section |
-| `$0001` | Data, used to fill memory |
+| `$0000` | Run section, specifies address to start execution. Must be the last section! Bank is ignored and always zero. Offset is used to jump there. Section data byte must be zero to disable interrupts before jump, or non-zero to not bother it. Processing of the special-formatted-PRG file is stopped after this section. If offset is zero, no jump will be performed it can be used to denote a "fill memory only" kind of operation. |
+| `$0001` | Data, used to put data in memory |
+| `$0002` | Initialize memory region (ie: fill) with a byte. Length  (ie, value of zero), which tells the byte the memory region must filled with |
