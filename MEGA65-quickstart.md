@@ -10,7 +10,7 @@ This description applies to first-time users who doesn't have any Xemu/MEGA65 co
 
 This chapter does not deal with these issues, and assumes you have the emulator already. If you need the emulator itself, you can download from: https://github.lgb.hu/xemu/
 
-**Note: if you compiled Xemu by yourself for UNIX systems (including Linux) you may not have menu support (the right click thing) if you didn't have GTK3 development libraries installed at the compilation time, or Xemu has failed to detect it.**
+**Note: if you compiled Xemu by yourself for UNIX systems (including Linux) you may not have menu support (the right click thing) if you didn't have GTK3 development libraries installed at the compilation time, or Xemu has failed to detect it (on Mac and Windows, Xemu uses native APIs of those OSes, so you don't need GTK3 there).**
 
 ## Prepare the ROM
 
