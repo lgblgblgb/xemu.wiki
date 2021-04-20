@@ -10,6 +10,8 @@ This description applies to first-time users who doesn't have any Xemu/MEGA65 co
 
 This chapter does not deal with these issues, and assumes you have the emulator already. If you need the emulator itself, you can download from: https://github.lgb.hu/xemu/
 
+**Note: if you compiled Xemu by yourself for UNIX systems (including Linux) you may not have menu support (the right click thing) if you didn't have GTK3 development libraries installed at the compilation time, or Xemu has failed to detect it.**
+
 ## Prepare the ROM
 
 Xemu/MEGA65 needs the Commodore 65 ROM file. This file is copyrighted by its respective owner, and cannot be distributed within the project. So, unfortunately I cannot include it, or give an easy way to install for you automatically, it could cause legal problems. So, Xemu is distributed without any ROM or other "binary blob" and it's the user responsibility to get those files. In case of the MEGA65 emulator, you have one such a file. To give you some hint, visit this page (... and scroll down to the end of the page ...) and download the "probably mentioned" 128K sized ROM image only by yourself (you don't need the character ROM, since it can be extracted from the whole ROM image automatically): https://github.com/MEGA65/mega65-core
