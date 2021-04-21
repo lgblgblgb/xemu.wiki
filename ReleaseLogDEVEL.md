@@ -2,4 +2,4 @@
 
 * Master branch release log: https://github.com/lgblgblgb/xemu/wiki/ReleaseLog
 * Commit log of the dev branch: https://github.com/lgblgblgb/xemu/commits/dev
-* Download binaries (for master or dev): https://github.lgb.hu/xemu/
+* Download binaries (for master/dev/next): https://github.lgb.hu/xemu/
