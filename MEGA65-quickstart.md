@@ -18,9 +18,13 @@ Xemu/MEGA65 needs the Commodore 65 ROM file. This file is copyrighted by its res
 
 **In nutshell, download the mentioned 128K sized file and save it somewhere on your computer ready to be used later. Do not forget where you put that file, Xemu will ask for it!**
 
+### Updating the ROM
+
+If you installed wrong ROM version, or you decide later, to use another ROM, you can do it. See later, it's selecting "SD-card >> Update files on SD image" from the menu (**beware, it replaces your default D81 as well**).
+
 ## Some UI experience
 
-It's important to remember, that **accessing Xemu's menu is done by right mouse clicking into the emulator window**. Left click will does something different: it grabs your mouse and enter into mouse emulation mode (you can cancel it with pressing both SHIFTs together on your keyboard).
+It's important to remember, that **accessing Xemu's menu is done by right mouse clicking into the emulator window**. Left click will does something different: it grabs your mouse and enter into mouse emulation mode (you can cancel it with pressing both SHIFTs together on your keyboard). Though in newer Xemu builds, mouse grabbing is disabled by default since it causes some unwanted surprise for many people (you can still enable it via the menu, if you really need mouse emulation as well).
 
 ## First launch of the Xemu/MEGA65 emulator
 
@@ -41,6 +45,8 @@ Xemu offers two useful functionalities built-in to help you here. It's provided 
 At this point, you need to do only one thing, to install/update the needed files on the SD-card image.
 
 **Select the "SD-card >> Update files on SD image" menu point this time. It will asks for the ROM image, you have already downloaded**
+
+**Beware, this replaces your default D81 as well**
 
 This latter functionality uses your provided ROM image to put onto the SD-card, also with several other files which can be provided by Xemu itself, since the lack of any legal/license problem (ie mega65-core components).
 
