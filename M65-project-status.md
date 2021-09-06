@@ -1,6 +1,6 @@
 You may also want to visit Xemu's **[github issues page](https://github.com/lgblgblgb/xemu/issues?q=is%3Aissue+label%3AMEGA65+is%3Aopen)**.
 
-Note, **DONE** does not mean that it's 100% complete or 100% bug-free necessarily. It merely means, it's "good enough" to be used, minor issues can still exists. Always read the comments column as well. And remember, even MEGA65 is not "100%" or "ready", Xemu emulation of MEGA65 is certainly the same, or "worse" as it also requires to follow/write the emulation on MEGA65 design changes with very limited human resources to write the emulator. Please note, that this information can be outdated, though I try my best not to forget to update this page regularly.
+Note, **DONE** does not mean that it's 100% complete or 100% bug-free necessarily. It merely means, it's "good enough" in most cases, minor issues can still exists. Always read the comments column as well. And remember, even MEGA65 is not "100%" or "ready", Xemu emulation of MEGA65 is certainly the same, or "worse" as it also requires to follow/write the emulation on MEGA65 design changes with very limited human resources to write the emulator. Please note, that this information can be outdated, though I try my best not to forget to update this page regularly.
 
 I may not include every features which are natural to have (to be able to have a working emulator at all for practical reasons), so there can be seemingly "too many" unresolved issues and "MISSING" designations in this table by first glance. For completeness though, I include many "DONE" and "MOSTLY DONE" entires where it's handy to have some comments.
 
@@ -53,50 +53,71 @@ certain discrete time intervals (about 10-20 msec) thus, for example digi playba
 <tr><td colspan=3><i>Note: video/VIC emulation is scanline based, thus limited in precision. This design choice is more or less a must, as MEGA65 is too fast (by CPU and also by pixel clock of VIC-IV, also overloaded with features for VIC-IV) to have real-time emulation on an average PC with pixel timing accuracy</i><br></td></tr>
 
 
-<tr><td>Generic VIC features</td><td><b>INCOMPLETE</b></td><td>Scanline-based emulation (it was "full frame in once" theory before which was really bad), no border is emulated, max of 200 lines, max of 640 pixels per scanlines.</td></tr>
-<tr><td>VIC-2 features</td><td><b>INCOMPLETE</b></td><td>Things should be more or less OK, however there is no scroll, no border, 38/24 mode, emulation is raster-line based precision only</td></tr>
-<tr><td>VIC-X sprites</td><td><b>BAD</b></td><td>Currently sprites cannot be "behind" the gfx/text, and no raster tricks would work at all (like sprite multiplexing, etc)</td></tr>
-<tr><td>VIC-3 bitplane modes</td><td><b>INCOMPLETE</b></td><td>Supported (320x200/256 colour mode works with 8 bitplanes), however interlacing etc is not supported, Sprites+bitplane modes are totally untested, bitplane mode with hardware attributes is not supported</td></tr>
-<tr><td>VIC-3 other features</td><td><b>PARTLY DONE</b></td><td>No V400, no interlace, no H1280, no screen positioning ... H640 should work (for legacy modes and bitplane modes as well). No HW DAT. Hardware attributes at least in text mode is supported.</td></tr>
-<tr><td>VIC-4 16 bit text mode</td><td><b>TODO</b></td><td>Merely enough to show boot logo and KS screen</td></tr>
-<tr><td>VIC-4 advanced sprites</td><td><b>TODO</b></td></tr>
+<tr><td>Video standards and screen</td><td><b>DONE</b></td><td>PAL/NTSC software/user controllable, with/without reduced border, emulator-specific auto-resize window to avoid non-integer scaling if it's possible (not in full-screen mode)</td></tr>
+
+<tr><td>Resolutions</td><td><b>DONE</b></td><td>H640/H320 (note, the obscure H1280 mode of C65 is not supported by MEGA65 either), V200/V400</td></tr>
+
+<tr><td>Palettes</td><td><b>DONE</b></td><td>4 of 256-element palettes (C65 supported a single palette), RGB</td></tr>
+
+<tr><td>VIC-II features</td><td><b>PARTLY DONE</b></td><td>C65 (VIC-III), MEGA65 (VIC-IV) and Xemu: none of them have full VIC-II compatibility, as all of these implementations are fundamentally different from VIC-II. Thus, some can't expect to run very-tech-nature VIC-II demo effects. Though, MEGA65's and Xemu's VIC-II compatibility in some respects are already better than C65 ever had (there was not even designed to have full VIC-II compatibility)</td></tr>
+
+<tr><td>VIC-III bitplanes</td><td><b>MOSTLY DONE</b></td><td>bitplanes are not so much preferred by MEGA65 (native VIC-IV solutions are recommended) since bitplanes for a 8 bit system (especially how VIC-III solved it) is kind of odd thing to do. Some features can be missing from Xemu, but probably from MEGA65 as well (most notably: H1280 support, combined hardware attributes with bitplanes, I'm not sure). MEGA65's ability to relocate bitplane bank (not a C65 feature) is supported.</td></tr>
+
+<tr><td>VIC-III hardware attributes</td><td><b>MOSTLY DONE</b></td><td>there can be some missing features especially when combined with some modes (see above with bitplanes for example)</td></tr>
+
+<tr><td>Sprites (in general)</td><td><b>MOSTLY DONE</b></td><td>Sprite collision is partly implemented (cannot generate IRQs, maybe not precise enough), there is no sprite-overflow to the left from the right when extreme X coordinates are used</td></tr>
+
+<tr><td>VIC-IV advanced sprites</td><td><b>DONE</b></td><td>16 colour sprites, relocatable sprite pointers, sprite Y size enhancements. But note about the general issue(s) with sprite mentioned at "<i>Sprites (in general)</i>", above.</td></tr>
+
+<tr><td>VIC-IV specific video modes</td><td><b>MOSTLY DONE</b></td><td>16 bit char mode, FCM (full-colour, 256 colours), NCM (nybble-colour, 16 colours) cell modes. There can be several "minor" issues as this is the part of MEGA65 which is very complex, and hard to emulate especially with good performance</td></tr>
+
+<tr><td>VIC-IV RRB</td><td><b>MOSTLY DONE</b></td><td>RRB = Raster Rewrite Buffer, MEGA65 does not have framebuffer (it's not an emulator, unlike Xemu, but real hardware) but it does have a single raster worth of memory which can be used to "jump back" and create interesting effects with this technique, quite powerfull - hard to emulate well ;)</td></tr>
 
 
+<tr><th colspan=3><hr>OTHER HARDWARE ELEMENTS<hr></th></tr>
 
 
-<tr><td>4510GS/M65 CPU: 32 bit load/store </td><td> <b>DONE</b></td></tr>
-<tr><td>4510GS/M65 CPU: 32 bit far call/return </td><td> <b>TODO</b></td></tr>
-<tr><td>C65 MAP support </td><td> <b>DONE</b></td></tr>
-<tr><td>M65 MAP extensions </td><td> <b>DONE</b> </td><td> Should be tested, checked</td></tr>
-<tr><td>C65 VIC-3 $30 ROM mapping </td><td> <b>DONE</b></td></tr>
-<tr><td>M65 hypervisor memory mapping </td><td> <b>DONE</b> </td><td> Hypervisor memory can be only accessed in hypervisor mode even with flat 32 addressing</td></tr>
-<tr><td>M65 hypervisor state save/restore </td><td> <b>ALMOST DONE?</b> </td><td> Should be tested, maybe not fully complete!</td></tr>
-<tr><td>M65 hypervisor trapping </td><td> <b>MAYBE DONE</b> </td><td> Checking for all possibilities should be done!</td></tr>
-<tr><td>M65 boot test (original SD image)</td><td> <b>PASSING</b> </td></tr>
-<tr><td>M65 internal 28-bit linear addresses </td><td> <b>DONE</b> </td><td> However it can be optimized later for speed</td></tr>
-<tr><td>I/O mapping</td><td><b>INCOMPLETE</b></td><td>No distinct areas in MB=$FF for different I/O modes</td></tr>
-<tr><td>Slow RAM area</td><td><b>UNKNOWN</b></td><td>I have not enough information how "ROM/RAM shadowing" works exactly, the current implementation <i>seems</i> allow kickstart to load C65 ROM by itself, and boot into C65 mode though</td></tr>
-<tr><td>CPU speed control</td><td><b>MISSING</b></td><td>C65 CPU speed is supported only, with the exception of "average" slow-down for C64 mode</td></tr>
-<tr><td>CIA speed/clock</td><td><b>PARTLY DONE</b></td><td>"CIAs" (actually part of 4510) get always ~1MHz clock now, however the the time resolution of timers are only 64usec (one scanline for VIC)</td></tr>
-<tr><td>CIA emulation</td><td><b>PRIMITIVE</b></td><td>Only sufficient for IRQ generation (primarily for C64 mode) and KBD scan. CIA-2 supports NMI generation</td></tr>
-<tr><td>DMAgic</td><td><b>PARTLY DONE</b></td><td>Supports for M65 full memory map. MIX/SWAP special operations can be wrong! No emulator control over long DMA operation. Unknown, if DMA operation can be "paused" in case of IRQ/NMI/possible hypervisor trap. May affect the C65 emulator as well.</td></tr>
-<tr><td>SID/audio</td><td><b>INCOMPLETE</b></td><td>SIDs are emulated with the `webSID` project code base, but sync is totally wrong, so the result is kinda of well ... "interesting"</td></tr>
-<tr><td>Ethernet</td><td><b>TODO</b></td><td>Hard to do, or must be done in an OS-specific way, maybe Windows cannot be supported (by me ...)</td></tr>
-<tr><td>D81 mounting</td><td><b>DONE/TESTING</b></td></tr>
-<tr><td>SD card read access</td><td><b>DONE</b></td><td>However no BUSY-state, it's "ready" with no emulated CPU time passed</td></tr>
-<tr><td>SD card write access</td><td><b>TODO</b></td></tr>
-<tr><td>F011 (disk) read</td><td><b>WORKS/TESTING</b></td><td>Seems to work in both of C65/M65 emulators</td></tr>
-<tr><td>F011 (disk) <b>write</b></td><td><b>PROBLEMS</b></td><td>C65 emulator works, M65 doesn't so much. However the real M65 has issues here as well.</td></tr>
+<tr><td>CIA</td><td><b>PARTLY DONE</b></td><td>"CIAs" (actually part of 4510 on C65) have a rudimentary Xemu emulation currently, suitable for running the ROM itself, but may lack advanced features even compared to a C64 only. Interrupt/timer precision is limited, missing some MEGA65 extensions of the CIAs. TOD is not writable, always represents the current system time.</td></tr>
 
-<tr><th colspan=3><hr>Emulator specific features<hr></th></tr>
+<tr><td>MEGA65 RTC, NVRAM</td><td><b>DONE</b></td><td>NVRAM state is load/saved from/to a file by Xemu on start/exit to keep values</td></tr>
 
-<tr><td>Command line </td><td> <b>DONE</b> </td><td> Command-line framework is implemented on project level</td></tr>
-<tr><td>Config file </td><td> <b>TODO</b> </td><td> Supporting configuration file is possible now with the command line interface's parser, but some developments are needed ...</td></tr>
-<tr><td>Snapshot </td><td> <b>WORKS, INACCURATE</b> </td><td> Snapshot framework on project level, hw emu components have savers/loaders</td></tr>
-<tr><td>OSD </td><td> <b>TODO</b> </td><td> There is some OSD-specific feature in Xemu, but not used currently at all</td></tr>
-<tr><td>JS/HTML target </td><td> <b>PRE-ALPHA</b> </td><td> Able to compile things for the "web" instead of native app. Cannot be done without hacks in the source. Maybe not every emulators will support this ever (eg M65 emulator needs just too big data structures for this, C65 emulator would be OK)</td></tr>
-<tr><td>Native GUI elements </td><td> <b>TODO</b> </td><td> For at least file selector boxes, native host OS GUI window should be used. It's done in the already merged Xep128 (ep128 target) but not for OSX (Linux, using GTK3 and Windows native UI). Not used in Xemu yet, other than the Xep128 target.</td></tr>
-<tr><td>Emulator menu system </td><td> <b>TODO</b> </td><td> Maybe via OSD-stuff or such (other than the file selector?) in the future.</td></tr>
+<tr><td>Ethernet</td><td><b>OUTDATED AND<br>LINUX ONLY</b></td><td>MEGA65's Ethernet controller was emulated by Xemu, but it was Linux only (used Linux specific feature). Also, meanwhile MEGA65 changed the behaviour of the Etehrnet controll in the design, so Xemu's implementation currently does not reflect how it should work. Should be rewritten for the current behaviour, and probably trying to support non-Linux OS'es as well (<a href="https://github.com/lgblgblgb/xemu/issues/242">ISSUE-242</a>).</td></tr>
+
+<tr><td>MEGA65 SD controller</td><td><b>MOSTLY DONE</b></td><td>for most uses-cases it works, however it can have its issues especially when combined with newer Hyppos. Timing is incorrect.</td></tr>
+
+<tr><td>F011 FDC controller</td><td><b>MOSTLY DONE</b></td><td>for most uses-cases it works, however it can have its issues especially if a software want to directly controlling it (bypassing ROM) and depends on accurate timing and accurate FSM (finite-state-machine) transitions</td></tr>
+
+<tr><td>IEC bus and IEC devices</td><td><b>MISSING</b></td><td>C65 and MEGA65 has IEC bus, you can even hook up 1541, or your SD2IEC, whatever (note, the internal floppy drive of C65/MEGA65 is <b>not</b> IEC based solution!). Xemu currently does not even emulate the IEC bus, surely not then devices on IEC bus</td></tr>
+
+<tr><td>Cartridges</td><td><b>MISSING</b></td><td>C65 has its own cartridge port, not compatible with C64 at all. MEGA65 changed that to a C64-compatible cartridge port. Currently there is even not plans for Xemu to support any kind of cartridges though (like CRT files, or whatever). To my best knowledge, there are no MEGA65 specific cartridges yet, an existing "soft-cartridge" (ie CRT file or something) then much better to be used with a C64 emulator, not a MEGA65 emulator</td></tr>
+
+
+<tr><th colspan=3><hr>SYSTEM SOFTWARE<hr></th></tr>
+
+
+<tr><td>HYPPO</td><td><b>INCLUDED, WORKS<br>GETTING OUTDATED</b></td><td>HYPPO is the "system software" - also known as hypervisor - of MEGA65. Currently Xemu uses an embedded real MEGA65 Hyppo, since its version is very much bound to the actual hardware (or emulation of it, in case of Xemu). There is plan for Xemu to support a much decent HYPPO, however that's a big task (<a href="https://github.com/lgblgblgb/xemu/issues/140">ISSUE-140</a>).</td></tr>
+
+
+<tr><th colspan=3><hr>EMULATED INPUT DEVICES<hr></th></tr>
+
+
+<tr><td>Keyboard</td><td><b>DONE,<br>KEYMAP DIFFICULTIES</b></td><td></td></tr>
+
+<tr><td>Mouse</td><td><b>DONE</b></td><td>Emulated via the SID as should be. Normally Xemu does not emulate a mouse, you have to enable "mouse grab mode", then you can enter into the grab/emulation mode with left clicking into the emulator window</td></tr>
+
+<tr><td>Joystick</td><td><b>DONE,<br>SINGLE ONE ONCE</b></td><td>Joystick is emulated via numeric keypad, or using an USB attached game controller / joystick. Currently there is not possible to emulate two joysticks at once, like with two USB game controller attached (or using two different controls of the same controller).</td></tr>
+
+<tr><td>Lightpen</td><td><b>??</b></td><td>Place holder, I have to look after the status, even I can't remember :-O Note, on the MegaPhone, lightpen would mean the touch screen. Surely Xemu currently does not emulate different MEGA65 "flavours" (like the desktop one vs the MegaPhone) but at some point in the future, it can be a new Xemu feature as they have slight differences.</td></tr>
+
+
+<tr><th colspan=3><hr>EMULATOR-SPECIFIC FEATURES<hr></th></tr>
+
+
+<tr><td>Command line</td><td><b>DONE</b></td><td>Command-line framework is implemented on project level</td></tr>
+
+<tr><td>Config file</td><td><b>DONE,<br>NO SAVE</b></td><td>Xemu can use config file for default values (same as with the command line), though currently you must edit such a file by hand, and you can't save a config file from the emulator itself to store the current settings as a config file.</td></tr>
+
+<tr><td>Snapshot</td><td><b>BAD, OUTDATED</b></td><td> Snapshot framework on project level, hw emu components have savers/loaders. However currently the MEGA65 emulator inside the Xemu projects superseeded the state info saving code almost everywhere, thus cannot be expected at the moment that it works at all. Currently there are no plans to fix this, till Xemu emulation of MEGA65 becomes about feature complete and some work can be done on a relative stable state then.</td></tr>
 
 </tbody>
 </table>
