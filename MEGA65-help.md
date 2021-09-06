@@ -4,3 +4,4 @@ Xemu is a multi-target emulator, capable of emulating MEGA65 as well (currently 
 
 * Download Xemu which also contains the MEGA65 emulator: https://github.lgb.hu/xemu/
 * [[MEGA65 quickstart]] - **_first time preparation_** (SD-card image file, ROM image, ...)
+* [[Emulation status|M65 project status]] - (hopefully ...) current status of Xemu's MEGA65 emulation
