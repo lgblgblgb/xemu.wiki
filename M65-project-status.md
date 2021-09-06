@@ -126,15 +126,12 @@ certain discrete time intervals (about 10-20 msec) thus, for example digi playba
 
 <table>
 <thead>
-	<tr><th>Feature</th><th>Status</th><th>Comments</th></tr>
+<tr><th>Software</th><th>Status</th><th>Comments</th></tr>
 </thead>
 <tbody>
-<tr><td>Kickstart booting </td><td> <b>WORKS</b> </td><td> Missing scanline-based and border emulation won't show the "stripped border" though during the SD card init</td></tr>
-<tr><td>C65 ROM           </td><td> <b>WORKS</b> </td></tr>
-<tr><td>Raster65          </td><td> <b>AWFUL</b>  </td><td> Missing scaling/scrolling features, no faster CPU emulation, very slow, etc</td></tr>
-<tr><td>GEOS              </td><td> <b>FAILING</b> </td><td>  Hangs on disk I/O even with the C65/M65 specific drivers for KERNAL</td></tr>
-<tr><td>Synthmark64       </td><td> <b>WORKS</b> </td><td> However the result may or may not correct even for C64 mode default settings</td></tr>
-<tr><td>Bouldermark       </td><td> <b>MOSTLY OK</b> </td><td> Works, but missing fine scroll VIC-II feature makes scrolling ugly</td></tr>
+
+<tr><td>MEGA65 HYPPO      </td><td> <b>WORKS</b> </td><td>though currently a quite old HYPPO is used with Xemu</td></tr>
+<tr><td>C65-ROM           </td><td> <b>WORKS</b> </td><td>no known issues</td></tr>
 
 </tbody>
 </table>
