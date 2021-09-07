@@ -16,9 +16,9 @@ I may not include every features which are natural to have (to be able to have a
 <tr><th colspan=3><hr>CPU and MEMORY<hr></th></tr>
 
 
-<tr><td>Full 65CE02 CPU opcode set </td><td> <b>DONE</b> </td><td> 6502/65C02 (with Z=0) test suite passes, decimal mode test OK (though MEGA65 and Xemu uses NMOS BCD behaviour rather than CMOS), some opcode cycle-time may differ from MEGA65 (on-going changes in MEGA65), RMW opcode behaviour is not CMOS (following the design choice of MEGA65 - helps a lot with C64 compatibility in contrast of a real C65), NMOS opcodes are not supported (neither MEGA65, though an NMOS CPU "persona" is planned), MAP/EOM semantic</td></tr>
+<tr><td>Full 65CE02 CPU opcode set + MAP/EOM</td><td> <b>DONE</b> </td><td> 6502/65C02 (with Z=0) test suite passes, decimal mode test OK (though MEGA65 and Xemu uses NMOS BCD behaviour rather than CMOS), some opcode cycle-time may differ from MEGA65 (on-going changes in MEGA65), RMW opcode behaviour is not CMOS (following the design choice of MEGA65 - helps a lot with C64 compatibility in contrast of a real C65), NMOS opcodes are not supported (neither MEGA65, though an NMOS CPU "persona" is planned), MAP/EOM semantic of C65 (with enhanced MEGA65 MAP functionality)</td></tr>
 
-<tr><td>MEGA65 32-bit addressing</td><td> <b>DONE</b></td><td><code>OP [ZP],Z</code> format (<code>NOP</code> as prefix), using 4 bytes of ZP locations to form a 32 bit address (actually only 28 bits are used), the extra time needed for this addressing mode is not emulated though</td></tr>
+<tr><td>MEGA65 32-bit addressing</td><td> <b>DONE</b></td><td><code>OP [ZP],Z</code> format (must be prefixed with <code>NOP</code>), using 4 bytes of ZP locations to form a 32 bit address (actually only 28 bits are used), the extra time needed for this addressing mode is not emulated though</td></tr>
 
 <tr><td>MEGA65 32-bit "Q" register and associated opcodes</td><td><b>MISSING</b></td><td><a href="https://github.com/lgblgblgb/xemu/issues/202">ISSUE-202</a></td></tr>
 
@@ -50,7 +50,8 @@ certain discrete time intervals (about 10-20 msec) thus, for example digi playba
 
 
 <tr><th colspan=3><hr>VIDEO<hr></th></tr>
-<tr><td colspan=3><i>Note: video/VIC emulation is scanline based, thus limited in precision. This design choice is more or less a must, as MEGA65 is too fast (by CPU and also by pixel clock of VIC-IV, also overloaded with features for VIC-IV) to have real-time emulation on an average PC with pixel timing accuracy</i><br></td></tr>
+<tr><td colspan=3><i>Note: video/VIC emulation is scanline based, thus limited in precision. This design choice is more or less a must, as MEGA65 is too fast (by CPU and also by pixel clock of VIC-IV, also overloaded with features for VIC-IV) to have real-time emulation on an average PC with pixel timing accuracy</i>
+See the list of <a href="https://github.com/lgblgblgb/xemu/issues?q=is%3Aopen+label%3AVIC-IV+label%3Atarget%3AMEGA65">pending issues</a>.<br></td></tr>
 
 
 <tr><td>Video standards and screen</td><td><b>DONE</b></td><td>PAL/NTSC software/user controllable, with/without reduced border, emulator-specific auto-resize window to avoid non-integer scaling if it's possible (not in full-screen mode)</td></tr>
@@ -79,7 +80,11 @@ certain discrete time intervals (about 10-20 msec) thus, for example digi playba
 
 <tr><td>CIA</td><td><b>PARTLY DONE</b></td><td>"CIAs" (actually part of 4510 on C65) have a rudimentary Xemu emulation currently, suitable for running the ROM itself, but may lack advanced features even compared to a C64 only. Interrupt/timer precision is limited, missing some MEGA65 extensions of the CIAs. TOD is not writable, always represents the current system time.</td></tr>
 
-<tr><td>MEGA65 RTC, NVRAM</td><td><b>DONE</b></td><td>NVRAM state is load/saved from/to a file by Xemu on start/exit to keep values</td></tr>
+<tr><td>MEGA65 RTC, NVRAM</td><td><b>MOSTLY DONE</b></td><td>NVRAM state is load/saved from/to a file by Xemu on start/exit to keep values. Currently it's not possible to set RTC, it's always reflects the current system time.</td></tr>
+
+<tr><td>Hardware multiplier/divider</td><td><b>DONE</b></td><td>BASIC65 also uses it to speed up some routines.</td></tr>
+
+<tr><td>Hardware "FPU" (<b>fixed</b> point unit)</td><td><b>MISSING</b></td><td>Note: even on MEGA65 it currently does not work, AFAIK</td></tr>
 
 <tr><td>Ethernet</td><td><b>OUTDATED AND<br>LINUX ONLY</b></td><td>MEGA65's Ethernet controller was emulated by Xemu, but it was Linux only (used Linux specific feature). Also, meanwhile MEGA65 changed the behaviour of the Etehrnet controll in the design, so Xemu's implementation currently does not reflect how it should work. Should be rewritten for the current behaviour, and probably trying to support non-Linux OS'es as well (<a href="https://github.com/lgblgblgb/xemu/issues/242">ISSUE-242</a>).</td></tr>
 
@@ -92,10 +97,18 @@ certain discrete time intervals (about 10-20 msec) thus, for example digi playba
 <tr><td>Cartridges</td><td><b>MISSING</b></td><td>C65 has its own cartridge port, not compatible with C64 at all. MEGA65 changed that to a C64-compatible cartridge port. Currently there is even not plans for Xemu to support any kind of cartridges though (like CRT files, or whatever). To my best knowledge, there are no MEGA65 specific cartridges yet, an existing "soft-cartridge" (ie CRT file or something) then much better to be used with a C64 emulator, not a MEGA65 emulator</td></tr>
 
 
-<tr><th colspan=3><hr>SYSTEM SOFTWARE<hr></th></tr>
+<tr><th colspan=3><hr>SYSTEM SOFTWARE AND FUNCTIONALITY<hr></th></tr>
 
 
-<tr><td>HYPPO</td><td><b>INCLUDED, WORKS<br>GETTING OUTDATED</b></td><td>HYPPO is the "system software" - also known as hypervisor - of MEGA65. Currently Xemu uses an embedded real MEGA65 Hyppo, since its version is very much bound to the actual hardware (or emulation of it, in case of Xemu). There is plan for Xemu to support a much decent HYPPO, however that's a big task (<a href="https://github.com/lgblgblgb/xemu/issues/140">ISSUE-140</a>).</td></tr>
+<tr><td>HYPPO</td><td><b>INCLUDED, WORKS,<br>GETTING OUTDATED</b></td><td>HYPPO is the "system software" - also known as hypervisor - of MEGA65. Currently Xemu uses an embedded real MEGA65 Hyppo, since its version is very much bound to the actual hardware (or emulation of it, in case of Xemu). There is plan for Xemu to support a much decent HYPPO, however that's a big task (<a href="https://github.com/lgblgblgb/xemu/issues/140">ISSUE-140</a>).</td></tr>
+
+<tr><td>FREEZER</td><td><b>MISSING</b></td><td>Freezer cannot be used inside MEGA65 emulation yet. To remedy the problem, first, a newer HYPPO must be used, see above</td></tr>
+
+<tr><td>MATRIX MODE</td><td><b>MISSING</b></td><td>Matrix mode itself is just the "HUD console" itself, for the actual functionality, it's the debug monitor capabilities, see below.</td></tr>
+
+<tr><td>DEBUG MONITOR</td><td><b>PARTLY DONE</b></td><td>MEGA65 has a serial (over USB) console to be able to used with external debuggers/monitors. Xemu has similar interface but implemented
+over TCP/IP because of the constraint not being a real hardware. This interface lacks some features and also have various problems currently, unfortunately. Matrix mode itself is just
+a "HUD console" to access that (command line driven) interface without any client attached as a debugger.</td></tr>
 
 
 <tr><th colspan=3><hr>EMULATED INPUT DEVICES<hr></th></tr>
@@ -117,12 +130,33 @@ certain discrete time intervals (about 10-20 msec) thus, for example digi playba
 
 <tr><td>Config file</td><td><b>DONE,<br>NO SAVE</b></td><td>Xemu can use config file for default values (same as with the command line), though currently you must edit such a file by hand, and you can't save a config file from the emulator itself to store the current settings as a config file.</td></tr>
 
-<tr><td>Snapshot</td><td><b>BAD, OUTDATED</b></td><td> Snapshot framework on project level, hw emu components have savers/loaders. However currently the MEGA65 emulator inside the Xemu projects superseeded the state info saving code almost everywhere, thus cannot be expected at the moment that it works at all. Currently there are no plans to fix this, till Xemu emulation of MEGA65 becomes about feature complete and some work can be done on a relative stable state then.</td></tr>
+<tr><td>Snapshot</td><td><b>BAD, OUTDATED</b></td><td> Snapshot framework on project level, hw emu components have savers/loaders. However currently the MEGA65 emulator inside the Xemu projects superseeded the state info saving code almost everywhere, thus cannot be expected at the moment that it works at all. Currently there are no plans to fix this, till Xemu emulation of MEGA65 becomes about feature complete and some work can be done on a relative stable state then. On the long term, I am not sure if I even want this, as MEGA65's FREEZER makes that possible to save state of the machine, and with
+furute Xemu support, it's even possible - in theory - to exchange saved states between a real machine and the emulator.</td></tr>
+
+
+<tr><th colspan=3><hr>EMULATOR PLATFORMS<hr></th></tr>
+
+
+<tr><td>Linux/UNIX</td><td><b>WORKS</b></td><td>The main platform I use for evelopment (Linux, though it should be OK on other UNIX-like systems as well, at least FreeBSD has been
+tried). Xemu can utilize GTK3 as UI elements on this platform. It's said it's also OK on Rapsberry-Pi, though the performance can be a bottleneck there.</td></tr>
+
+<tr><td>Windows</td><td><b>WORKS</b></td><td>There can be some issues, but nothing show stopper to my best knowledge. For windows, even a version is provided with an Installer.</td></tr>
+
+<tr><td>Mac</td><td><b>WORKS</b></td><td>Xemu on Mac lacks some UI capabilities currently, namely no 'tick marks' and lack of save dialog support
+(<a href="https://github.com/lgblgblgb/xemu/issues/227">ISSUE-227</a>). For Mac, even a version is provided as a DMG file.
+</td></tr>
+
+<tr><td>HTML/JS (in browser)</td><td><b>NOT WORKING</b></td><td>With <code>emscripten</code>, it's possible to compile Xemu to be able run inside a web browser. In theory. The current
+state of MEGA65 emulation required some hacks which breaks the support, and even if it works, it's questionable that the emulation is usable at all</td></tr>
 
 </tbody>
 </table>
 
 ## Compatibility tests
+
+You may want to check out the very current status <b><a href="https://github.com/lgblgblgb/xemu/issues?q=is%3Aopen+label%3Acompatibility-example+label%3Atarget%3AMEGA65">HERE</a></b>.
+
+This section below is especially a "TODO" kind of place :)
 
 <table>
 <thead>
