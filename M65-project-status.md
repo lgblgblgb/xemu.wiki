@@ -20,7 +20,7 @@ I may not include every features which are natural to have (to be able to have a
 behaviour rather than CMOS), some opcode cycle-time may differ from MEGA65 (on-going changes in MEGA65), RMW opcode behaviour is not CMOS (following the design choice of MEGA65 -
 helps a lot with C64 compatibility in contrast of a real C65).</td></tr>
 
-<tr><td>NMOS 6510 opcodes</td><td><b>MISSING,<br>NOT-ON-HW</b></td>Note: AFAIK even real MEGA65 does not implement yet the planned "NMOS CPU persona" mode for better C64 compatibility to be
+<tr><td>NMOS 6510 opcodes</td><td><b>MISSING,<br>NOT-ON-HW</b></td><td>Note: AFAIK <b>even real MEGA65 does not implement yet</b> the planned "NMOS CPU persona" mode for better C64 compatibility to be
 able to execute programs using "illegal opcodes" of the NMOS 65xx CPUs.</td></tr>
 
 <tr><td>MEGA65 32-bit addressing</td><td> <b>DONE</b></td><td><code>OP [ZP],Z</code> format (must be prefixed with <code>NOP</code>), using 4 bytes of ZP locations to form a 32 bit
