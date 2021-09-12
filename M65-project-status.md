@@ -1,4 +1,4 @@
-You may also want to visit Xemu's **[github issues page](https://github.com/lgblgblgb/xemu/issues?q=is%3Aissue+label%3AMEGA65+is%3Aopen)**.
+You may also want to visit Xemu's **[github issues page](https://github.com/lgblgblgb/xemu/issues?q=is%3Aissue+is%3Aopen+label%3Atarget%3AMEGA65)**.
 
 Note, **DONE** does not mean that it's 100% complete or 100% bug-free necessarily. It merely means, it's "good enough" in most cases, minor issues can still exists. Always read the comments column as well. And remember, even MEGA65 is not "100%" or "ready", Xemu emulation of MEGA65 is certainly the same, or "worse" as it also requires to follow/write the emulation on MEGA65 design changes with very limited human resources to write the emulator. Please note, that this information can be outdated, though I try my best not to forget to update this page regularly.
 
@@ -16,13 +16,22 @@ I may not include every features which are natural to have (to be able to have a
 <tr><th colspan=3><hr>CPU and MEMORY<hr></th></tr>
 
 
-<tr><td>Full 65CE02 CPU opcode set + MAP/EOM</td><td> <b>DONE</b> </td><td> 6502/65C02 (with Z=0) test suite passes, decimal mode test OK (though MEGA65 and Xemu uses NMOS BCD behaviour rather than CMOS), some opcode cycle-time may differ from MEGA65 (on-going changes in MEGA65), RMW opcode behaviour is not CMOS (following the design choice of MEGA65 - helps a lot with C64 compatibility in contrast of a real C65), NMOS opcodes are not supported (neither MEGA65, though an NMOS CPU "persona" is planned), MAP/EOM semantic of C65 (with enhanced MEGA65 MAP functionality)</td></tr>
+<tr><td>Full 65CE02 CPU opcode set + MAP/EOM</td><td> <b>DONE</b> </td><td> 6502/65C02 (with Z=0) test suite passes, decimal mode test OK (though MEGA65 and Xemu uses NMOS BCD
+behaviour rather than CMOS), some opcode cycle-time may differ from MEGA65 (on-going changes in MEGA65), RMW opcode behaviour is not CMOS (following the design choice of MEGA65 -
+helps a lot with C64 compatibility in contrast of a real C65).</td></tr>
 
-<tr><td>MEGA65 32-bit addressing</td><td> <b>DONE</b></td><td><code>OP [ZP],Z</code> format (must be prefixed with <code>NOP</code>), using 4 bytes of ZP locations to form a 32 bit address (actually only 28 bits are used), the extra time needed for this addressing mode is not emulated though</td></tr>
+<tr><td>NMOS 6510 opcodes</td><td><b>MISSING,<br>NOT-ON-HW</b></td>Note: AFAIK even real MEGA65 does not implement yet the planned "NMOS CPU persona" mode for better C64 compatibility to be
+able to execute programs using "illegal opcodes" of the NMOS 65xx CPUs.</td></tr>
+
+<tr><td>MEGA65 32-bit addressing</td><td> <b>DONE</b></td><td><code>OP [ZP],Z</code> format (must be prefixed with <code>NOP</code>), using 4 bytes of ZP locations to form a 32 bit
+address (actually only 28 bits are used), the extra time needed for this addressing mode is not emulated though</td></tr>
 
 <tr><td>MEGA65 32-bit "Q" register and associated opcodes</td><td><b>MISSING</b></td><td><a href="https://github.com/lgblgblgb/xemu/issues/202">ISSUE-202</a></td></tr>
 
 <tr><td>CPU clock selection</td><td><b>MOSTLY DONE</b></td><td>1/2/3.5/40.5 MHz, clock fine tuning is not supported (but I don't know if it's ever used feature so far)</td></tr>
+
+<tr><td>Timing</td><td<b>EVOLVING</b></td><td>CPU "cycles per opcode" may not be the same as with real MEGA65 in some cases. Note, that even a real MEGA65 does not have the
+notion too much for sub-opcode timing, ie "when happens read/write during execution of an opcode".</td></tr>
 
 <tr><td>C64/C65 style memory banking</td><td><b>DONE</b></td><td>C64 memory banking, C65 VIC-III controlled ROM mapping, C65 MAP instructed memory mapping</td></tr>
 
@@ -40,11 +49,11 @@ certain discrete time intervals (about 10-20 msec) thus, for example digi playba
 
 <tr><td>SID</td><td><b>DONE</b></td><td>four SIDs (at $D400, $D420, $D440, $D460), emulated by 'webSID' (other "heavier" - but more precise - solutions are too heavy for Xemu at the moment ...)</td></tr>
 
-<tr><td>OPL3</td><td><b>DONE</b></td><td>implemented using Nuked-OPL3, note: OPL3 <b>does not work on MEGA65 yet</b> (because of some unknown VHDL issue) but it does work in Xemu</td></tr>
+<tr><td>OPL3</td><td><b>DONE,<br>NOT-ON-HW</b></td><td>implemented using Nuked-OPL3, note: OPL3 <b>does not work on MEGA65 yet</b> (because of some unknown VHDL issue) but it does work in Xemu</td></tr>
 
 <tr><td>Audio-DMA</td><td><b>MOSTLTY DONE</b></td><td>there can be minor issues because of lacking testing material</td></tr>
 
-<tr><td>register driven PCM</td><td><b>MISSING</b></td><td>currently it's not possible to implement because of the current design of the emulator, though for digi playback, audio-DMA is a much better choice</td></tr>
+<tr><td>Register driven PCM</td><td><b>MISSING</b></td><td>currently it's not possible to implement because of the current design of the emulator, though for digi playback, audio-DMA is a much better choice</td></tr>
 
 <tr><td>MEGA65 Mixer</td><td><b>MISSING</b></td><td>no Xemu implementation yet (<a href="https://github.com/lgblgblgb/xemu/issues/272">ISSUE-272</a>), though some parametrs can be adjusted manually via Xemu's context menu</td></tr>
 
@@ -58,7 +67,7 @@ See the list of <a href="https://github.com/lgblgblgb/xemu/issues?q=is%3Aopen+la
 
 <tr><td>Resolutions</td><td><b>DONE</b></td><td>H640/H320 (note, the obscure H1280 mode of C65 is not supported by MEGA65 either), V200/V400</td></tr>
 
-<tr><td>Palettes</td><td><b>DONE</b></td><td>4 of 256-element palettes (C65 supported a single palette), RGB</td></tr>
+<tr><td>Palettes</td><td><b>DONE</b></td><td>4 of 256-element programmable palettes (C65 supported a single palette), RGB</td></tr>
 
 <tr><td>VIC-II features</td><td><b>PARTLY DONE</b></td><td>C65 (VIC-III), MEGA65 (VIC-IV) and Xemu: none of them have full VIC-II compatibility, as all of these implementations are fundamentally different from VIC-II. Thus, some can't expect to run very-tech-nature VIC-II demo effects. Though, MEGA65's and Xemu's VIC-II compatibility in some respects are already better than C65 ever had (there was not even designed to have full VIC-II compatibility)</td></tr>
 
@@ -78,7 +87,8 @@ See the list of <a href="https://github.com/lgblgblgb/xemu/issues?q=is%3Aopen+la
 <tr><th colspan=3><hr>OTHER HARDWARE ELEMENTS<hr></th></tr>
 
 
-<tr><td>CIA</td><td><b>PARTLY DONE</b></td><td>"CIAs" (actually part of 4510 on C65) have a rudimentary Xemu emulation currently, suitable for running the ROM itself, but may lack advanced features even compared to a C64 only. Interrupt/timer precision is limited, missing some MEGA65 extensions of the CIAs. TOD is not writable, always represents the current system time.</td></tr>
+<tr><td>CIA</td><td><b>PARTLY DONE</b></td><td>"CIAs" (actually part of 4510 on C65) have a rudimentary Xemu emulation currently, suitable for running the ROM itself, but may lack advanced features even compared to a C64 only. Interrupt/timer precision is limited, missing some MEGA65 extensions of the CIAs. TOD is not writable, always represents the current system time. Also the timer resolution of
+CIAs cannot be more precise than one scanline time.</td></tr>
 
 <tr><td>MEGA65 RTC, NVRAM</td><td><b>MOSTLY DONE</b></td><td>NVRAM state is load/saved from/to a file by Xemu on start/exit to keep values. Currently it's not possible to set RTC, it's always reflects the current system time.</td></tr>
 
@@ -97,7 +107,7 @@ See the list of <a href="https://github.com/lgblgblgb/xemu/issues?q=is%3Aopen+la
 <tr><td>Cartridges</td><td><b>MISSING</b></td><td>C65 has its own cartridge port, not compatible with C64 at all. MEGA65 changed that to a C64-compatible cartridge port. Currently there is even not plans for Xemu to support any kind of cartridges though (like CRT files, or whatever). To my best knowledge, there are no MEGA65 specific cartridges yet, an existing "soft-cartridge" (ie CRT file or something) then much better to be used with a C64 emulator, not a MEGA65 emulator</td></tr>
 
 
-<tr><th colspan=3><hr>SYSTEM SOFTWARE AND FUNCTIONALITY<hr></th></tr>
+<tr><th colspan=3><hr>SYSTEM SOFTWARE/FUNCTIONALITY<hr></th></tr>
 
 
 <tr><td>HYPPO</td><td><b>INCLUDED, WORKS,<br>GETTING OUTDATED</b></td><td>HYPPO is the "system software" - also known as hypervisor - of MEGA65. Currently Xemu uses an embedded real MEGA65 Hyppo, since its version is very much bound to the actual hardware (or emulation of it, in case of Xemu). There is plan for Xemu to support a much decent HYPPO, however that's a big task (<a href="https://github.com/lgblgblgb/xemu/issues/140">ISSUE-140</a>).</td></tr>
@@ -116,11 +126,11 @@ a "HUD console" to access that (command line driven) interface without any clien
 
 <tr><td>Keyboard</td><td><b>DONE,<br>KEYMAP DIFFICULTIES</b></td><td></td></tr>
 
-<tr><td>Mouse</td><td><b>DONE</b></td><td>Emulated via the SID as should be. Normally Xemu does not emulate a mouse, you have to enable "mouse grab mode", then you can enter into the grab/emulation mode with left clicking into the emulator window</td></tr>
+<tr><td>Mouse</td><td><b>DONE</b></td><td>Emulated via the SID as should be. Normally Xemu does not emulate a mouse, you have to enable "mouse grab mode", then you can enter into the grab/emulation mode with left clicking into the emulator window. It has been done this way because of user complains that accidentallty clicking into the emulator window causes to enter "grab mode".</td></tr>
 
-<tr><td>Joystick</td><td><b>DONE,<br>SINGLE ONE ONCE</b></td><td>Joystick is emulated via numeric keypad, or using an USB attached game controller / joystick. Currently there is not possible to emulate two joysticks at once, like with two USB game controller attached (or using two different controls of the same controller).</td></tr>
+<tr><td>Joystick</td><td><b>DONE,<br>ONE JOY ONLY</b></td><td>Joystick is emulated via numeric keypad, or using an USB attached game controller / joystick. Currently there is not possible to emulate two joysticks at once, like with two USB game controller attached (or using two different controls of the same controller). Of course it's still possible to set which joystick port is used.</td></tr>
 
-<tr><td>Lightpen</td><td><b>??</b></td><td>Place holder, I have to look after the status, even I can't remember :-O Note, on the MegaPhone, lightpen would mean the touch screen. Surely Xemu currently does not emulate different MEGA65 "flavours" (like the desktop one vs the MegaPhone) but at some point in the future, it can be a new Xemu feature as they have slight differences.</td></tr>
+<tr><td>Lightpen</td><td><b>??</b></td><td>Place holder, I have to look after the status, even I can't remember :-O Note, on the MEGAphone, lightpen would mean the touch screen. Surely Xemu currently does not emulate different MEGA65 "flavours" (like the desktop one vs the MEGAphone) but at some point in the future, it can be a new Xemu feature as they have slight differences.</td></tr>
 
 
 <tr><th colspan=3><hr>EMULATOR-SPECIFIC FEATURES<hr></th></tr>
@@ -132,6 +142,8 @@ a "HUD console" to access that (command line driven) interface without any clien
 
 <tr><td>Snapshot</td><td><b>BAD, OUTDATED</b></td><td> Snapshot framework on project level, hw emu components have savers/loaders. However currently the MEGA65 emulator inside the Xemu projects superseeded the state info saving code almost everywhere, thus cannot be expected at the moment that it works at all. Currently there are no plans to fix this, till Xemu emulation of MEGA65 becomes about feature complete and some work can be done on a relative stable state then. On the long term, I am not sure if I even want this, as MEGA65's FREEZER makes that possible to save state of the machine, and with
 furute Xemu support, it's even possible - in theory - to exchange saved states between a real machine and the emulator.</td></tr>
+
+<tr><td>Screenshot</td><td><b>DONE</b></td><td>Screenshots are saved into PNG format files. The PNG files themselves are stored in the Xemu "system folder" in sub-directory "screenshosts".</td></tr>
 
 
 <tr><th colspan=3><hr>EMULATOR PLATFORMS<hr></th></tr>
