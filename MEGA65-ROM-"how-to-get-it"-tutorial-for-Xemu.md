@@ -18,7 +18,7 @@ Surely, the second two options mean, you need the original C65 ROM then.
 ## Your options to have the original C65 ROM (to be used as-is, or with patching for MEGA65)
 
 * If you have a real Commodore 65, you can dump its ROM ;)
-* If you **forget** where your Commodore 65 is (surely you have one!); it's **rumoured** that its ROM dump can also be google'd and found as `911001.bin`. I cannot take any legal responsibility about this action though, also _it's just a rumour_.
+* If you **forget** where your Commodore 65 is (surely you have one!); it's **rumoured** that its ROM dump can also be google'd and found as `911001.bin`. I cannot take any legal responsibility about this action though, also _it's just a rumour_ has something to do with "_Zimmers_".
 
 Assuming you have the mentioned version of the original C65 ROM now. As I've written, you can use as-is, and you can stop here (by jumping to the last section of this page). Though, it's full of bugs, unfinished implementations and limitations and lack of any MEGA65 feature for sure. Many newly written MEGA65 software won't work with it at all. Surely, you can use it to check out how the C65 felt.
 
@@ -34,11 +34,13 @@ To grab the BDF file (the binary patch file) visit this link https://files.mega6
 
 Now you need the `bspatch` utility.
 
-* DEB based or similar linux distributions (Debian, Ubuntu, ...): `apt install bsdiff`
-* Windows: https://www.chip.de/downloads/BSPatch_149236388.html
-* Source code: https://github.com/aburgh/bsdiff
+* DEB based **Linux** distributions (Debian, Ubuntu, ...): `sudo apt install bsdiff`
+* **Windows**: https://www.chip.de/downloads/BSPatch_149236388.html
+* **Source code**: https://github.com/aburgh/bsdiff
 
-Use the command line: `bspatch 911001.bin new-920224.bin 920224.BDF`
+Use the command line (_hey, no need to be afraid; with 8 bit micros you usually use the command line ... unless something like with GEOS_):
+
+`bspatch 911001.bin new-920224.bin 920224.BDF`
 
 where `911001.bin` is the C65 ROM file (thus needed to be in your current directory), and `920224.BDF` here is an example (the exact file name depends on which version you've downloaded) only. If everything goes well, you have a new `new-920224.bin` file now, which is the MEGA65 ROM you get with patching the original `911001.bin` with the binary bs-patch of `920224.BDF`.
 
