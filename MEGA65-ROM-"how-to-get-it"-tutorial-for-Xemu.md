@@ -1,4 +1,4 @@
-TL;DR here is a much shorter and dense tutorial for you, it's not written by me: https://gist.github.com/ricardoquesada/9f6cf7bef3e6952d21ee792524a57aaa (if you're not familiar with the mentioned "competition" on that page, just grab the latest BDF).
+TL;DR if you're sick with too long tutorials without non-essential parts and stories mixed in, here is a much shorter and dense tutorial for you, it's not written by me: https://gist.github.com/ricardoquesada/9f6cf7bef3e6952d21ee792524a57aaa (if you're not familiar with the mentioned "competition" on that page, just grab the latest BDF).
 
 ## Description of the problems with the ROMs
 
