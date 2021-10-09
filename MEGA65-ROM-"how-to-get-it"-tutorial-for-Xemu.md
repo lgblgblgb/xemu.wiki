@@ -46,6 +46,6 @@ where `911001.bin` is the C65 ROM file (thus needed to be in your current direct
 
 ## Finally, how to update the ROM on your emulated SD-card in Xemu
 
-So now you have your ROM of choice and want Xemu to use. Great.
+So now you have your ROM of choice you want Xemu to use. Great.
 
 Right click into the running emulator window, select the "SD-card" menu, and the "Update files on the SD image" sub-menu. You will be prompted for the ROM, so you need to select it. Xemu will update the SD-card image for you. At this point, if you encounter any problem after the update, you can try to exit Xemu and re-start, though in newer Xemu versions this _shouldn't_ be an issue.
