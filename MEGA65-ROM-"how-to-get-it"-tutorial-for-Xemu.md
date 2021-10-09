@@ -26,7 +26,7 @@ Yes, this is complicated and annoying, and yes, I'm really sorry to disappoint y
 
 So you have your C65 ROM version 911001 described in previous section.
 
-To grab the BDF file (binary patch file) visit this link https://files.mega65.org/html/main.php and click on the "Files" button on the top. Look for "BDF" ("C65 ROM diff files") and download the BDF file.
+To grab the BDF file (binary patch file) visit this link https://files.mega65.org/ and click on the "Files" button on the top. Look for "BDF" ("C65 ROM diff files") and download the BDF file. If there are multiple ones, you may want the latest, of course.
 
 Now you need the `bspatch` utility.
 
@@ -37,6 +37,8 @@ Now you need the `bspatch` utility.
 Use the command line: `bspatch 911001.bin new-920224.bin 920224.BDF`
 
 where `911001.bin` is the C65 ROM file (thus needed to be in your current directory), and `920224.BDF` here is an example (the exact file name depends on which version you've downloaded) only. If everything goes well, you have a new `new-920224.bin` file now, which is the MEGA65 ROM you get with patching the original `911001.bin` with the binary bs-patch of `920224.BDF`.
+
+(this part based on the short tutorial at https://gist.github.com/ricardoquesada/9f6cf7bef3e6952d21ee792524a57aaa)
 
 ## Finally, how to update the ROM on your emulated SD-card in Xemu
 
