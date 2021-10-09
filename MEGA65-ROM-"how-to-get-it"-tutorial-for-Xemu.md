@@ -7,8 +7,8 @@ To be able to use Xemu's MEGA65 emulation, you need the ROM file for it. The cur
 ## Your options to have some MEGA65-capable ROM
 
 * If you are a MEGA65 owner, you can use the legally owned copy on your MEGA65's SD-card for example, or other methods (provided filehost access). If this applies to you, your journey ends here, and you don't need to read the rest of this page at all, but you want to jump to the very end of this page instead.
-* Use the free open-ROMs project, but as I've said above, that is not ready yet for general usage, and also may not compatible with currently being written software for the MEGA65.
-* Use an original C65 ROM, and that's it. Be aware, that the original C65 ROM - while works in MEGA65 - is full of bugs, incomplete implementations, massive limitations, lack of MEGA65 new features from BASIC, and so on. It may worth to try how a real C65 would feel, but not so useful on longer term other than being curious about the C65.
+* Use the free open-ROMs project, but as I've said above, that is not ready yet for general usage, and also may not compatible with currently being written software for the MEGA65. **This is probably not what you want!**
+* Use an original C65 ROM, and that's it. Be aware, that the original C65 ROM - while works in MEGA65 - is full of bugs, incomplete implementations, massive limitations, lack of MEGA65 new features from BASIC, and so on. It may worth to try how a real C65 would feel, but not so useful on longer term other than being curious about the C65. **This is may not what you want!**
 * Use an original C65 ROM with "patching" it yourself up to the current MEGA65 ROM status, as the patch itself is only the delta, thus it is useless without the original ROM, that is, can be distributed at least.
 
 Surely, the second two options means, you need the original C65 ROM then.
@@ -26,9 +26,9 @@ Yes, this is complicated and annoying, and yes, I'm really sorry to disappoint y
 
 ## Patching C65 ROM 911001 to become MEGA65 ROM
 
-So you have your C65 ROM version 911001 described in previous section.
+So you have your C65 ROM version 911001 described in previous section. If you decide the bare C65 ROM is not enough (and **this is probably what you want!**) then you need to patch it with the developments/enhancements done by the MEGA65 team.
 
-To grab the BDF file (binary patch file) visit this link https://files.mega65.org/ and click on the "Files" button on the top. Look for "BDF" ("C65 ROM diff files") and download the BDF file. If there are multiple ones, you may want the latest, of course.
+To grab the BDF file (the binary patch file) visit this link https://files.mega65.org/ and click on the "Files" button on the top. Look for "BDF" ("C65 ROM diff files") and download the BDF file. If there are multiple ones, you may want the latest, of course.
 
 Now you need the `bspatch` utility.
 
