@@ -22,13 +22,13 @@ Surely, the second two options means, you need the original C65 ROM then.
 
 Assuming you have the mentioned version of the original C65 ROM now. As I've written, you can use as-is, and you can stop here (by jumping to the last section of this page). Though, it's full of bugs, unfinished implementations and limitations and lack of any MEGA65 feature for sure. Many newly written MEGA65 software won't work with it at all. Surely, you can use it to check out how the C65 felt.
 
-If you need the most commonly used MEGA65 ROM then you need to patch this ROM with a binary patch. Please back up this original C65 ROM though and keep it safe: you may need it in the future to patch it multiple times, you always need this original C65 ROM version to apply a newer patches!
+If you need the most commonly used MEGA65 ROM then you need to patch this ROM with a binary patch. _Please back up this original C65 ROM though and keep it safe: you may need it in the future to patch it multiple times, you always need this original C65 ROM version to apply newer patches on, as well!_
 
 Yes, this is complicated and annoying, and yes, I'm really sorry to disappoint you. I would be the happiest to be able to include the ROM with Xemu by default, it's not up to me!
 
 ## Patching C65 ROM 911001 to become MEGA65 ROM
 
-So you have your C65 ROM version 911001 described in previous section. If you decide the bare C65 ROM is not enough (and **this is probably what you want!**) then you need to patch it with the developments/enhancements done by the MEGA65 team.
+So you have your C65 ROM version 911001 described in previous section. If you decide the bare C65 ROM is **_not_** enough (and **this is probably what you want to decide as well**) then you need to patch it with the developments/enhancements done by the MEGA65 team.
 
 To grab the BDF file (the binary patch file) visit this link https://files.mega65.org/ and click on the "Files" button on the top. Look for "BDF" ("C65 ROM diff files") and download the BDF file. If there are multiple ones, you may want the latest, of course.
 
