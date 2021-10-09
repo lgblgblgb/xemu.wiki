@@ -1,0 +1,24 @@
+To be able to use Xemu's MEGA65 emulation, you need the ROM file for it. The current MEGA65 ROM is a well enhanced and bug-fixed version of the original C65 ROM. The original C65 ROM - _unfortunately_, yes it bothers me too - cannot be distributed or shared because of legal reasons. The mentioned MEGA65 enhanced version (often called "closed-ROMs" project in MEGA65 terminology) is still a derived work of the original C65 ROM, thus the same rule applies here. For MEGA65 buyers, the current owner of the original Commodore(TM) rights licenses the ROM, so there is no problem here. However, if you are an emulator user and don't have a MEGA65, it's certainly a problem. Yes, there is an open source ROM project called "Open-ROMs" project but that ROM is far from being used by an average user, and only recommended for people want to join the free ROM development or other curious minds.
+
+## Your options to have some MEGA65-capable ROM
+
+* If you are a MEGA65 owner, you can use the legally owned copy on your MEGA65's SD-card for example, or other methods (provided filehost access). If this applies to you, your journey ends here, and you don't need to read the rest of this page at all.
+* Use the free open-ROMs project, but as I've said above, that is not ready yet for general usage, and also may not compatible with currently being written software for the MEGA65.
+* Use an original C65 ROM, and that's it. Be aware, that the original C65 ROM - while works in MEGA65 - is full of bugs, incomplete implementations, massive limitations, and so on. It may worth to try how a real C65 would feel, but bot so useful on longer term other than being curious about the C65.
+* Use an original C65 ROM with "patching" it yourself up to the current MEGA65 ROM status, as the patch itself is only the delta, thus it is useless without the original ROM, that is, can be distributed at least
+
+Surely, the second two options means, you need the original C65 ROM then.
+
+## Your options to have the original C65 ROM (to be used as-is, or with patching for MEGA65)
+
+* If you have a real Commodore 65, you can dump its ROM ;)
+* If you **forget** where your Commodore 65 (surely you have one!); it's **rumoured** that it can be google'd as `911001.bin`. Surely only till you find your C65 in the attic!
+
+Now you have the original C65 ROM. As I've written, you can use as-is, and you can stop here. Though, it's full of bugs, unfinished implementations and limitations and lack of any MEGA65 feature for sure. Many newly written MEGA65 software won't work with it at all. Surely, you can use it to check out how the C65 felt.
+
+If you need the "average Joe's MEGA65 ROM" then you need to patch this ROM with a binary patch.
+
+Yes, this is complicated and annoying, and yes, I'm really sorry to disappoint you. I would be the happiest to be able to include the ROM with Xemu by default, it's not up to me!
+
+## Patching C65 ROM 911001 to become MEGA65 ROM
+
