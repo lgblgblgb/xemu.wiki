@@ -12,13 +12,30 @@ Surely, the second two options means, you need the original C65 ROM then.
 ## Your options to have the original C65 ROM (to be used as-is, or with patching for MEGA65)
 
 * If you have a real Commodore 65, you can dump its ROM ;)
-* If you **forget** where your Commodore 65 (surely you have one!); it's **rumoured** that it can be google'd as `911001.bin`. Surely only till you find your C65 in the attic!
+* If you **forget** where your Commodore 65 is (surely you have one!); it's **rumoured** that it can be google'd as `911001.bin`. I cannot take any legal responsibility about this action though, also it's just a rumour.
 
 Now you have the original C65 ROM. As I've written, you can use as-is, and you can stop here. Though, it's full of bugs, unfinished implementations and limitations and lack of any MEGA65 feature for sure. Many newly written MEGA65 software won't work with it at all. Surely, you can use it to check out how the C65 felt.
 
-If you need the "average Joe's MEGA65 ROM" then you need to patch this ROM with a binary patch.
+If you need the "average Joe's MEGA65 ROM" then you need to patch this ROM with a binary patch. Please back up this ROM and keep it safe you may need it in the future to patch it multiple times, you always need this original C65 ROM version to apply a newer patches!
 
 Yes, this is complicated and annoying, and yes, I'm really sorry to disappoint you. I would be the happiest to be able to include the ROM with Xemu by default, it's not up to me!
 
 ## Patching C65 ROM 911001 to become MEGA65 ROM
 
+So you have your C65 ROM version 911001 described in previous section.
+
+To grab the BDF file (binary patch file) visit this link https://files.mega65.org/html/main.php and click on the "Files" button on the top. Look for "BDF" ("C65 ROM diff files") and download the BDF file.
+
+Now you need the `bspatch` utility.
+
+* Debian based or similar linux distributions: `apt install bsdiff`
+* Windows: https://www.chip.de/downloads/BSPatch_149236388.html
+* Source code: https://github.com/aburgh/bsdiff
+
+Use the command line: `bspatch 911001.bin new-920224.bin 920224.BDF`
+
+where `911001.bin` is the C65 ROM file (thus needed to be in your current directory), and `920224.BDF` here is an example (the exact file name depends on which version you've downloaded) only. If everything goes well, you have a new `new-920224.bin` file now, which is the MEGA65 ROM you get with patching the original `911001.bin` with the binary bs-patch of `920224.BDF`.
+
+## Finally, how to update the ROM on your emulated SD-card in Xemu
+
+Right click into the running emulator window, select the "SD-card" menu, and the "Update files on the SD image" sub-menu. You will be prompted for the ROM, so you need to select it.
