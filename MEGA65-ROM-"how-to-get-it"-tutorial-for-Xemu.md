@@ -40,7 +40,7 @@ Use the command line: `bspatch 911001.bin new-920224.bin 920224.BDF`
 
 where `911001.bin` is the C65 ROM file (thus needed to be in your current directory), and `920224.BDF` here is an example (the exact file name depends on which version you've downloaded) only. If everything goes well, you have a new `new-920224.bin` file now, which is the MEGA65 ROM you get with patching the original `911001.bin` with the binary bs-patch of `920224.BDF`.
 
-(this part based on the short tutorial at https://gist.github.com/ricardoquesada/9f6cf7bef3e6952d21ee792524a57aaa)
+(this part of this wiki page is based on the short tutorial at https://gist.github.com/ricardoquesada/9f6cf7bef3e6952d21ee792524a57aaa)
 
 ## Finally, how to update the ROM on your emulated SD-card in Xemu
 
