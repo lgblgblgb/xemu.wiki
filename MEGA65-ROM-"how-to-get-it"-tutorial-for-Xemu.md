@@ -6,19 +6,19 @@ To be able to use Xemu's MEGA65 emulation, you need the ROM file for it. The cur
 
 * If you are a MEGA65 owner, you can use the legally owned copy on your MEGA65's SD-card for example, or other methods (provided filehost access). If this applies to you, your journey ends here, and you don't need to read the rest of this page at all, but you want to jump to the very end of this page instead.
 * Use the free open-ROMs project, but as I've said above, that is not ready yet for general usage, and also may not compatible with currently being written software for the MEGA65.
-* Use an original C65 ROM, and that's it. Be aware, that the original C65 ROM - while works in MEGA65 - is full of bugs, incomplete implementations, massive limitations, and so on. It may worth to try how a real C65 would feel, but bot so useful on longer term other than being curious about the C65.
-* Use an original C65 ROM with "patching" it yourself up to the current MEGA65 ROM status, as the patch itself is only the delta, thus it is useless without the original ROM, that is, can be distributed at least
+* Use an original C65 ROM, and that's it. Be aware, that the original C65 ROM - while works in MEGA65 - is full of bugs, incomplete implementations, massive limitations, lack of MEGA65 new features from BASIC, and so on. It may worth to try how a real C65 would feel, but not so useful on longer term other than being curious about the C65.
+* Use an original C65 ROM with "patching" it yourself up to the current MEGA65 ROM status, as the patch itself is only the delta, thus it is useless without the original ROM, that is, can be distributed at least.
 
 Surely, the second two options means, you need the original C65 ROM then.
 
 ## Your options to have the original C65 ROM (to be used as-is, or with patching for MEGA65)
 
 * If you have a real Commodore 65, you can dump its ROM ;)
-* If you **forget** where your Commodore 65 is (surely you have one!); it's **rumoured** that it can be google'd as `911001.bin`. I cannot take any legal responsibility about this action though, also it's just a rumour.
+* If you **forget** where your Commodore 65 is (surely you have one!); it's **rumoured** that it can be google'd as `911001.bin`. I cannot take any legal responsibility about this action though, also _it's just a rumour_.
 
-Now you have the original C65 ROM. As I've written, you can use as-is, and you can stop here. Though, it's full of bugs, unfinished implementations and limitations and lack of any MEGA65 feature for sure. Many newly written MEGA65 software won't work with it at all. Surely, you can use it to check out how the C65 felt.
+Assuming you have the mentioned version of the original C65 ROM now. As I've written, you can use as-is, and you can stop here (by jumping to the last section of this page). Though, it's full of bugs, unfinished implementations and limitations and lack of any MEGA65 feature for sure. Many newly written MEGA65 software won't work with it at all. Surely, you can use it to check out how the C65 felt.
 
-If you need the "average Joe's MEGA65 ROM" then you need to patch this ROM with a binary patch. Please back up this ROM and keep it safe you may need it in the future to patch it multiple times, you always need this original C65 ROM version to apply a newer patches!
+If you need the most commonly used MEGA65 ROM then you need to patch this ROM with a binary patch. Please back up this original C65 ROM though and keep it safe: you may need it in the future to patch it multiple times, you always need this original C65 ROM version to apply a newer patches!
 
 Yes, this is complicated and annoying, and yes, I'm really sorry to disappoint you. I would be the happiest to be able to include the ROM with Xemu by default, it's not up to me!
 
@@ -42,4 +42,6 @@ where `911001.bin` is the C65 ROM file (thus needed to be in your current direct
 
 ## Finally, how to update the ROM on your emulated SD-card in Xemu
 
-Right click into the running emulator window, select the "SD-card" menu, and the "Update files on the SD image" sub-menu. You will be prompted for the ROM, so you need to select it.
+So now you have your ROM of choice and want to use with Xemu. Great.
+
+Right click into the running emulator window, select the "SD-card" menu, and the "Update files on the SD image" sub-menu. You will be prompted for the ROM, so you need to select it. Xemu will update the SD-card image for you. At this point, if you encounter any problem after the update, you can try to exit Xemu and re-start, though in newer Xemu versions this _shouldn't_ be an issue.
