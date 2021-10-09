@@ -16,7 +16,7 @@ Surely, the second two options means, you need the original C65 ROM then.
 ## Your options to have the original C65 ROM (to be used as-is, or with patching for MEGA65)
 
 * If you have a real Commodore 65, you can dump its ROM ;)
-* If you **forget** where your Commodore 65 is (surely you have one!); it's **rumoured** that it can be google'd as `911001.bin`. I cannot take any legal responsibility about this action though, also _it's just a rumour_.
+* If you **forget** where your Commodore 65 is (surely you have one!); it's **rumoured** that its ROM dump can also be google'd and found as `911001.bin`. I cannot take any legal responsibility about this action though, also _it's just a rumour_.
 
 Assuming you have the mentioned version of the original C65 ROM now. As I've written, you can use as-is, and you can stop here (by jumping to the last section of this page). Though, it's full of bugs, unfinished implementations and limitations and lack of any MEGA65 feature for sure. Many newly written MEGA65 software won't work with it at all. Surely, you can use it to check out how the C65 felt.
 
