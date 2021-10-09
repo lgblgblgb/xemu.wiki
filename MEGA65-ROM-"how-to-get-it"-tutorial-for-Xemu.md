@@ -34,7 +34,7 @@ To grab the BDF file (the binary patch file) visit this link https://files.mega6
 
 Now you need the `bspatch` utility.
 
-* Debian based or similar linux distributions: `apt install bsdiff`
+* DEB based or similar linux distributions (Debian, Ubuntu, ...): `apt install bsdiff`
 * Windows: https://www.chip.de/downloads/BSPatch_149236388.html
 * Source code: https://github.com/aburgh/bsdiff
 
