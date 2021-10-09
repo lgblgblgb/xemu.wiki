@@ -6,7 +6,7 @@ To be able to use Xemu's MEGA65 emulation, you need the ROM file for it. The cur
 
 ## Your options to have some MEGA65-capable ROM
 
-* If you are a MEGA65 owner, you can use the legally owned copy on your MEGA65's SD-card for example, or other methods (provided filehost access). If this applies to you, your journey ends here, and you don't need to read the rest of this page at all, but you want to jump to the very end of this page instead. **This is the easiest solution but may not apply to you**
+* If you are a MEGA65 owner, you can use the legally owned copy on your MEGA65's SD-card for example, or other methods (provided filehost access). If this applies to you, your journey ends here, and you don't need to read the rest of this page at all, but you want to jump to the very end of this page instead. **This is the easiest solution but may not apply to you if you haven't bought MEGA65**
 * Use the free open-ROMs project, but as I've said above, that is not ready yet for general usage, and also may not compatible with currently being written software for the MEGA65. **This is probably _NOT_ what you want!**
 * Use an original C65 ROM, and that's it. Be aware, that the original C65 ROM - while works in MEGA65 - is full of bugs, incomplete implementations, massive limitations, lack of MEGA65 new features from BASIC, and so on. It may worth to try how a real C65 would feel, but not so useful on longer term other than being curious about the C65. **This is may _NOT_ what you want!**
 * Use an original C65 ROM with "patching" it yourself up to the current MEGA65 ROM status, as the patch itself is only the delta, thus it is useless without the original ROM, that is, can be distributed at least. **This is probably what you want**
