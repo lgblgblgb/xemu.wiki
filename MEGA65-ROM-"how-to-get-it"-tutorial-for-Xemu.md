@@ -1,5 +1,7 @@
 TL;DR here is a much shorter and dense tutorial for you, it's not written by me: https://gist.github.com/ricardoquesada/9f6cf7bef3e6952d21ee792524a57aaa (if you're not familiar with the mentioned "competition" on that page, just grab the latest BDF).
 
+## Description of the problems with the ROMs
+
 To be able to use Xemu's MEGA65 emulation, you need the ROM file for it. The current MEGA65 ROM is a well enhanced and bug-fixed version of the original C65 ROM. The original C65 ROM - _unfortunately_, yes it bothers me too - cannot be distributed or shared because of legal reasons. The mentioned MEGA65 enhanced version (often called "closed-ROMs" project in MEGA65 terminology) is still a derived work of the original C65 ROM, thus the same rule applies here. For MEGA65 buyers, the current owner of the original Commodore(TM) rights licenses the ROM, so there is no problem here. However, if you are an emulator user and don't have a MEGA65, it's certainly a problem. Yes, there is an open source ROM project called "Open-ROMs" project but that ROM is far from being used by an average user, and only recommended for people want to join the free ROM development or other curious minds.
 
 ## Your options to have some MEGA65-capable ROM
