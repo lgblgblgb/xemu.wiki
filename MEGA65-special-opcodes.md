@@ -9,226 +9,226 @@
 * Things like "ASLQ" alone means "ASLQ Q" for real, the same way as "ASL A" is usually allowed to be written as only "ASL" by assemblers (though you can write things like ASL $nnnn if it's not meant for the accumulator, just for 32 bit data mode the accumulator itself is Q, being AXYZ for real)
 * Do not confuse 32 bit addressing (NOP in the prefix, [...] or [...],Z) with 32 bit data (NEG-NEG in prefix, "Q" in name) notions! Though there are some opcodes both can be applied for the same time, though it seems order is important, in this case, only NEG-NEG-NOP is accepted, not the opposite.
 
-## The list
+## The list (with comments and Xemu status - not in public branch yet!)
 
-      424201   RESQ ($nn,X)
-    
-      424205   ORQ  $nn
-    
+      424201   RESQ ($nn,X)		MEGA65-RESERVED
+
+      424205   ORQ  $nn			implemented, TEST-IT
+
       424206   ASLQ $nn
-    
+
       42420A   ASLQ
-    
+
       42420D   ORQ  $nnnn
-    
+
       42420E   ASLQ $nnnn
-    
-      424211   RESQ ($nn),Y
-    
+
+      424211   RESQ ($nn),Y		MEGA65-RESERVED
+
       424212   ORQ  ($nn)
     4242EA12   ORQ  [$nn]
-        EA12   ORA  [$nn],Z
-    
-      424215   RESQ $nn,X
-    
+        EA12   ORA  [$nn],Z		implemented
+
+      424215   RESQ $nn,X		MEGA65-RESERVED
+
       424216   ASLQ $nn,X
-    
-      424219   RESQ $nnnn,Y
-    
-      42421A   INQ
-    
-      42421D   RESQ $nnnn,X
-    
+
+      424219   RESQ $nnnn,Y		MEGA65-RESERVED
+
+      42421A   INQ			implemented, TEST-IT
+
+      42421D   RESQ $nnnn,X		MEGA65-RESERVED
+
       42421E   ASLQ $nnnn,X
-    
-      424221   RESQ ($nn,X)
-    
+
+      424221   RESQ ($nn,X)		MEGA65-RESERVED
+
       424224   BITQ $nn
-    
+
       424225   ANDQ $nn
-    
+
       424226   ROLQ $nn
-    
+
       42422A   ROLQ
-    
+
       42422C   BITQ $nnnn
-    
+
       42422D   ANDQ $nnnn
-    
+
       42422E   ROLQ $nnnn
-    
-      424231   RESQ ($nn),Y
-    
+
+      424231   RESQ ($nn),Y		MEGA65-RESERVED
+
       424232   ANDQ ($nn)
     4242EA32   ANDQ [$nn]
-        EA32   AND  [$nn],Z
-    
-      424234   RESQ $nn,X
-    
-      424235   RESQ $nn,X
-    
+        EA32   AND  [$nn],Z		implemented
+
+      424234   RESQ $nn,X		MEGA65-RESERVED
+
+      424235   RESQ $nn,X		MEGA65-RESERVED
+
       424236   ROLQ $nn,X
-    
-      424239   RESQ $nnnn,Y
-    
-      42423A   DEQ
-    
-      42423C   RESQ $nnnn,X
-    
-      42423D   RESQ $nnnn,X
-    
+
+      424239   RESQ $nnnn,Y		MEGA65-RESERVED
+
+      42423A   DEQ			implemented, TEST-IT
+
+      42423C   RESQ $nnnn,X		MEGA65-RESERVED
+
+      42423D   RESQ $nnnn,X		MEGA65-RESERVED
+
       42423E   ROLQ $nnnn,X
-    
-      424241   RESQ ($nn,X)
-    
+
+      424241   RESQ ($nn,X)		MEGA65-RESERVED
+
       424243   ASRQ
-    
+
       424244   ASRQ $nn
-    
+
       424245   EORQ $nn
-    
+
       424246   LSRQ $nn
-    
+
       42424A   LSRQ
-    
+
       42424D   EORQ $nnnn
-    
+
       42424E   LSRQ $nnnn
-    
-      424251   RESQ ($nn),Y
-    
+
+      424251   RESQ ($nn),Y		MEGA65-RESERVED
+
       424252   EORQ ($nn)
     4242EA52   EORQ [$nn]
-        EA52   EOR  [$nn],Z
-    
+        EA52   EOR  [$nn],Z		implemented
+
       424254   ASRQ $nn,X
-    
-      424255   RESQ $nn,X
-    
+
+      424255   RESQ $nn,X		MEGA65-RESERVED
+
       424256   LSRQ $nn,X
-    
-      424259   RESQ $nnnn,Y
-    
-      42425D   RESQ $nnnn,X
-    
+
+      424259   RESQ $nnnn,Y		MEGA65-RESERVED
+
+      42425D   RESQ $nnnn,X		MEGA65-RESERVED
+
       42425E   LSRQ $nnnn,X
-    
-      424261   RESQ ($nn,X)
-    
+
+      424261   RESQ ($nn,X)		MEGA65-RESERVED
+
       424265   ADCQ $nn
-    
+
       424266   RORQ $nn
-    
+
       42426A   RORQ
-    
+
       42426D   ADCQ $nnnn
-    
+
       42426E   RORQ $nnnn
-    
-      424271   RESQ ($nn),Y
-    
+
+      424271   RESQ ($nn),Y		MEGA65-RESERVED
+
       424272   ADCQ ($nn)
     4242EA72   ADCQ [$nn]
-        EA72   ADC  [$nn],Z
-    
-      424275   RESQ $nn,X
-    
+        EA72   ADC  [$nn],Z		implemented
+
+      424275   RESQ $nn,X		MEGA65-RESERVED
+
       424276   RORQ $nn,X
-    
-      424279   RESQ $nnnn,Y
-    
-      42427D   RESQ $nnnn,X
-    
+
+      424279   RESQ $nnnn,Y		MEGA65-RESERVED
+
+      42427D   RESQ $nnnn,X		MEGA65-RESERVED
+
       42427E   RORQ $nnnn,X
-    
-      424281   RSVQ ($nn,X)
-    
-      424282   RSVQ ($nn,SP),Y
-    
+
+      424281   RSVQ ($nn,X)		MEGA65-RESERVED
+
+      424282   RSVQ ($nn,SP),Y		MEGA65-RESERVED
+
       424285   STQ  $nn
-    
+
       42428D   STQ  $nnnn
-    
-      424291   RSVQ ($nn),Y
-    
+
+      424291   RSVQ ($nn),Y		MEGA65-RESERVED
+
       424292   STQ  ($nn)
     4242EA92   STQ  [$nn]
-        EA92   STA  [$nn],Z
-    
-      424295   RSVQ $nn,X
-    
-      424299   RSVQ $nnnn,Y
-    
-      42429D   RSVQ $nnnn,X
-    
-      4242A1   RSVQ ($nn,X)
-    
+        EA92   STA  [$nn],Z		implemented
+
+      424295   RSVQ $nn,X		MEGA65-RESERVED
+
+      424299   RSVQ $nnnn,Y		MEGA65-RESERVED
+
+      42429D   RSVQ $nnnn,X		MEGA65-RESERVED
+
+      4242A1   RSVQ ($nn,X)		MEGA65-RESERVED
+
       4242A5   LDQ  $nn
-    
+
       4242AD   LDQ  $nnnn
-    
+
       4242B1   LDQ  ($nn),Y
-    
+
       4242B2   LDQ  ($nn)
     4242EAB2   LDQ  [$nn]
-        EAB2   LDA  [$nn],Z
-    
+        EAB2   LDA  [$nn],Z		implemented
+
       4242B5   LDQ  $nn,X
-    
+
       4242B9   LDQ  $nnnn,Y
-    
+
       4242BD   LDQ  $nnnn,X
-    
-      4242C1   RSVQ ($nn,X)
-    
+
+      4242C1   RSVQ ($nn,X)		MEGA65-RESERVED
+
       4242C5   CMPQ $nn
-    
+
       4242C6   DEQ  $nn
-    
+
       4242CD   CMPQ $nnnn
-    
+
       4242CE   DEQ  $nnnn
-    
-      4242D1   RSVQ ($nn),Y
-    
+
+      4242D1   RSVQ ($nn),Y		MEGA65-RESERVED
+
       4242D2   CMPQ ($nn)
     4242EAD2   CMPQ [$nn]
-        EAD2   CMP  [$nn],Z
-    
-      4242D5   RSVQ $nn,X
-    
+        EAD2   CMP  [$nn],Z		implemented
+
+      4242D5   RSVQ $nn,X		MEGA65-RESERVED
+
       4242D6   DEQ  $nn,X
-    
-      4242D9   RSVQ $nnnn,Y
-    
-      4242DD   RSVQ $nnnn,X
-    
+
+      4242D9   RSVQ $nnnn,Y		MEGA65-RESERVED
+
+      4242DD   RSVQ $nnnn,X		MEGA65-RESERVED
+
       4242DE   DEQ  $nnnn,X
-    
-      4242E1   RSVQ ($nn,X)
-    
+
+      4242E1   RSVQ ($nn,X)		MEGA65-RESERVED
+
       4242E2   LDQ  ($nn,SP),Y
-    
+
       4242E5   SBCQ $nn
-    
+
       4242E6   INQ  $nn
-    
+
       4242ED   SBCQ $nnnn
-    
+
       4242EE   INQ  $nnnn
-    
-      4242F1   RSVQ ($nn),Y
-    
+
+      4242F1   RSVQ ($nn),Y		MEGA65-RESERVED
+
       4242F2   SBCQ ($nn)
     4242EAF2   SBCQ [$nn]
-        EAF2   SBC  [$nn],Z
-    
-      4242F5   RSVQ $nn,X
-    
+        EAF2   SBC  [$nn],Z		implemented
+
+      4242F5   RSVQ $nn,X		MEGA65-RESERVED
+
       4242F6   INQ  $nn,X
-    
-      4242F9   RSVQ $nnnn,Y
-    
-      4242FD   RSVQ $nnnn,X
-    
+
+      4242F9   RSVQ $nnnn,Y		MEGA65-RESERVED
+
+      4242FD   RSVQ $nnnn,X		MEGA65-RESERVED
+
       4242FE   INQ  $nnnn,X
