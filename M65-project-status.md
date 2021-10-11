@@ -50,7 +50,7 @@ addressing with 32-bit "Q" opcodes is not this line, but the next.
 
 <tr><td>MEGA65 32-bit "Q" register and associated opcodes</td><td><b>MISSING,<BR>WIP</b></td><td>
 See: <a href="https://github.com/lgblgblgb/xemu/issues/202">ISSUE-202</a>
-Detailed status: [[MEGA65 special opcodes]]
+Detailed status: [[MEGA65 specific opcodes]]
 </td></tr>
 
 <tr><td>CPU clock selection</td><td><b>MOSTLY DONE</b></td><td>
