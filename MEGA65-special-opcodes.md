@@ -15,8 +15,9 @@
 Labels in the **status** fields:
 
 * `MEGA65-RESERVED`: reserved opcode even on MEGA65, not implemented in Xemu either, for sure
-* `implemented`: emulation is implemented in Xemu (in official builds)
+* `OK`: emulation is implemented in Xemu (in official builds), and - to my best knowledge - there is no issue with the emulated behaviour
 * `WIP`: emulation is work-in-progress and testing in "unofficial" Xemu branches, **probably** does not exist in stable/next Xemu branches/builds.
+* `MAYBE`: emulation is considered complete in at least the "dev" branch but issues can exist still.
 
 | opcode     | syntax            | status          | comments   |
 |------------|-------------------|-----------------|------------|
@@ -29,7 +30,7 @@ Labels in the **status** fields:
 |   `424211` | `RESQ ($nn),Y`    | MEGA65-RESERVED | opcode N/A |
 |   `424212` | `ORQ  ($nn)`      | -               |            |
 | `4242EA12` | `ORQ  [$nn]`      | -               |            |
-|     `EA12` | `ORA  [$nn],Z`    | implemented     |            |
+|     `EA12` | `ORA  [$nn],Z`    | OK              |            |
 |   `424215` | `RESQ $nn,X`      | MEGA65-RESERVED | opcode N/A |
 |   `424216` | `ASLQ $nn,X`      | -               | RMW opcode |
 |   `424219` | `RESQ $nnnn,Y`    | MEGA65-RESERVED | opcode N/A |
@@ -47,7 +48,7 @@ Labels in the **status** fields:
 |   `424231` | `RESQ ($nn),Y`    | MEGA65-RESERVED | opcode N/A |
 |   `424232` | `ANDQ ($nn)`      | -               |            |
 | `4242EA32` | `ANDQ [$nn]`      | -               |            |
-|     `EA32` | `AND  [$nn],Z`    | implemented     |            |
+|     `EA32` | `AND  [$nn],Z`    | OK              |            |
 |   `424234` | `RESQ $nn,X`      | MEGA65-RESERVED | opcode N/A |
 |   `424235` | `RESQ $nn,X`      | MEGA65-RESERVED | opcode N/A |
 |   `424236` | `ROLQ $nn,X`      | -               | RMW opcode |
@@ -67,7 +68,7 @@ Labels in the **status** fields:
 |   `424251` | `RESQ ($nn),Y`    | MEGA65-RESERVED | opcode N/A |
 |   `424252` | `EORQ ($nn)`      | -               |            |
 | `4242EA52` | `EORQ [$nn]`      | -               |            |
-|     `EA52` | `EOR  [$nn],Z`    | implemented     |            |
+|     `EA52` | `EOR  [$nn],Z`    | OK              |            |
 |   `424254` | `ASRQ $nn,X`      | -               | RMW opcode |
 |   `424255` | `RESQ $nn,X`      | MEGA65-RESERVED | opcode N/A |
 |   `424256` | `LSRQ $nn,X`      | -               | RMW opcode |
@@ -83,7 +84,7 @@ Labels in the **status** fields:
 |   `424271` | `RESQ ($nn),Y`    | MEGA65-RESERVED | opcode N/A |
 |   `424272` | `ADCQ ($nn)`      | -               |            |
 | `4242EA72` | `ADCQ [$nn]`      | -               |            |
-|     `EA72` | `ADC  [$nn],Z`    | implemented     |            |
+|     `EA72` | `ADC  [$nn],Z`    | OK              |            |
 |   `424275` | `RESQ $nn,X`      | MEGA65-RESERVED | opcode N/A |
 |   `424276` | `RORQ $nn,X`      | -               | RMW opcode |
 |   `424279` | `RESQ $nnnn,Y`    | MEGA65-RESERVED | opcode N/A |
@@ -96,7 +97,7 @@ Labels in the **status** fields:
 |   `424291` | `RSVQ ($nn),Y`    | MEGA65-RESERVED | opcode N/A |
 |   `424292` | `STQ  ($nn)`      | -               |            |
 | `4242EA92` | `STQ  [$nn]`      | -               |            |
-|     `EA92` | `STA  [$nn],Z`    | implemented     |            |
+|     `EA92` | `STA  [$nn],Z`    | OK              |            |
 |   `424295` | `RSVQ $nn,X`      | MEGA65-RESERVED | opcode N/A |
 |   `424299` | `RSVQ $nnnn,Y`    | MEGA65-RESERVED | opcode N/A |
 |   `42429D` | `RSVQ $nnnn,X`    | MEGA65-RESERVED | opcode N/A |
@@ -106,7 +107,7 @@ Labels in the **status** fields:
 |   `4242B1` | `LDQ  ($nn),Y`    | -               |            |
 |   `4242B2` | `LDQ  ($nn)`      | -               |            |
 | `4242EAB2` | `LDQ  [$nn]`      | -               |            |
-|     `EAB2` | `LDA  [$nn],Z`    | implemented     |            |
+|     `EAB2` | `LDA  [$nn],Z`    | OK              |            |
 |   `4242B5` | `LDQ  $nn,X`      | -               |            |
 |   `4242B9` | `LDQ  $nnnn,Y`    | -               |            |
 |   `4242BD` | `LDQ  $nnnn,X`    | -               |            |
@@ -118,7 +119,7 @@ Labels in the **status** fields:
 |   `4242D1` | `RSVQ ($nn),Y`    | MEGA65-RESERVED | opcode N/A |
 |   `4242D2` | `CMPQ ($nn)`      | -               |            |
 | `4242EAD2` | `CMPQ [$nn]`      | -               |            |
-|     `EAD2` | `CMP  [$nn],Z`    | implemented     |            |
+|     `EAD2` | `CMP  [$nn],Z`    | OK              |            |
 |   `4242D5` | `RSVQ $nn,X`      | MEGA65-RESERVED | opcode N/A |
 |   `4242D6` | `DEQ  $nn,X`      | -               | RMW opcode |
 |   `4242D9` | `RSVQ $nnnn,Y`    | MEGA65-RESERVED | opcode N/A |
@@ -133,7 +134,7 @@ Labels in the **status** fields:
 |   `4242F1` | `RSVQ ($nn),Y`    | MEGA65-RESERVED | opcode N/A |
 |   `4242F2` | `SBCQ ($nn)`      | -               |            |
 | `4242EAF2` | `SBCQ [$nn]`      | -               |            |
-|     `EAF2` | `SBC  [$nn],Z`    | implemented     |            |
+|     `EAF2` | `SBC  [$nn],Z`    | OK              |            |
 |   `4242F5` | `RSVQ $nn,X`      | MEGA65-RESERVED | opcode N/A |
 |   `4242F6` | `INQ  $nn,X`      | -               | RMW opcode |
 |   `4242F9` | `RSVQ $nnnn,Y`    | MEGA65-RESERVED | opcode N/A |
