@@ -15,15 +15,17 @@
 Labels in the **status** column:
 
 * `MEGA65-RESERVED`: reserved opcode even on MEGA65, not implemented in Xemu either, for sure
+* `MEGA65-ISSUE`: the opcode has problems on MEGA65 or some uncertainity in its behaviour still, not implemented yet in Xemu, because of this
 * `OK`: emulation is implemented in Xemu (in official builds), and - to my best knowledge - there is no issue with the emulated behaviour
 * `WIP`: emulation is work-in-progress and testing in "unofficial" Xemu branches, **probably** does not exist in stable/next Xemu branches/builds.
 * `MAYBE`: emulation is considered complete in at least the "dev" branch but issues can exist still.
+* `-`: empty, there is not work yet, on Xemu side, a TODO item.
 
 Labels at the beginning in the **comments** column:
 
 * `opcode N/A`: opcode is not available
 * `RMW opcode`: opcode is RMW (read-modify-write)
-* `ACCU`: opcode operates on the 32-bit "Q" register (AXYZ for real)
+* `ACCU`: opcode operates on the 32-bit "Q" register (AXYZ for real) only (no memory read/write for data involved)
 
 **The list in base-opcode order (with prefixes)**:
 
