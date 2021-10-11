@@ -24,7 +24,7 @@ Labels in the **status** fields:
 |   `424201` | `RESQ ($nn,X)`    | MEGA65-RESERVED | opcode N/A |
 |   `424205` | `ORQ  $nn`        | WIP             |            |
 |   `424206` | `ASLQ $nn`        | -               | RMW opcode |
-|   `42420A` | `ASLQ`            | -               |            |
+|   `42420A` | `ASLQ`            | -               | ACCU       |
 |   `42420D` | `ORQ  $nnnn`      | -               |            |
 |   `42420E` | `ASLQ $nnnn`      | -               | RMW opcode |
 |   `424211` | `RESQ ($nn),Y`    | MEGA65-RESERVED | opcode N/A |
@@ -34,14 +34,14 @@ Labels in the **status** fields:
 |   `424215` | `RESQ $nn,X`      | MEGA65-RESERVED | opcode N/A |
 |   `424216` | `ASLQ $nn,X`      | -               | RMW opcode |
 |   `424219` | `RESQ $nnnn,Y`    | MEGA65-RESERVED | opcode N/A |
-|   `42421A` | `INQ`             | WIP             |            |
+|   `42421A` | `INQ`             | MAYBE           | ACCU       |
 |   `42421D` | `RESQ $nnnn,X`    | MEGA65-RESERVED | opcode N/A |
 |   `42421E` | `ASLQ $nnnn,X`    | -               | RMW opcode |
 |   `424221` | `RESQ ($nn,X)`    | MEGA65-RESERVED | opcode N/A |
 |   `424224` | `BITQ $nn`        | -               |            |
 |   `424225` | `ANDQ $nn`        | -               |            |
 |   `424226` | `ROLQ $nn`        | -               | RMW opcode |
-|   `42422A` | `ROLQ`            | -               |            |
+|   `42422A` | `ROLQ`            | -               | ACCU       |
 |   `42422C` | `BITQ $nnnn`      | -               |            |
 |   `42422D` | `ANDQ $nnnn`      | -               |            |
 |   `42422E` | `ROLQ $nnnn`      | -               | RMW opcode |
@@ -53,16 +53,16 @@ Labels in the **status** fields:
 |   `424235` | `RESQ $nn,X`      | MEGA65-RESERVED | opcode N/A |
 |   `424236` | `ROLQ $nn,X`      | -               | RMW opcode |
 |   `424239` | `RESQ $nnnn,Y`    | MEGA65-RESERVED | opcode N/A |
-|   `42423A` | `DEQ`             | WIP             |            |
+|   `42423A` | `DEQ`             | MAYBE           | ACCU       |
 |   `42423C` | `RESQ $nnnn,X`    | MEGA65-RESERVED | opcode N/A |
 |   `42423D` | `RESQ $nnnn,X`    | MEGA65-RESERVED | opcode N/A |
 |   `42423E` | `ROLQ $nnnn,X`    | -               | RMW opcode |
 |   `424241` | `RESQ ($nn,X)`    | MEGA65-RESERVED | opcode N/A |
-|   `424243` | `ASRQ`            | -               | RMW opcode |
+|   `424243` | `ASRQ`            | -               | ACCU       |
 |   `424244` | `ASRQ $nn`        | -               | RMW opcode |
 |   `424245` | `EORQ $nn`        | -               |            |
 |   `424246` | `LSRQ $nn`        | -               | RMW opcode |
-|   `42424A` | `LSRQ`            | -               | RMW opcode |
+|   `42424A` | `LSRQ`            | -               | ACCU       |
 |   `42424D` | `EORQ $nnnn`      | -               |            |
 |   `42424E` | `LSRQ $nnnn`      | -               | RMW opcode |
 |   `424251` | `RESQ ($nn),Y`    | MEGA65-RESERVED | opcode N/A |
@@ -78,7 +78,7 @@ Labels in the **status** fields:
 |   `424261` | `RESQ ($nn,X)`    | MEGA65-RESERVED | opcode N/A |
 |   `424265` | `ADCQ $nn`        | -               |            |
 |   `424266` | `RORQ $nn`        | -               | RMW opcode |
-|   `42426A` | `RORQ`            | -               | RMW opcode |
+|   `42426A` | `RORQ`            | -               | ACCU       |
 |   `42426D` | `ADCQ $nnnn`      | -               |            |
 |   `42426E` | `RORQ $nnnn`      | -               | RMW opcode |
 |   `424271` | `RESQ ($nn),Y`    | MEGA65-RESERVED | opcode N/A |
@@ -115,7 +115,7 @@ Labels in the **status** fields:
 |   `4242C5` | `CMPQ $nn`        | -               |            |
 |   `4242C6` | `DEQ  $nn`        | -               | RMW opcode |
 |   `4242CD` | `CMPQ $nnnn`      | -               |            |
-|   `4242CE` | `DEQ  $nnnn`      | -               |            |
+|   `4242CE` | `DEQ  $nnnn`      | -               | RMW opcode |
 |   `4242D1` | `RSVQ ($nn),Y`    | MEGA65-RESERVED | opcode N/A |
 |   `4242D2` | `CMPQ ($nn)`      | -               |            |
 | `4242EAD2` | `CMPQ [$nn]`      | -               |            |
