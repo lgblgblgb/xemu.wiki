@@ -1,5 +1,6 @@
 ## Notes
 
+* "MEGA65 specific opcode" means anything over the Commodore 65 opcode set, otherwise MEGA65 is backward compatible with C65 in this regard (though a minor difference, that it's not totally clear if "undefined BCD behaviour" is NMOS or CMOS 65xx like, probably CMOS on a real C65, but for better C64 compatibility, it's NMOS in case of the MEGA65)
 * **RESQ** and **RSVQ** opcodes are seems to be **reserved for future use**, and their current behaviour is not defined at all (probably it will be executed as an opcode like without any MEGA65 specific prefix)
 * these opcodes can be used only if enabled by hypervisor (_$D67D.1_)
 * ~these opcodes are unsafe to be used at 1MHz or 2MHz speeds, since atomic execution of prefix+opcodes are **not guaranteed at 6502-timing mode**!~ (this has already been fixed in MEGA65 implementation also in Xemu)
