@@ -1,7 +1,6 @@
-**RESQ** and **RSVQ** opcodes are seems to be **reserved for future use**, and their current behaviour is not defined at all. Otherwise "Q" opcodes operates on **32 bit wide "virtual" register** (**AXYZ**, A being the least significant byte, also called **Q**) and/or memory locations consist of 4 bytes long data. **[...]** and **[...],Z** defines 32 bit addressing (which can be combined for some opcodes with the "**Q**" thing) meaning a zero-page (well, base page) 4 byte long pointer. For "**Q**" + 32 bit addressing, only **[...]** is used not **[...],Z**, since **AXYZ** already uses all available CPU registers, thus it would be problematic to use this construction for anything useful at all.
+## Notes
 
-## NOTES
-
+* **RESQ** and **RSVQ** opcodes are seems to be **reserved for future use**, and their current behaviour is not defined at all (probably it will be executed as an opcode like without any MEGA65 specific prefix)
 * these opcodes can be used only if enabled by hypervisor (_$D67D.1_)
 * ~these opcodes are unsafe to be used at 1MHz or 2MHz speeds, since atomic execution of prefix+opcodes are **not guaranteed at 6502-timing mode**!~ (this has already been fixed in MEGA65 implementation also in Xemu)
 * It seems for ADCQ/SBCQ, the "D" (decimal flag) is ignored for "Q" data mode, or at least it's a "not defined behaviour". Also it seems there is some oddity with the carry flag (not so clear yet) that carry is set if the unsigned result is greater than $FF, so it's not a real carry in 32-bit sense as "should be" logically?? Probably the opposite on carry flag happens with SBCQ ("borrow"), as with SBC vs ADC on 65xx CPUs.
