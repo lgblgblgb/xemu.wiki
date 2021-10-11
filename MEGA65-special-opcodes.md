@@ -25,7 +25,7 @@
   * `MEGA65-ISSUE`: the opcode has problems on MEGA65 or some uncertainity in its behaviour still, not implemented yet in Xemu, because of this
   * `OK`: emulation is implemented in Xemu (in official builds), and - to my best knowledge - there is no issue with the emulated behaviour
   * `WIP`: emulation is work-in-progress and testing in "unofficial" Xemu branches, **probably** does not exist in stable/next Xemu branches/builds
-  * `MAYBE`: emulation is considered complete in at least the "dev" branch but issues can exist still
+  * `MAYBE`: emulation is considered as complete, it's at least committed to the "dev" branch (so **probably not** in master and next branches though!) but issues can exist still
   * `TODO`: there is no work yet on this opcode a TODO item
 
 * "**A**" (**address**) column:
