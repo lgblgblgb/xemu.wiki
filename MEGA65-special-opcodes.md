@@ -1,6 +1,5 @@
 This page tries to document the MEGA65 specific opcodes (which means any opcode over the opcode set of the Commodore 65).
-
-You can find detailed explanations on the meaning of the columns in this table, also many other important notes and **warnings**.
+You can find detailed explanations on the meaning of the columns in this table, also many other important notes and **warnings** after the table, at the end of this page.
 
 | opcode     | syntax            | Xemu status     | A| D| comments   |
 |------------|-------------------|-----------------|--|--|------------|
