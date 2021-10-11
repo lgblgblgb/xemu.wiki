@@ -18,124 +18,124 @@ Labels in the **status** fields:
 * `implemented`: emulation is implemented in Xemu (in official builds)
 * `WIP`: emulation is work-in-progress and testing in "unofficial" Xemu branches, **probably** does not exist in stable/next Xemu branches/builds.
 
-| opcode | syntax | status | comments |
-|--------|--------|--------|----------|
-|   `424201` | `RESQ ($nn,X)`    | MEGA65-RESERVED | |
-|   `424205` | `ORQ  $nn`        | WIP | |
-|   `424206` | `ASLQ $nn`        | - | |
-|   `42420A` | `ASLQ`            | - | |
-|   `42420D` | `ORQ  $nnnn`      | - | |
-|   `42420E` | `ASLQ $nnnn`      | - | |
-|   `424211` | `RESQ ($nn),Y`    | MEGA65-RESERVED | |
-|   `424212` | `ORQ  ($nn)`      | - | |
-| `4242EA12` | `ORQ  [$nn]`      | - | |
-|     `EA12` | `ORA  [$nn],Z`    | implemented | |
-|   `424215` | `RESQ $nn,X`      | MEGA65-RESERVED | |
-|   `424216` | `ASLQ $nn,X`      | - | |
-|   `424219` | `RESQ $nnnn,Y`    | MEGA65-RESERVED | |
-|   `42421A` | `INQ`             | WIP | |
-|   `42421D` | `RESQ $nnnn,X`    | MEGA65-RESERVED | |
-|   `42421E` | `ASLQ $nnnn,X`    | - | |
-|   `424221` | `RESQ ($nn,X)`    | MEGA65-RESERVED | |
-|   `424224` | `BITQ $nn`        | - | |
-|   `424225` | `ANDQ $nn`        | - | |
-|   `424226` | `ROLQ $nn`        | - | |
-|   `42422A` | `ROLQ`            | - | |
-|   `42422C` | `BITQ $nnnn`      | - | |
-|   `42422D` | `ANDQ $nnnn`      | - | |
-|   `42422E` | `ROLQ $nnnn`      | - | |
-|   `424231` | `RESQ ($nn),Y`    | MEGA65-RESERVED | |
-|   `424232` | `ANDQ ($nn)`      | - | |
-| `4242EA32` | `ANDQ [$nn]`      | - | |
-|     `EA32` | `AND  [$nn],Z`    | implemented | |
-|   `424234` | `RESQ $nn,X`      | MEGA65-RESERVED | |
-|   `424235` | `RESQ $nn,X`      | MEGA65-RESERVED | |
-|   `424236` | `ROLQ $nn,X`      | - | |
-|   `424239` | `RESQ $nnnn,Y`    | MEGA65-RESERVED | |
-|   `42423A` | `DEQ`             | WIP | |
-|   `42423C` | `RESQ $nnnn,X`    | MEGA65-RESERVED | |
-|   `42423D` | `RESQ $nnnn,X`    | MEGA65-RESERVED | |
-|   `42423E` | `ROLQ $nnnn,X`    | - | |
-|   `424241` | `RESQ ($nn,X)`    | MEGA65-RESERVED | |
-|   `424243` | `ASRQ`            | - | |
-|   `424244` | `ASRQ $nn`        | - | |
-|   `424245` | `EORQ $nn`        | - | |
-|   `424246` | `LSRQ $nn`        | - | |
-|   `42424A` | `LSRQ`            | - | |
-|   `42424D` | `EORQ $nnnn`      | - | |
-|   `42424E` | `LSRQ $nnnn`      | - | |
-|   `424251` | `RESQ ($nn),Y`    | MEGA65-RESERVED | |
-|   `424252` | `EORQ ($nn)`      | - | |
-| `4242EA52` | `EORQ [$nn]`      | - | |
-|     `EA52` | `EOR  [$nn],Z`    | implemented | |
-|   `424254` | `ASRQ $nn,X`      | - | |
-|   `424255` | `RESQ $nn,X`      | MEGA65-RESERVED | |
-|   `424256` | `LSRQ $nn,X`      | - | |
-|   `424259` | `RESQ $nnnn,Y`    | MEGA65-RESERVED | |
-|   `42425D` | `RESQ $nnnn,X`    | MEGA65-RESERVED | |
-|   `42425E` | `LSRQ $nnnn,X`    | - | |
-|   `424261` | `RESQ ($nn,X)`    | MEGA65-RESERVED | |
-|   `424265` | `ADCQ $nn`        | - | |
-|   `424266` | `RORQ $nn`        | - | |
-|   `42426A` | `RORQ`            | - | |
-|   `42426D` | `ADCQ $nnnn`      | - | |
-|   `42426E` | `RORQ $nnnn`      | - | |
-|   `424271` | `RESQ ($nn),Y`    | MEGA65-RESERVED | |
-|   `424272` | `ADCQ ($nn)`      | - | |
-| `4242EA72` | `ADCQ [$nn]`      | - | |
-|     `EA72` | `ADC  [$nn],Z`    | implemented | |
-|   `424275` | `RESQ $nn,X`      | MEGA65-RESERVED | |
-|   `424276` | `RORQ $nn,X`      | - | |
-|   `424279` | `RESQ $nnnn,Y`    | MEGA65-RESERVED | |
-|   `42427D` | `RESQ $nnnn,X`    | MEGA65-RESERVED | |
-|   `42427E` | `RORQ $nnnn,X`    | - | |
-|   `424281` | `RSVQ ($nn,X)`    | MEGA65-RESERVED | |
-|   `424282` | `RSVQ ($nn,SP),Y` | MEGA65-RESERVED | |
-|   `424285` | `STQ  $nn`        | - | |
-|   `42428D` | `STQ  $nnnn`      | - | |
-|   `424291` | `RSVQ ($nn),Y`    | MEGA65-RESERVED | |
-|   `424292` | `STQ  ($nn)`      | - | |
-| `4242EA92` | `STQ  [$nn]`      | - | |
-|     `EA92` | `STA  [$nn],Z`    | implemented | |
-|   `424295` | `RSVQ $nn,X`      | MEGA65-RESERVED | |
-|   `424299` | `RSVQ $nnnn,Y`    | MEGA65-RESERVED | |
-|   `42429D` | `RSVQ $nnnn,X`    | MEGA65-RESERVED | |
-|   `4242A1` | `RSVQ ($nn,X)`    | MEGA65-RESERVED | |
-|   `4242A5` | `LDQ  $nn`        | WIP | |
-|   `4242AD` | `LDQ  $nnnn`      | WIP | |
-|   `4242B1` | `LDQ  ($nn),Y`    | - | |
-|   `4242B2` | `LDQ  ($nn)`      | - | |
-| `4242EAB2` | `LDQ  [$nn]`      | - | |
-|     `EAB2` | `LDA  [$nn],Z`    | implemented | |
-|   `4242B5` | `LDQ  $nn,X`      | - | |
-|   `4242B9` | `LDQ  $nnnn,Y`    | - | |
-|   `4242BD` | `LDQ  $nnnn,X`    | - | |
-|   `4242C1` | `RSVQ ($nn,X)`    | MEGA65-RESERVED | |
-|   `4242C5` | `CMPQ $nn`        | - | |
-|   `4242C6` | `DEQ  $nn`        | - | |
-|   `4242CD` | `CMPQ $nnnn`      | - | |
-|   `4242CE` | `DEQ  $nnnn`      | - | |
-|   `4242D1` | `RSVQ ($nn),Y`    | MEGA65-RESERVED | |
-|   `4242D2` | `CMPQ ($nn)`      | - | |
-| `4242EAD2` | `CMPQ [$nn]`      | - | |
-|     `EAD2` | `CMP  [$nn],Z`    | implemented | |
-|   `4242D5` | `RSVQ $nn,X`      | MEGA65-RESERVED | |
-|   `4242D6` | `DEQ  $nn,X`      | - | |
-|   `4242D9` | `RSVQ $nnnn,Y`    | MEGA65-RESERVED | |
-|   `4242DD` | `RSVQ $nnnn,X`    | MEGA65-RESERVED | |
-|   `4242DE` | `DEQ  $nnnn,X`    | - | |
-|   `4242E1` | `RSVQ ($nn,X)`    | MEGA65-RESERVED | |
-|   `4242E2` | `LDQ  ($nn,SP),Y` | - | |
-|   `4242E5` | `SBCQ $nn`        | - | |
-|   `4242E6` | `INQ  $nn`        | - | |
-|   `4242ED` | `SBCQ $nnnn`      | - | |
-|   `4242EE` | `INQ  $nnnn`      | - | |
-|   `4242F1` | `RSVQ ($nn),Y`    | MEGA65-RESERVED | |
-|   `4242F2` | `SBCQ ($nn)`      | - | |
-| `4242EAF2` | `SBCQ [$nn]`      | - | |
-|     `EAF2` | `SBC  [$nn],Z`    | implemented | |
-|   `4242F5` | `RSVQ $nn,X`      | MEGA65-RESERVED | |
-|   `4242F6` | `INQ  $nn,X`      | - | |
-|   `4242F9` | `RSVQ $nnnn,Y`    | MEGA65-RESERVED | |
-|   `4242FD` | `RSVQ $nnnn,X`    | MEGA65-RESERVED | |
-|   `4242FE` | `INQ  $nnnn,X`    | - | |
+| opcode     | syntax            | status          | comments   |
+|------------|-------------------|-----------------|------------|
+|   `424201` | `RESQ ($nn,X)`    | MEGA65-RESERVED | opcode N/A |
+|   `424205` | `ORQ  $nn`        | WIP             |            |
+|   `424206` | `ASLQ $nn`        | -               | RMW opcode |
+|   `42420A` | `ASLQ`            | -               |            |
+|   `42420D` | `ORQ  $nnnn`      | -               |            |
+|   `42420E` | `ASLQ $nnnn`      | -               | RMW opcode |
+|   `424211` | `RESQ ($nn),Y`    | MEGA65-RESERVED | opcode N/A |
+|   `424212` | `ORQ  ($nn)`      | -               |            |
+| `4242EA12` | `ORQ  [$nn]`      | -               |            |
+|     `EA12` | `ORA  [$nn],Z`    | implemented     |            |
+|   `424215` | `RESQ $nn,X`      | MEGA65-RESERVED | opcode N/A |
+|   `424216` | `ASLQ $nn,X`      | -               | RMW opcode |
+|   `424219` | `RESQ $nnnn,Y`    | MEGA65-RESERVED | opcode N/A |
+|   `42421A` | `INQ`             | WIP             |            |
+|   `42421D` | `RESQ $nnnn,X`    | MEGA65-RESERVED | opcode N/A |
+|   `42421E` | `ASLQ $nnnn,X`    | -               | RMW opcode |
+|   `424221` | `RESQ ($nn,X)`    | MEGA65-RESERVED | opcode N/A |
+|   `424224` | `BITQ $nn`        | -               |            |
+|   `424225` | `ANDQ $nn`        | -               |            |
+|   `424226` | `ROLQ $nn`        | -               | RMW opcode |
+|   `42422A` | `ROLQ`            | -               |            |
+|   `42422C` | `BITQ $nnnn`      | -               |            |
+|   `42422D` | `ANDQ $nnnn`      | -               |            |
+|   `42422E` | `ROLQ $nnnn`      | -               | RMW opcode |
+|   `424231` | `RESQ ($nn),Y`    | MEGA65-RESERVED | opcode N/A |
+|   `424232` | `ANDQ ($nn)`      | -               |            |
+| `4242EA32` | `ANDQ [$nn]`      | -               |            |
+|     `EA32` | `AND  [$nn],Z`    | implemented     |            |
+|   `424234` | `RESQ $nn,X`      | MEGA65-RESERVED | opcode N/A |
+|   `424235` | `RESQ $nn,X`      | MEGA65-RESERVED | opcode N/A |
+|   `424236` | `ROLQ $nn,X`      | -               | RMW opcode |
+|   `424239` | `RESQ $nnnn,Y`    | MEGA65-RESERVED | opcode N/A |
+|   `42423A` | `DEQ`             | WIP             |            |
+|   `42423C` | `RESQ $nnnn,X`    | MEGA65-RESERVED | opcode N/A |
+|   `42423D` | `RESQ $nnnn,X`    | MEGA65-RESERVED | opcode N/A |
+|   `42423E` | `ROLQ $nnnn,X`    | -               | RMW opcode |
+|   `424241` | `RESQ ($nn,X)`    | MEGA65-RESERVED | opcode N/A |
+|   `424243` | `ASRQ`            | -               | RMW opcode |
+|   `424244` | `ASRQ $nn`        | -               | RMW opcode |
+|   `424245` | `EORQ $nn`        | -               |            |
+|   `424246` | `LSRQ $nn`        | -               | RMW opcode |
+|   `42424A` | `LSRQ`            | -               | RMW opcode |
+|   `42424D` | `EORQ $nnnn`      | -               |            |
+|   `42424E` | `LSRQ $nnnn`      | -               | RMW opcode |
+|   `424251` | `RESQ ($nn),Y`    | MEGA65-RESERVED | opcode N/A |
+|   `424252` | `EORQ ($nn)`      | -               |            |
+| `4242EA52` | `EORQ [$nn]`      | -               |            |
+|     `EA52` | `EOR  [$nn],Z`    | implemented     |            |
+|   `424254` | `ASRQ $nn,X`      | -               | RMW opcode |
+|   `424255` | `RESQ $nn,X`      | MEGA65-RESERVED | opcode N/A |
+|   `424256` | `LSRQ $nn,X`      | -               | RMW opcode |
+|   `424259` | `RESQ $nnnn,Y`    | MEGA65-RESERVED | opcode N/A |
+|   `42425D` | `RESQ $nnnn,X`    | MEGA65-RESERVED | opcode N/A |
+|   `42425E` | `LSRQ $nnnn,X`    | -               | RMW opcode |
+|   `424261` | `RESQ ($nn,X)`    | MEGA65-RESERVED | opcode N/A |
+|   `424265` | `ADCQ $nn`        | -               |            |
+|   `424266` | `RORQ $nn`        | -               | RMW opcode |
+|   `42426A` | `RORQ`            | -               | RMW opcode |
+|   `42426D` | `ADCQ $nnnn`      | -               |            |
+|   `42426E` | `RORQ $nnnn`      | -               | RMW opcode |
+|   `424271` | `RESQ ($nn),Y`    | MEGA65-RESERVED | opcode N/A |
+|   `424272` | `ADCQ ($nn)`      | -               |            |
+| `4242EA72` | `ADCQ [$nn]`      | -               |            |
+|     `EA72` | `ADC  [$nn],Z`    | implemented     |            |
+|   `424275` | `RESQ $nn,X`      | MEGA65-RESERVED | opcode N/A |
+|   `424276` | `RORQ $nn,X`      | -               | RMW opcode |
+|   `424279` | `RESQ $nnnn,Y`    | MEGA65-RESERVED | opcode N/A |
+|   `42427D` | `RESQ $nnnn,X`    | MEGA65-RESERVED | opcode N/A |
+|   `42427E` | `RORQ $nnnn,X`    | -               | RMW opcode |
+|   `424281` | `RSVQ ($nn,X)`    | MEGA65-RESERVED | opcode N/A |
+|   `424282` | `RSVQ ($nn,SP),Y` | MEGA65-RESERVED | opcode N/A |
+|   `424285` | `STQ  $nn`        | -               |            |
+|   `42428D` | `STQ  $nnnn`      | -               |            |
+|   `424291` | `RSVQ ($nn),Y`    | MEGA65-RESERVED | opcode N/A |
+|   `424292` | `STQ  ($nn)`      | -               |            |
+| `4242EA92` | `STQ  [$nn]`      | -               |            |
+|     `EA92` | `STA  [$nn],Z`    | implemented     |            |
+|   `424295` | `RSVQ $nn,X`      | MEGA65-RESERVED | opcode N/A |
+|   `424299` | `RSVQ $nnnn,Y`    | MEGA65-RESERVED | opcode N/A |
+|   `42429D` | `RSVQ $nnnn,X`    | MEGA65-RESERVED | opcode N/A |
+|   `4242A1` | `RSVQ ($nn,X)`    | MEGA65-RESERVED | opcode N/A |
+|   `4242A5` | `LDQ  $nn`        | WIP             |            |
+|   `4242AD` | `LDQ  $nnnn`      | WIP             |            |
+|   `4242B1` | `LDQ  ($nn),Y`    | -               |            |
+|   `4242B2` | `LDQ  ($nn)`      | -               |            |
+| `4242EAB2` | `LDQ  [$nn]`      | -               |            |
+|     `EAB2` | `LDA  [$nn],Z`    | implemented     |            |
+|   `4242B5` | `LDQ  $nn,X`      | -               |            |
+|   `4242B9` | `LDQ  $nnnn,Y`    | -               |            |
+|   `4242BD` | `LDQ  $nnnn,X`    | -               |            |
+|   `4242C1` | `RSVQ ($nn,X)`    | MEGA65-RESERVED | opcode N/A |
+|   `4242C5` | `CMPQ $nn`        | -               |            |
+|   `4242C6` | `DEQ  $nn`        | -               | RMW opcode |
+|   `4242CD` | `CMPQ $nnnn`      | -               |            |
+|   `4242CE` | `DEQ  $nnnn`      | -               |            |
+|   `4242D1` | `RSVQ ($nn),Y`    | MEGA65-RESERVED | opcode N/A |
+|   `4242D2` | `CMPQ ($nn)`      | -               |            |
+| `4242EAD2` | `CMPQ [$nn]`      | -               |            |
+|     `EAD2` | `CMP  [$nn],Z`    | implemented     |            |
+|   `4242D5` | `RSVQ $nn,X`      | MEGA65-RESERVED | opcode N/A |
+|   `4242D6` | `DEQ  $nn,X`      | -               | RMW opcode |
+|   `4242D9` | `RSVQ $nnnn,Y`    | MEGA65-RESERVED | opcode N/A |
+|   `4242DD` | `RSVQ $nnnn,X`    | MEGA65-RESERVED | opcode N/A |
+|   `4242DE` | `DEQ  $nnnn,X`    | -               | RMW opcode |
+|   `4242E1` | `RSVQ ($nn,X)`    | MEGA65-RESERVED | opcode N/A |
+|   `4242E2` | `LDQ  ($nn,SP),Y` | -               |            |
+|   `4242E5` | `SBCQ $nn`        | -               |            |
+|   `4242E6` | `INQ  $nn`        | -               | RMW opcode |
+|   `4242ED` | `SBCQ $nnnn`      | -               |            |
+|   `4242EE` | `INQ  $nnnn`      | -               | RMW opcode |
+|   `4242F1` | `RSVQ ($nn),Y`    | MEGA65-RESERVED | opcode N/A |
+|   `4242F2` | `SBCQ ($nn)`      | -               |            |
+| `4242EAF2` | `SBCQ [$nn]`      | -               |            |
+|     `EAF2` | `SBC  [$nn],Z`    | implemented     |            |
+|   `4242F5` | `RSVQ $nn,X`      | MEGA65-RESERVED | opcode N/A |
+|   `4242F6` | `INQ  $nn,X`      | -               | RMW opcode |
+|   `4242F9` | `RSVQ $nnnn,Y`    | MEGA65-RESERVED | opcode N/A |
+|   `4242FD` | `RSVQ $nnnn,X`    | MEGA65-RESERVED | opcode N/A |
+|   `4242FE` | `INQ  $nnnn,X`    | -               | RMW opcode |
