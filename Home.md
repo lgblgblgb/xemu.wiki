@@ -2,7 +2,7 @@
 
 [![Build Status](https://api.travis-ci.org/lgblgblgb/xemu.svg?branch=master)](https://travis-ci.org/lgblgblgb/xemu)
 [![Gitter](https://badges.gitter.im/lgblgblgb/xemu.svg)](https://gitter.im/lgblgblgb/xemu)
-[![Download](https://api.bintray.com/packages/lgblgblgb/generic/xemu/images/download.svg)](http://xemu-dist.lgb.hu/)
+[![Download](https://api.bintray.com/packages/lgblgblgb/generic/xemu/images/download.svg)](http://github.lgb.hu/xemu/)
 
 * [[ReleaseLog]]
 * [[Download already built binaries|Download]]
@@ -10,13 +10,13 @@
 * [[Compilation, source code organization|Source]]
 * [[General usage]]
 * Emulated machines ("targets" in Xemu)
- * [[Commodore 65|targets c65]]
- * [[Commodore LCD|targets clcd]]
- * [[Commodore VIC20|targets vic20]]
- * [[Mega65|targets mega65]] (only the minimal extra feature set over C65 for kickstart development maybe)
- * [[Primo|targets primo]]
+  * [[Commodore 65|targets c65]]
+  * [[Commodore LCD|targets clcd]]
+  * [[Commodore VIC20|targets vic20]]
+  * [[Mega65|targets mega65]] (only the minimal extra feature set over C65 for kickstart development maybe)
+  * [[Primo|targets primo]]
 * Other topics
- * [[M65 C65 emulator differences explained]]
- * [[M65 project status]]
- * [[M65 memory map|Mega65 memory map]]
- * [[M65's VIC-IV: trying to collect information here|VIC-IV]]
+  * [[M65 C65 emulator differences explained]]
+  * [[M65 project status]]
+  * [[M65 memory map|Mega65 memory map]]
+  * [[M65's VIC-IV: trying to collect information here|VIC-IV]]
