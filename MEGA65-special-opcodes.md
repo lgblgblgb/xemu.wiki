@@ -1,48 +1,6 @@
-## Notes
+This page tries to document the MEGA65 specific opcodes (which means any opcode over the opcode set of the Commodore 65).
 
-* "MEGA65 specific opcode" means anything over the Commodore 65 opcode set (which itself is a 65CE02 opcode set, just using the special MAP opcode instead of the reserved AUG and NOP has a side-effect if it's after a MAP), otherwise MEGA65 is backward compatible with C65 in this regard, **except** for:
-  * It's not totally clear if "undefined BCD behaviour" is NMOS or CMOS 65xx like, probably CMOS on a real C65, but for better C64 compatibility, it's NMOS in case of the MEGA65
-  * C65's CPU has a "bug fixed" RMW (read-modify-write) behaviour, which is a problem for many C64 "legacy" code, when RMW opcode (exploiting the actual "bug") is used to acknowledge interrupts. Because of this, MEGA65 implements the NMOS 65xx-like behaviour
-* The recommended assembly syntax for MEGA65 opcodes sometimes uses four letters than the usual three. Indeed, it's not so "nice" but otherwise it would be very hard to have easy to remember and meaningfull names. For example ASRQ and ASLQ can be both ASQ, how to make difference in three letters to avoid any confusion then what this opcode does.
-* Information on this page has been collected by me (LGB) from various resources and also from personal experience. I cannot say, everything 100% correct here. Also on the MEGA65 side, there can be still changes going on!
-* **RESQ** and **RSVQ** opcodes are seems to be **reserved for future use**, and their current behaviour is not defined at all (probably it will be executed as an opcode like without any MEGA65 specific prefix)
-* these opcodes can be used only if enabled by hypervisor (_$D67D.1_)
-* ~these opcodes are unsafe to be used at 1MHz or 2MHz speeds, since atomic execution of prefix+opcodes are **not guaranteed at 6502-timing mode**!~ (this has already been fixed in MEGA65 implementation also in Xemu)
-* It seems for ADCQ/SBCQ, the "D" (decimal flag) is ignored for "Q" data mode, or at least it's a "not defined behaviour". Also it seems there is some oddity with the carry flag (not so clear yet) that carry is set if the unsigned result is greater than $FF, so it's not a real carry in 32-bit sense as "should be" logically?? Probably the opposite on carry flag happens with SBCQ ("borrow"), as with SBC vs ADC on 65xx CPUs.
-* Do not confuse 32 bit addressing (NOP in the prefix, [...] or [...],Z) with 32 bit data (NEG-NEG in prefix, "Q" in name) notions! Though there are some opcodes both can be applied for the same time, though it seems order is important, in this case, only NEG-NEG-NOP is accepted, not the opposite.
-* Q-register is a 32 bit register, though it **consits** of AXYZ, thus modifying any of the four 8 bit CPU registers has effect on Q, and vice-versa
-* 32 bit addressing uses the "Z" index register, if data is 8 bit (Q opcode). However in case if it's both of 32-bit data (that is, it's a Q-opcode) and 32-bit addressing, this makes no sense, as Z is part of Q, when it's ignored. UNLESS, if the opcode is RMW (read-modify-write) or LDQ, when it's not a limitation, thus Z is included. (FIXME?)
-
-## Table description
-
-* **opcode** column: the full opcode with prefix(es). _Assembler writers may want to be sure and warn the user, if the user accidentally creates these sequences, by other means than using the described syntax, which can cause surprising results for them._
-
-* **syntax** column: the recommended assembly syntax. _Note, that things like "ASLQ" (if there is further argument!) may be understood as "ASL Q" as well, just like "ASL" alone can be "ASL A" and vice-versa in many assemblers._
-
-* **Xemu status** column:
-
-  * `MEGA65-RESERVED`: reserved opcode even on MEGA65, not implemented in Xemu either, for sure
-  * `MEGA65-ISSUE`: the opcode has problems on MEGA65 or some uncertainity in its behaviour still, not implemented yet in Xemu, because of this
-  * `OK`: emulation is implemented in Xemu (in official builds), and - to my best knowledge - there is no issue with the emulated behaviour
-  * `WIP`: emulation is work-in-progress and testing in "unofficial" Xemu branches, **probably** does not exist in stable/next Xemu branches/builds
-  * `MAYBE`: emulation is considered as complete, it's at least committed to the "dev" branch (so **probably not** in master and next branches though!) but issues can exist still
-  * `TODO`: there is no work yet on this opcode
-
-* "**A**" (**address**) column:
-
-  * `16`: standard 65xx-like addressing with various addressing modes, indicated by "syntax" field, the resulted 16 bit address is routed through the normal CPU address translation
-  * `32`: MEGA65-specific 32-bit (28 for real, as MEGA65's address space is 28 bit wide) base page (ZP) "pointer", with or without the "Z" register, the resulted 32 bit address is physical address and **not** routed through any address translation
-
-* "**D**" (**data**) column:
-
-  * `RQ`: _**R**ead **Q**uad_, opcode reads 32-bit data quantity
-  * `WQ`: _**W**rite **Q**uad_, opcode writes 32-bit data quantity
-  * `MQ`: _**M**odify **Q**uad_, opcode is a 32-bit **RMW** (_**r**ead-**m**odify-**w**rite_) opcode, reading (then modifying, without affecting the Q-register) and writing back
-  * `rb`: _**R**ead **B**yte_, opcode reads 8-bit data quantity
-  * `wb`: _**W**rite **B**yte_, opcode writes 8 bit data quantity
-  * `Q`: _**Q**-register_, opcode does not operate on memory but only on the 32-bit "Q" register (AXYZ)
-
-## The opcode table of MEGA65 specific opcodes
+You can find detailed explanations on the meaning of the columns in this table, also many other important notes and **warnings**.
 
 | opcode     | syntax            | Xemu status     | A| D| comments   |
 |------------|-------------------|-----------------|--|--|------------|
@@ -165,3 +123,49 @@
 |   `4242F9` | `RSVQ $nnnn,Y`    | MEGA65-RESERVED | -| -| -          |
 |   `4242FD` | `RSVQ $nnnn,X`    | MEGA65-RESERVED | -| -| -          |
 |   `4242FE` | `INQ  $nnnn,X`    | TODO            |16|MQ|            |
+
+## Table description
+
+* **opcode** column: the full opcode with prefix(es). _Assembler writers may want to be sure and warn the user, if the user accidentally creates these sequences, by other means than using the described syntax, which can cause surprising results for them._
+
+* **syntax** column: the recommended assembly syntax. _Note, that things like "ASLQ" (if there is further argument!) may be understood as "ASL Q" as well, just like "ASL" alone can be "ASL A" and vice-versa in many assemblers._
+
+* **Xemu status** column:
+
+  * `MEGA65-RESERVED`: reserved opcode even on MEGA65, not implemented in Xemu either, for sure
+  * `MEGA65-ISSUE`: the opcode has problems on MEGA65 or some uncertainity in its behaviour still, not implemented yet in Xemu, because of this
+  * `OK`: emulation is implemented in Xemu (in official builds), and - to my best knowledge - there is no issue with the emulated behaviour
+  * `WIP`: emulation is work-in-progress and testing in "unofficial" Xemu branches, **probably** does not exist in stable/next Xemu branches/builds
+  * `MAYBE`: emulation is considered as complete, it's at least committed to the "dev" branch (so **probably not** in master and next branches though!) but issues can exist still
+  * `TODO`: there is no work yet on this opcode
+
+* "**A**" (**address**) column:
+
+  * `16`: standard 65xx-like addressing with various addressing modes, indicated by "syntax" field, the resulted 16 bit address is routed through the normal CPU address translation
+  * `32`: MEGA65-specific 32-bit (28 for real, as MEGA65's address space is 28 bit wide) base page (ZP) "pointer", with or without the "Z" register, the resulted 32 bit address is physical address and **not** routed through any address translation
+
+* "**D**" (**data**) column:
+
+  * `RQ`: _**R**ead **Q**uad_, opcode reads 32-bit data quantity
+  * `WQ`: _**W**rite **Q**uad_, opcode writes 32-bit data quantity
+  * `MQ`: _**M**odify **Q**uad_, opcode is a 32-bit **RMW** (_**r**ead-**m**odify-**w**rite_) opcode, reading (then modifying, without affecting the Q-register) and writing back
+  * `rb`: _**R**ead **B**yte_, opcode reads 8-bit data quantity
+  * `wb`: _**W**rite **B**yte_, opcode writes 8 bit data quantity
+  * `Q`: _**Q**-register_, opcode does not operate on memory but only on the 32-bit "Q" register (AXYZ)
+
+## Generic notes
+
+* "MEGA65 specific opcode" means anything over the Commodore 65 opcode set (which itself is a 65CE02 opcode set, just using the special MAP opcode instead of the reserved AUG and NOP has a side-effect if it's after a MAP), otherwise MEGA65 is backward compatible with C65 in this regard, **except** for:
+  * It's not totally clear if "undefined BCD behaviour" is NMOS or CMOS 65xx like, probably CMOS on a real C65, but for better C64 compatibility, it's NMOS in case of the MEGA65
+  * C65's CPU has a "bug fixed" RMW (read-modify-write) behaviour, which is a problem for many C64 "legacy" code, when RMW opcode (exploiting the actual "bug") is used to acknowledge interrupts. Because of this, MEGA65 implements the NMOS 65xx-like behaviour
+* The recommended assembly syntax for MEGA65 opcodes sometimes uses four letters than the usual three. Indeed, it's not so "nice" but otherwise it would be very hard to have easy to remember and meaningfull names. For example ASRQ and ASLQ can be both ASQ, how to make difference in three letters to avoid any confusion then what this opcode does.
+* Information on this page has been collected by me (LGB) from various resources and also from personal experience. I cannot say, everything 100% correct here. Also on the MEGA65 side, there can be still changes going on!
+* **RESQ** and **RSVQ** opcodes are seems to be **reserved for future use**, and their current behaviour is not defined at all (probably it will be executed as an opcode like without any MEGA65 specific prefix)
+* these opcodes can be used only if enabled by hypervisor (_$D67D.1_)
+* ~these opcodes are unsafe to be used at 1MHz or 2MHz speeds, since atomic execution of prefix+opcodes are **not guaranteed at 6502-timing mode**!~ (this has already been fixed in MEGA65 implementation also in Xemu)
+* It seems for ADCQ/SBCQ, the "D" (decimal flag) is ignored for "Q" data mode, or at least it's a "not defined behaviour". Also it seems there is some oddity with the carry flag (not so clear yet) that carry is set if the unsigned result is greater than $FF, so it's not a real carry in 32-bit sense as "should be" logically?? Probably the opposite on carry flag happens with SBCQ ("borrow"), as with SBC vs ADC on 65xx CPUs.
+* Do not confuse 32 bit addressing (NOP in the prefix, [...] or [...],Z) with 32 bit data (NEG-NEG in prefix, "Q" in name) notions! Though there are some opcodes both can be applied for the same time, though it seems order is important, in this case, only NEG-NEG-NOP is accepted, not the opposite.
+* Q-register is a 32 bit register, though it **consits** of AXYZ, thus modifying any of the four 8 bit CPU registers has effect on Q, and vice-versa
+* 32 bit addressing uses the "Z" index register, if data is 8 bit (Q opcode). However in case if it's both of 32-bit data (that is, it's a Q-opcode) and 32-bit addressing, this makes no sense, as Z is part of Q, when it's ignored. UNLESS, if the opcode is RMW (read-modify-write) or LDQ, when it's not a limitation, thus Z is included. (FIXME?)
+
+
