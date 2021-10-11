@@ -8,9 +8,7 @@
 * Q-register is a 32 bit register, though it **consits** of AXYZ, thus modifying any of the four 8 bit CPU registers has effect on Q, and vice-versa
 * 32 bit addressing uses the "Z" index register, if data is 8 bit (Q opcode). However in case if it's both of 32-bit data (that is, it's a Q-opcode) and 32-bit addressing, this makes no sense, as Z is part of Q, when it's ignored. UNLESS, if the opcode is RMW (read-modify-write) or LDQ, when it's not a limitation, thus Z is included. (FIXME?)
 
-## The list
-
-About the table:
+## Table description
 
 * **opcode** column: the full opcode with prefix(es). _Assembler writers may want to be sure and warn the user, if the user accidentally creates these sequences, by other means than using the described syntax, which can cause surprising results for them._
 
@@ -39,6 +37,7 @@ About the table:
   * `wb`: _**W**rite **B**yte_, opcode writes 8 bit data quantity
   * `Q`: _**Q**-register_, opcode does not operate on memory but only on the 32-bit "Q" register (AXYZ)
 
+## The opcode table of MEGA65 specific opcodes
 
 | opcode     | syntax            | Xemu status     | A| D| comments   |
 |------------|-------------------|-----------------|--|--|------------|
