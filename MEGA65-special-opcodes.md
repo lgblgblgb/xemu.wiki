@@ -12,7 +12,11 @@
 
 ## The list
 
-**Status is Xemu implementation status, unless it's MEGA65- kind of label. "TEST-IT" means that even with Xemu implementation, currently it's not in user recommended builds of Xemu!!!**
+Labels in the **status** fields:
+
+* `MEGA65-RESERVED`: reserved opcode even on MEGA65, not implemented in Xemu either, for sure
+* `implemented`: emulation is implemented in Xemu (in official builds) **unless** also the `TEST-IT` label is included
+* `TEST-IT`: emulation is work-in-progress and testing in "unofficial" Xemu branches, **probably** does not exist in stable/next Xemu branches/builds.
 
 | opcode | syntax | status | comments |
 |--------|--------|--------|----------|
