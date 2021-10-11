@@ -2,7 +2,9 @@
 
 * "MEGA65 specific opcode" means anything over the Commodore 65 opcode set, otherwise MEGA65 is backward compatible with C65 in this regard, **except** for:
   * It's not totally clear if "undefined BCD behaviour" is NMOS or CMOS 65xx like, probably CMOS on a real C65, but for better C64 compatibility, it's NMOS in case of the MEGA65
-  * C65's CPU has a "fixed" RMW (read-modify-write) behaviour, which is a problem for many C64 "legacy" code, when RMW opcode is used to acknowledge interrupts. Because of this, MEGA65 implements the NMOS 656xx-like behaviour
+  * C65's CPU has a "fixed" RMW (read-modify-write) behaviour, which is a problem for many C64 "legacy" code, when RMW opcode is used to acknowledge interrupts. Because of this, MEGA65 implements the NMOS 65xx-like behaviour
+* The recommended assembly syntax for MEGA65 opcodes sometimes uses four letters than the usual three. Indeed, it's not so "nice" but otherwise it would be very hard to have easy to remember and meaningfull names. For example ASRQ and ASLQ can be both ASQ, how to make difference in three letters to avoid any confusion then what this opcode does.
+* Information on this page has been collected by me (LGB) from various resources and also from personal experience. I cannot say, everything 100% correct here. Also on the MEGA65 side, there can be still changes going on!
 * **RESQ** and **RSVQ** opcodes are seems to be **reserved for future use**, and their current behaviour is not defined at all (probably it will be executed as an opcode like without any MEGA65 specific prefix)
 * these opcodes can be used only if enabled by hypervisor (_$D67D.1_)
 * ~these opcodes are unsafe to be used at 1MHz or 2MHz speeds, since atomic execution of prefix+opcodes are **not guaranteed at 6502-timing mode**!~ (this has already been fixed in MEGA65 implementation also in Xemu)
