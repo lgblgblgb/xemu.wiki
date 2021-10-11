@@ -9,7 +9,9 @@
 * Things like "ASLQ" alone means "ASLQ Q" for real, the same way as "ASL A" is usually allowed to be written as only "ASL" by assemblers (though you can write things like ASL $nnnn if it's not meant for the accumulator, just for 32 bit data mode the accumulator itself is Q, being AXYZ for real)
 * Do not confuse 32 bit addressing (NOP in the prefix, [...] or [...],Z) with 32 bit data (NEG-NEG in prefix, "Q" in name) notions! Though there are some opcodes both can be applied for the same time, though it seems order is important, in this case, only NEG-NEG-NOP is accepted, not the opposite.
 
-## The list (with comments and Xemu status - not in public branch yet!)
+## The list
+
+**Status is Xemu implementation status, unless it's MEGA65- kind of label. "TEST-IT" means that even with Xemu implementation, currently it's not in user recommended builds of Xemu!!!**
 
 | opcode | syntax | status | comments |
 |--------|--------|--------|----------|
