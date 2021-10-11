@@ -15,13 +15,13 @@
 Labels in the **status** fields:
 
 * `MEGA65-RESERVED`: reserved opcode even on MEGA65, not implemented in Xemu either, for sure
-* `implemented`: emulation is implemented in Xemu (in official builds) **unless** also the `TEST-IT` label is included
-* `TEST-IT`: emulation is work-in-progress and testing in "unofficial" Xemu branches, **probably** does not exist in stable/next Xemu branches/builds.
+* `implemented`: emulation is implemented in Xemu (in official builds)
+* `WIP`: emulation is work-in-progress and testing in "unofficial" Xemu branches, **probably** does not exist in stable/next Xemu branches/builds.
 
 | opcode | syntax | status | comments |
 |--------|--------|--------|----------|
 |   `424201` | `RESQ ($nn,X)`    | MEGA65-RESERVED | |
-|   `424205` | `ORQ  $nn`        | implemented, TEST-IT | |
+|   `424205` | `ORQ  $nn`        | WIP | |
 |   `424206` | `ASLQ $nn`        | - | |
 |   `42420A` | `ASLQ`            | - | |
 |   `42420D` | `ORQ  $nnnn`      | - | |
@@ -33,7 +33,7 @@ Labels in the **status** fields:
 |   `424215` | `RESQ $nn,X`      | MEGA65-RESERVED | |
 |   `424216` | `ASLQ $nn,X`      | - | |
 |   `424219` | `RESQ $nnnn,Y`    | MEGA65-RESERVED | |
-|   `42421A` | `INQ`            | implemented, TEST-IT | |
+|   `42421A` | `INQ`             | WIP | |
 |   `42421D` | `RESQ $nnnn,X`    | MEGA65-RESERVED | |
 |   `42421E` | `ASLQ $nnnn,X`    | - | |
 |   `424221` | `RESQ ($nn,X)`    | MEGA65-RESERVED | |
@@ -52,7 +52,7 @@ Labels in the **status** fields:
 |   `424235` | `RESQ $nn,X`      | MEGA65-RESERVED | |
 |   `424236` | `ROLQ $nn,X`      | - | |
 |   `424239` | `RESQ $nnnn,Y`    | MEGA65-RESERVED | |
-|   `42423A` | `DEQ`            | implemented, TEST-IT | |
+|   `42423A` | `DEQ`             | WIP | |
 |   `42423C` | `RESQ $nnnn,X`    | MEGA65-RESERVED | |
 |   `42423D` | `RESQ $nnnn,X`    | MEGA65-RESERVED | |
 |   `42423E` | `ROLQ $nnnn,X`    | - | |
@@ -101,8 +101,8 @@ Labels in the **status** fields:
 |   `424299` | `RSVQ $nnnn,Y`    | MEGA65-RESERVED | |
 |   `42429D` | `RSVQ $nnnn,X`    | MEGA65-RESERVED | |
 |   `4242A1` | `RSVQ ($nn,X)`    | MEGA65-RESERVED | |
-|   `4242A5` | `LDQ  $nn`        | implemented, TEST-IT | |
-|   `4242AD` | `LDQ  $nnnn`      | implemented, TEST-IT | |
+|   `4242A5` | `LDQ  $nn`        | WIP | |
+|   `4242AD` | `LDQ  $nnnn`      | WIP | |
 |   `4242B1` | `LDQ  ($nn),Y`    | - | |
 |   `4242B2` | `LDQ  ($nn)`      | - | |
 | `4242EAB2` | `LDQ  [$nn]`      | - | |
