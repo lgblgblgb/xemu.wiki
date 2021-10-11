@@ -23,9 +23,9 @@ About the table:
   * `MEGA65-RESERVED`: reserved opcode even on MEGA65, not implemented in Xemu either, for sure
   * `MEGA65-ISSUE`: the opcode has problems on MEGA65 or some uncertainity in its behaviour still, not implemented yet in Xemu, because of this
   * `OK`: emulation is implemented in Xemu (in official builds), and - to my best knowledge - there is no issue with the emulated behaviour
-  * `WIP`: emulation is work-in-progress and testing in "unofficial" Xemu branches, **probably** does not exist in stable/next Xemu branches/builds.
-  * `MAYBE`: emulation is considered complete in at least the "dev" branch but issues can exist still.
-  * `-`: empty, there is not work yet, on Xemu side, a TODO item.
+  * `WIP`: emulation is work-in-progress and testing in "unofficial" Xemu branches, **probably** does not exist in stable/next Xemu branches/builds
+  * `MAYBE`: emulation is considered complete in at least the "dev" branch but issues can exist still
+  * `TODO`: there is no work yet on this opcode a TODO item
 
 * "**A**" (**address**) column:
 
@@ -39,87 +39,87 @@ About the table:
   * `MQ`: _**M**odify **Q**uad_, opcode is a 32-bit **RMW** (_**r**ead-**m**odify-**w**rite_) opcode, reading (then modifying, without affecting the Q-register) and writing back
   * `rb`: _**R**ead **B**yte_, opcode reads 8-bit data quantity
   * `wb`: _**W**rite **B**yte_, opcode writes 8 bit data quantity
-  * `Q`: _**Q**-resister_, opcode does not operate on memory but only on the 32-bit "Q" register (AXYZ) for real
+  * `Q`: _**Q**-resister_, opcode does not operate on memory but only on the 32-bit "Q" register (AXYZ)
 
 
 | opcode     | syntax            | Xemu status     | A| D| comments   |
 |------------|-------------------|-----------------|--|--|------------|
 |   `424201` | `RESQ ($nn,X)`    | MEGA65-RESERVED | -| -| -          |
 |   `424205` | `ORQ  $nn`        | WIP             |16|RQ|            |
-|   `424206` | `ASLQ $nn`        | -               |16|MQ|            |
-|   `42420A` | `ASLQ`            | -               | -| Q|            |
-|   `42420D` | `ORQ  $nnnn`      | -               |16|RQ|            |
-|   `42420E` | `ASLQ $nnnn`      | -               |16|MQ|            |
+|   `424206` | `ASLQ $nn`        | TODO            |16|MQ|            |
+|   `42420A` | `ASLQ`            | TODO            | -| Q|            |
+|   `42420D` | `ORQ  $nnnn`      | TODO            |16|RQ|            |
+|   `42420E` | `ASLQ $nnnn`      | TODO            |16|MQ|            |
 |   `424211` | `RESQ ($nn),Y`    | MEGA65-RESERVED | -| -| -          |
-|   `424212` | `ORQ  ($nn)`      | -               |16|RQ|            |
-| `4242EA12` | `ORQ  [$nn]`      | -               |32|RQ|            |
+|   `424212` | `ORQ  ($nn)`      | TODO            |16|RQ|            |
+| `4242EA12` | `ORQ  [$nn]`      | TODO            |32|RQ|            |
 |     `EA12` | `ORA  [$nn],Z`    | OK              |32|rb|            |
 |   `424215` | `RESQ $nn,X`      | MEGA65-RESERVED | -| -| -          |
-|   `424216` | `ASLQ $nn,X`      | -               |16|MQ|            |
+|   `424216` | `ASLQ $nn,X`      | TODO            |16|MQ|            |
 |   `424219` | `RESQ $nnnn,Y`    | MEGA65-RESERVED | -| -| -          |
 |   `42421A` | `INQ`             | MAYBE           | -| Q|            |
 |   `42421D` | `RESQ $nnnn,X`    | MEGA65-RESERVED | -| -| -          |
-|   `42421E` | `ASLQ $nnnn,X`    | -               |16|MQ|            |
+|   `42421E` | `ASLQ $nnnn,X`    | TODO            |16|MQ|            |
 |   `424221` | `RESQ ($nn,X)`    | MEGA65-RESERVED | -| -| -          |
-|   `424224` | `BITQ $nn`        | -               |16|RQ|            |
-|   `424225` | `ANDQ $nn`        | -               |16|RQ|            |
-|   `424226` | `ROLQ $nn`        | -               |16|MQ|            |
-|   `42422A` | `ROLQ`            | -               | -| Q|            |
-|   `42422C` | `BITQ $nnnn`      | -               |16|RQ|            |
-|   `42422D` | `ANDQ $nnnn`      | -               |16|RQ|            |
-|   `42422E` | `ROLQ $nnnn`      | -               |16|MQ|            |
+|   `424224` | `BITQ $nn`        | TODO            |16|RQ|            |
+|   `424225` | `ANDQ $nn`        | TODO            |16|RQ|            |
+|   `424226` | `ROLQ $nn`        | TODO            |16|MQ|            |
+|   `42422A` | `ROLQ`            | TODO            | -| Q|            |
+|   `42422C` | `BITQ $nnnn`      | TODO            |16|RQ|            |
+|   `42422D` | `ANDQ $nnnn`      | TODO            |16|RQ|            |
+|   `42422E` | `ROLQ $nnnn`      | TODO            |16|MQ|            |
 |   `424231` | `RESQ ($nn),Y`    | MEGA65-RESERVED | -| -| -          |
-|   `424232` | `ANDQ ($nn)`      | -               |16|RQ|            |
-| `4242EA32` | `ANDQ [$nn]`      | -               |32|RQ|            |
+|   `424232` | `ANDQ ($nn)`      | TODO            |16|RQ|            |
+| `4242EA32` | `ANDQ [$nn]`      | TODO            |32|RQ|            |
 |     `EA32` | `AND  [$nn],Z`    | OK              |32|rb|            |
 |   `424234` | `RESQ $nn,X`      | MEGA65-RESERVED | -| -| -          |
 |   `424235` | `RESQ $nn,X`      | MEGA65-RESERVED | -| -| -          |
-|   `424236` | `ROLQ $nn,X`      | -               |16|MQ|            |
+|   `424236` | `ROLQ $nn,X`      | TODO            |16|MQ|            |
 |   `424239` | `RESQ $nnnn,Y`    | MEGA65-RESERVED | -| -| -          |
 |   `42423A` | `DEQ`             | MAYBE           | -| Q|            |
 |   `42423C` | `RESQ $nnnn,X`    | MEGA65-RESERVED | -| -| -          |
 |   `42423D` | `RESQ $nnnn,X`    | MEGA65-RESERVED | -| -| -          |
-|   `42423E` | `ROLQ $nnnn,X`    | -               |16|MQ|            |
+|   `42423E` | `ROLQ $nnnn,X`    | TODO            |16|MQ|            |
 |   `424241` | `RESQ ($nn,X)`    | MEGA65-RESERVED | -| -| -          |
-|   `424243` | `ASRQ`            | -               | -| Q|            |
-|   `424244` | `ASRQ $nn`        | -               |16|MQ|            |
-|   `424245` | `EORQ $nn`        | -               |16|RQ|            |
-|   `424246` | `LSRQ $nn`        | -               |16|MQ|            |
-|   `42424A` | `LSRQ`            | -               | -| Q|            |
-|   `42424D` | `EORQ $nnnn`      | -               |16|RQ|            |
-|   `42424E` | `LSRQ $nnnn`      | -               |16|MQ|            |
+|   `424243` | `ASRQ`            | TODO            | -| Q|            |
+|   `424244` | `ASRQ $nn`        | TODO            |16|MQ|            |
+|   `424245` | `EORQ $nn`        | TODO            |16|RQ|            |
+|   `424246` | `LSRQ $nn`        | TODO            |16|MQ|            |
+|   `42424A` | `LSRQ`            | TODO            | -| Q|            |
+|   `42424D` | `EORQ $nnnn`      | TODO            |16|RQ|            |
+|   `42424E` | `LSRQ $nnnn`      | TODO            |16|MQ|            |
 |   `424251` | `RESQ ($nn),Y`    | MEGA65-RESERVED | -| -| -          |
-|   `424252` | `EORQ ($nn)`      | -               |16|RQ|            |
-| `4242EA52` | `EORQ [$nn]`      | -               |32|RQ|            |
+|   `424252` | `EORQ ($nn)`      | TODO            |16|RQ|            |
+| `4242EA52` | `EORQ [$nn]`      | TODO            |32|RQ|            |
 |     `EA52` | `EOR  [$nn],Z`    | OK              |32|rb|            |
-|   `424254` | `ASRQ $nn,X`      | -               |16|MQ|            |
+|   `424254` | `ASRQ $nn,X`      | TODO            |16|MQ|            |
 |   `424255` | `RESQ $nn,X`      | MEGA65-RESERVED | -| -| -          |
-|   `424256` | `LSRQ $nn,X`      | -               |16|MQ|            |
+|   `424256` | `LSRQ $nn,X`      | TODO            |16|MQ|            |
 |   `424259` | `RESQ $nnnn,Y`    | MEGA65-RESERVED | -| -| -          |
 |   `42425D` | `RESQ $nnnn,X`    | MEGA65-RESERVED | -| -| -          |
-|   `42425E` | `LSRQ $nnnn,X`    | -               |16|MQ|            |
+|   `42425E` | `LSRQ $nnnn,X`    | TODO            |16|MQ|            |
 |   `424261` | `RESQ ($nn,X)`    | MEGA65-RESERVED | -| -| -          |
-|   `424265` | `ADCQ $nn`        | -               |16|RQ|            |
-|   `424266` | `RORQ $nn`        | -               |16|MQ|            |
-|   `42426A` | `RORQ`            | -               | -| Q|            |
-|   `42426D` | `ADCQ $nnnn`      | -               |16|RQ|            |
-|   `42426E` | `RORQ $nnnn`      | -               |16|MQ|            |
+|   `424265` | `ADCQ $nn`        | TODO            |16|RQ|            |
+|   `424266` | `RORQ $nn`        | TODO            |16|MQ|            |
+|   `42426A` | `RORQ`            | TODO            | -| Q|            |
+|   `42426D` | `ADCQ $nnnn`      | TODO            |16|RQ|            |
+|   `42426E` | `RORQ $nnnn`      | TODO            |16|MQ|            |
 |   `424271` | `RESQ ($nn),Y`    | MEGA65-RESERVED | -| -| -          |
-|   `424272` | `ADCQ ($nn)`      | -               |16|RQ|            |
-| `4242EA72` | `ADCQ [$nn]`      | -               |32|RQ|            |
+|   `424272` | `ADCQ ($nn)`      | TODO            |16|RQ|            |
+| `4242EA72` | `ADCQ [$nn]`      | TODO            |32|RQ|            |
 |     `EA72` | `ADC  [$nn],Z`    | OK              |32|rb|            |
 |   `424275` | `RESQ $nn,X`      | MEGA65-RESERVED | -| -| -          |
-|   `424276` | `RORQ $nn,X`      | -               |16|MQ|            |
+|   `424276` | `RORQ $nn,X`      | TODO            |16|MQ|            |
 |   `424279` | `RESQ $nnnn,Y`    | MEGA65-RESERVED | -| -| -          |
 |   `42427D` | `RESQ $nnnn,X`    | MEGA65-RESERVED | -| -| -          |
-|   `42427E` | `RORQ $nnnn,X`    | -               |16|MQ|            |
+|   `42427E` | `RORQ $nnnn,X`    | TODO            |16|MQ|            |
 |   `424281` | `RSVQ ($nn,X)`    | MEGA65-RESERVED | -| -| -          |
 |   `424282` | `RSVQ ($nn,SP),Y` | MEGA65-RESERVED | -| -| -          |
-|   `424285` | `STQ  $nn`        | -               |16|WQ|            |
-|   `42428D` | `STQ  $nnnn`      | -               |16|WQ|            |
+|   `424285` | `STQ  $nn`        | TODO            |16|WQ|            |
+|   `42428D` | `STQ  $nnnn`      | TODO            |16|WQ|            |
 |   `424291` | `RSVQ ($nn),Y`    | MEGA65-RESERVED | -| -| -          |
-|   `424292` | `STQ  ($nn)`      | -               |16|WQ|            |
-| `4242EA92` | `STQ  [$nn]`      | -               |32|WQ|            |
+|   `424292` | `STQ  ($nn)`      | TODO            |16|WQ|            |
+| `4242EA92` | `STQ  [$nn]`      | TODO            |32|WQ|            |
 |     `EA92` | `STA  [$nn],Z`    | OK              |32|wb|            |
 |   `424295` | `RSVQ $nn,X`      | MEGA65-RESERVED | -| -| -          |
 |   `424299` | `RSVQ $nnnn,Y`    | MEGA65-RESERVED | -| -| -          |
@@ -127,39 +127,39 @@ About the table:
 |   `4242A1` | `RSVQ ($nn,X)`    | MEGA65-RESERVED | -| -| -          |
 |   `4242A5` | `LDQ  $nn`        | WIP             |16|RQ|            |
 |   `4242AD` | `LDQ  $nnnn`      | WIP             |16|RQ|            |
-|   `4242B1` | `LDQ  ($nn),Y`    | -               |16|RQ|            |
-|   `4242B2` | `LDQ  ($nn)`      | -               |16|RQ|            |
-| `4242EAB2` | `LDQ  [$nn]`      | -               |32|RQ|            |
+|   `4242B1` | `LDQ  ($nn),Y`    | TODO            |16|RQ|            |
+|   `4242B2` | `LDQ  ($nn)`      | TODO            |16|RQ|            |
+| `4242EAB2` | `LDQ  [$nn]`      | TODO            |32|RQ|            |
 |     `EAB2` | `LDA  [$nn],Z`    | OK              |32|rb|            |
-|   `4242B5` | `LDQ  $nn,X`      | -               |16|RQ|            |
-|   `4242B9` | `LDQ  $nnnn,Y`    | -               |16|RQ|            |
-|   `4242BD` | `LDQ  $nnnn,X`    | -               |16|RQ|            |
+|   `4242B5` | `LDQ  $nn,X`      | TODO            |16|RQ|            |
+|   `4242B9` | `LDQ  $nnnn,Y`    | TODO            |16|RQ|            |
+|   `4242BD` | `LDQ  $nnnn,X`    | TODO            |16|RQ|            |
 |   `4242C1` | `RSVQ ($nn,X)`    | MEGA65-RESERVED | -| -| -          |
-|   `4242C5` | `CMPQ $nn`        | -               |16|RQ|            |
-|   `4242C6` | `DEQ  $nn`        | -               |16|MQ|            |
-|   `4242CD` | `CMPQ $nnnn`      | -               |16|RQ|            |
-|   `4242CE` | `DEQ  $nnnn`      | -               |16|MQ|            |
+|   `4242C5` | `CMPQ $nn`        | TODO            |16|RQ|            |
+|   `4242C6` | `DEQ  $nn`        | TODO            |16|MQ|            |
+|   `4242CD` | `CMPQ $nnnn`      | TODO            |16|RQ|            |
+|   `4242CE` | `DEQ  $nnnn`      | TODO            |16|MQ|            |
 |   `4242D1` | `RSVQ ($nn),Y`    | MEGA65-RESERVED | -| -| -          |
-|   `4242D2` | `CMPQ ($nn)`      | -               |16|RQ|            |
-| `4242EAD2` | `CMPQ [$nn]`      | -               |32|RQ|            |
+|   `4242D2` | `CMPQ ($nn)`      | TODO            |16|RQ|            |
+| `4242EAD2` | `CMPQ [$nn]`      | TODO            |32|RQ|            |
 |     `EAD2` | `CMP  [$nn],Z`    | OK              |32|rb|            |
 |   `4242D5` | `RSVQ $nn,X`      | MEGA65-RESERVED | -| -| -          |
-|   `4242D6` | `DEQ  $nn,X`      | -               |16|MQ|            |
+|   `4242D6` | `DEQ  $nn,X`      | TODO            |16|MQ|            |
 |   `4242D9` | `RSVQ $nnnn,Y`    | MEGA65-RESERVED | -| -| -          |
 |   `4242DD` | `RSVQ $nnnn,X`    | MEGA65-RESERVED | -| -| -          |
-|   `4242DE` | `DEQ  $nnnn,X`    | -               |16|MQ|            |
+|   `4242DE` | `DEQ  $nnnn,X`    | TODO            |16|MQ|            |
 |   `4242E1` | `RSVQ ($nn,X)`    | MEGA65-RESERVED | -| -| -          |
-|   `4242E2` | `LDQ  ($nn,SP),Y` | -               |16|RQ|            |
-|   `4242E5` | `SBCQ $nn`        | -               |16|RQ|            |
-|   `4242E6` | `INQ  $nn`        | -               |16|MQ|            |
-|   `4242ED` | `SBCQ $nnnn`      | -               |16|RQ|            |
-|   `4242EE` | `INQ  $nnnn`      | -               |16|MQ|            |
+|   `4242E2` | `LDQ  ($nn,SP),Y` | TODO            |16|RQ|            |
+|   `4242E5` | `SBCQ $nn`        | TODO            |16|RQ|            |
+|   `4242E6` | `INQ  $nn`        | TODO            |16|MQ|            |
+|   `4242ED` | `SBCQ $nnnn`      | TODO            |16|RQ|            |
+|   `4242EE` | `INQ  $nnnn`      | TODO            |16|MQ|            |
 |   `4242F1` | `RSVQ ($nn),Y`    | MEGA65-RESERVED | -| -| -          |
-|   `4242F2` | `SBCQ ($nn)`      | -               |16|RQ|            |
-| `4242EAF2` | `SBCQ [$nn]`      | -               |32|RQ|            |
+|   `4242F2` | `SBCQ ($nn)`      | TODO            |16|RQ|            |
+| `4242EAF2` | `SBCQ [$nn]`      | TODO            |32|RQ|            |
 |     `EAF2` | `SBC  [$nn],Z`    | OK              |32|rb|            |
 |   `4242F5` | `RSVQ $nn,X`      | MEGA65-RESERVED | -| -| -          |
-|   `4242F6` | `INQ  $nn,X`      | -               |16|MQ|            |
+|   `4242F6` | `INQ  $nn,X`      | TODO            |16|MQ|            |
 |   `4242F9` | `RSVQ $nnnn,Y`    | MEGA65-RESERVED | -| -| -          |
 |   `4242FD` | `RSVQ $nnnn,X`    | MEGA65-RESERVED | -| -| -          |
-|   `4242FE` | `INQ  $nnnn,X`    | -               |16|MQ|            |
+|   `4242FE` | `INQ  $nnnn,X`    | TODO            |16|MQ|            |
