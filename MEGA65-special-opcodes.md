@@ -12,36 +12,35 @@
 
 ## The list
 
-Labels in the **status** column:
+About the table:
 
-* `MEGA65-RESERVED`: reserved opcode even on MEGA65, not implemented in Xemu either, for sure
-* `MEGA65-ISSUE`: the opcode has problems on MEGA65 or some uncertainity in its behaviour still, not implemented yet in Xemu, because of this
-* `OK`: emulation is implemented in Xemu (in official builds), and - to my best knowledge - there is no issue with the emulated behaviour
-* `WIP`: emulation is work-in-progress and testing in "unofficial" Xemu branches, **probably** does not exist in stable/next Xemu branches/builds.
-* `MAYBE`: emulation is considered complete in at least the "dev" branch but issues can exist still.
-* `-`: empty, there is not work yet, on Xemu side, a TODO item.
+* **opcode** column: the full opcode with prefix(es). _Assembler writers may want to be sure and warn the user, if the user accidentally creates these sequences, by other means than the syntax, which can cause surprising results for them._
 
-Labels at the beginning in the **comments** column:
+* **syntax** column: the recommended assembly syntax. _Note, that things like "ASLQ" may be understood as "ASL Q" as well, just like "ASL" alone can be "ASL A" and vice-versa in many assemblers._
 
-* `opcode N/A`: opcode is not available
-* `RMW opcode`: opcode is RMW (read-modify-write)
-* `ACCU`: opcode operates on the 32-bit "Q" register (AXYZ for real) only (no memory read/write for data involved)
+* **status** column:
 
-The "A" (address) column:
+  * `MEGA65-RESERVED`: reserved opcode even on MEGA65, not implemented in Xemu either, for sure
+  * `MEGA65-ISSUE`: the opcode has problems on MEGA65 or some uncertainity in its behaviour still, not implemented yet in Xemu, because of this
+  * `OK`: emulation is implemented in Xemu (in official builds), and - to my best knowledge - there is no issue with the emulated behaviour
+  * `WIP`: emulation is work-in-progress and testing in "unofficial" Xemu branches, **probably** does not exist in stable/next Xemu branches/builds.
+  * `MAYBE`: emulation is considered complete in at least the "dev" branch but issues can exist still.
+  * `-`: empty, there is not work yet, on Xemu side, a TODO item.
 
-* `16`: standard 6502-like addressing with various addressing modes, indicated by "syntax" field
-* `32`: MEGA65-specific 32-bit (28 for real ...) base page (ZP) "pointer", with or without the "Z" register
+* "**A**" (**address**) column:
 
-The "D" (data) column:
+  * `16`: standard 6502-like addressing with various addressing modes, indicated by "syntax" field, the resulted 16 bit address is routed through the normal CPU address translation
+  * `32`: MEGA65-specific 32-bit (28 for real ...) base page (ZP) "pointer", with or without the "Z" register, the resulted 32 bit address is physical address and **not** routed through any address translation
 
-* `RQ`: opcode reads 32-bit data quantity
-* `WQ`: opcode writes 32-bit data quantity
-* `MQ`: opcode is a 32-bit read-modify-write opcode, reading and writing too
-* `rb`: opcode reads 8-bit data quantity
-* `wb`: opcode writes 8 bit data quantity
-* `Q`: opcode does not operate on memory but only on the 32-bit "Q" register (AXYZ) for real
+* "**D**" (**data**) column:
 
-**The list in base-opcode order (with prefixes)**:
+  * `RQ`: Read Quad, opcode reads 32-bit data quantity
+  * `WQ`: Write Quad, opcode writes 32-bit data quantity
+  * `MQ`: Modify Quad, opcode is a 32-bit read-modify-write opcode, reading and writing too
+  * `rb`: Read Byte, opcode reads 8-bit data quantity
+  * `wb`: Write Byte, opcode writes 8 bit data quantity
+  * `Q`: Q-resister, opcode does not operate on memory but only on the 32-bit "Q" register (AXYZ) for real
+
 
 | opcode     | syntax            | status          | A| D| comments   |
 |------------|-------------------|-----------------|--|--|------------|
