@@ -26,11 +26,11 @@
   * `OK`: emulation is implemented in Xemu (in official builds), and - to my best knowledge - there is no issue with the emulated behaviour
   * `WIP`: emulation is work-in-progress and testing in "unofficial" Xemu branches, **probably** does not exist in stable/next Xemu branches/builds
   * `MAYBE`: emulation is considered as complete, it's at least committed to the "dev" branch (so **probably not** in master and next branches though!) but issues can exist still
-  * `TODO`: there is no work yet on this opcode a TODO item
+  * `TODO`: there is no work yet on this opcode
 
 * "**A**" (**address**) column:
 
-  * `16`: standard 6502-like addressing with various addressing modes, indicated by "syntax" field, the resulted 16 bit address is routed through the normal CPU address translation
+  * `16`: standard 65xx-like addressing with various addressing modes, indicated by "syntax" field, the resulted 16 bit address is routed through the normal CPU address translation
   * `32`: MEGA65-specific 32-bit (28 for real, as MEGA65's address space is 28 bit wide) base page (ZP) "pointer", with or without the "Z" register, the resulted 32 bit address is physical address and **not** routed through any address translation
 
 * "**D**" (**data**) column:
