@@ -1,5 +1,6 @@
 This page tries to document the MEGA65 specific opcodes (which means any opcode over the opcode set of the Commodore 65).
 You can find detailed explanations on the meaning of the columns in this table, also many other important notes and **warnings** after the table, at the end of this page.
+Since all opcodes are used, the only way to do this on MEGA65 is to interpret some opcode combinations as prefixes.
 
 | opcode     | syntax            | Xemu status     | A| D| comments   |
 |------------|-------------------|-----------------|--|--|------------|
@@ -87,8 +88,8 @@ You can find detailed explanations on the meaning of the columns in this table, 
 |   `4242A5` | `LDQ  $nn`        | WIP             |16|RQ|            |
 |   `4242AD` | `LDQ  $nnnn`      | WIP             |16|RQ|            |
 |   `4242B1` | `LDQ  ($nn),Y`    | TODO            |16|RQ|            |
-|   `4242B2` | `LDQ  ($nn)`      | TODO            |16|RQ|            |
-| `4242EAB2` | `LDQ  [$nn]`      | TODO            |32|RQ|            |
+|   `4242B2` | `LDQ  ($nn),Z`    | TODO            |16|RQ|            |
+| `4242EAB2` | `LDQ  [$nn],Z`    | TODO            |32|RQ|            |
 |     `EAB2` | `LDA  [$nn],Z`    | OK              |32|rb|            |
 |   `4242B5` | `LDQ  $nn,X`      | TODO            |16|RQ|            |
 |   `4242B9` | `LDQ  $nnnn,Y`    | TODO            |16|RQ|            |
