@@ -62,6 +62,7 @@ ever used feature so far)
 CPU "cycles per opcode" may not be the same as with real MEGA65 in some cases.
 Note, that even a real MEGA65 does not have the notion too much for sub-opcode
 timing, ie "when happens read/write during execution of an opcode".
+See: <a href="https://github.com/lgblgblgb/xemu/issues/303">ISSUE-303</a>
 </td></tr>
 
 <tr><td>C64/C65 style memory banking</td><td><b>DONE</b></td><td>
