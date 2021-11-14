@@ -13,7 +13,7 @@ I may not include every features which are natural to have (to be able to have
 a working emulator at all for practical reasons), so there can be seemingly
 "too many" unresolved issues and "MISSING" designations in this table by first
 glance. For completeness though, I include many "DONE" and "MOSTLY DONE"
-entires where it's handy to have some comments.
+entries where it's handy to have some comments.
 
 ## Feature matrix
 
