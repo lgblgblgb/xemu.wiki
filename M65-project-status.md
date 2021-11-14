@@ -61,8 +61,8 @@ ever used feature so far)
 <tr><td>Timing</td><td><b>EVOLVING</b></td><td>
 CPU "cycles per opcode" may not be the same as with real MEGA65 in some cases.
 Note, that even a real MEGA65 does not have the notion too much for sub-opcode
-timing, ie "when happens read/write during execution of an opcode".
-See: <a href="https://github.com/lgblgblgb/xemu/issues/303">ISSUE-303</a>
+timing, ie "when happens read/write during execution of an opcode"
+(<a href="https://github.com/lgblgblgb/xemu/issues/303">ISSUE-303</a>).
 </td></tr>
 
 <tr><td>C64/C65 style memory banking</td><td><b>DONE</b></td><td>
@@ -86,7 +86,6 @@ F018A and F018B mode, MEGA65 extensions (SWAP and MIX is not supported by
 MEGA65), but lacking MEGA65's line drawing capabilities currently
 (<a href="https://github.com/lgblgblgb/xemu/issues/198">ISSUE-198</a>)
 </td></tr>
-
 
 <tr><th colspan=3><hr>AUDIO<hr></th></tr>
 <tr><td colspan=3>
@@ -242,7 +241,10 @@ combined with newer Hyppos. Timing is incorrect.
 <tr><td>F011 FDC controller</td><td><b>MOSTLY DONE</b></td><td>
 for most uses-cases it works, however it can have its issues especially if a
 software want to directly controlling it (bypassing ROM) and depends on
-accurate timing and accurate FSM (finite-state-machine) transitions
+accurate timing and accurate FSM (finite-state-machine) transitions. <b>Bugs</b>:
+emulation problem in case of rapid change of active drive (like when copying files/blocks
+between disks). <b>Missing</b>: MEGA65-style "HD images", anything over the standard D81
+constraints.
 </td></tr>
 
 <tr><td>IEC bus and IEC devices</td><td><b>MISSING</b></td><td>
@@ -274,7 +276,10 @@ task (<a href="https://github.com/lgblgblgb/xemu/issues/140">ISSUE-140</a>).
 
 <tr><td>FREEZER</td><td><b>MISSING</b></td><td>
 Freezer cannot be used inside MEGA65 emulation yet. To remedy the problem,
-first, a newer HYPPO must be used, see above
+first, a newer HYPPO must be used, see above. In fact, FREEZER is not so much
+useful inside emulation, but still, it's a good measure of emulation quality
+if it's able to run (also can be important for the users to have a quick look on
+MEGA65 features without a real MEGA65 at all).
 </td></tr>
 
 <tr><td>MATRIX MODE</td><td><b>MISSING</b></td><td>
