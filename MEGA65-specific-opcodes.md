@@ -6,73 +6,73 @@ Since all opcodes are used even on C65's CPU, the only way to add new opcodes on
 |------------|-------------------|-----------------|-|-|--|------------|
 |   `424201` | `RESQ ($nn,X)`    | MEGA65-RESERVED |-|-| -| -          |
 |   `424205` | `ORQ  $nn`        | WIP             | |S|RQ|            |
-|   `424206` | `ASLQ $nn`        | TODO            | |S|MQ|            |
-|   `42420A` | `ASLQ`            | TODO            | |-| Q|            |
+|   `424206` | `ASLQ $nn`        | WIP             | |S|MQ|            |
+|   `42420A` | `ASLQ`            | WIP             | |-| Q|            |
 |   `42420D` | `ORQ  $nnnn`      | WIP             | |S|RQ|            |
-|   `42420E` | `ASLQ $nnnn`      | TODO            | |S|MQ|            |
+|   `42420E` | `ASLQ $nnnn`      | WIP             | |S|MQ|            |
 |   `424211` | `RESQ ($nn),Y`    | MEGA65-RESERVED |-|-| -| -          |
 |   `424212` | `ORQ  ($nn)`      | WIP             | |S|RQ|            |
 | `4242EA12` | `ORQ  [$nn]`      | WIP             | |L|RQ|            |
 |     `EA12` | `ORA  [$nn],Z`    | OK              | |L|rb|            |
 |   `424215` | `RESQ $nn,X`      | MEGA65-RESERVED |-|-| -| -          |
-|   `424216` | `ASLQ $nn,X`      | TODO            | |S|MQ|            |
+|   `424216` | `ASLQ $nn,X`      | WIP             | |S|MQ|            |
 |   `424219` | `RESQ $nnnn,Y`    | MEGA65-RESERVED |-|-| -| -          |
 |   `42421A` | `INQ`             | MAYBE           | |-| Q|            |
 |   `42421D` | `RESQ $nnnn,X`    | MEGA65-RESERVED |-|-| -| -          |
-|   `42421E` | `ASLQ $nnnn,X`    | TODO            | |S|MQ|            |
+|   `42421E` | `ASLQ $nnnn,X`    | WIP             | |S|MQ|            |
 |   `424221` | `RESQ ($nn,X)`    | MEGA65-RESERVED |-|-| -| -          |
-|   `424224` | `BITQ $nn`        | TODO            | |S|RQ|            |
+|   `424224` | `BITQ $nn`        | WIP             | |S|RQ|            |
 |   `424225` | `ANDQ $nn`        | WIP             | |S|RQ|            |
-|   `424226` | `ROLQ $nn`        | TODO            | |S|MQ|            |
-|   `42422A` | `ROLQ`            | TODO            | |-| Q|            |
-|   `42422C` | `BITQ $nnnn`      | TODO            | |S|RQ|            |
+|   `424226` | `ROLQ $nn`        | WIP             | |S|MQ|            |
+|   `42422A` | `ROLQ`            | WIP             | |-| Q|            |
+|   `42422C` | `BITQ $nnnn`      | WIP             | |S|RQ|            |
 |   `42422D` | `ANDQ $nnnn`      | WIP             | |S|RQ|            |
-|   `42422E` | `ROLQ $nnnn`      | TODO            | |S|MQ|            |
+|   `42422E` | `ROLQ $nnnn`      | WIP             | |S|MQ|            |
 |   `424231` | `RESQ ($nn),Y`    | MEGA65-RESERVED |-|-| -| -          |
 |   `424232` | `ANDQ ($nn)`      | WIP             | |S|RQ|            |
 | `4242EA32` | `ANDQ [$nn]`      | WIP             | |L|RQ|            |
 |     `EA32` | `AND  [$nn],Z`    | OK              | |L|rb|            |
 |   `424234` | `RESQ $nn,X`      | MEGA65-RESERVED |-|-| -| -          |
 |   `424235` | `RESQ $nn,X`      | MEGA65-RESERVED |-|-| -| -          |
-|   `424236` | `ROLQ $nn,X`      | TODO            | |S|MQ|            |
+|   `424236` | `ROLQ $nn,X`      | WIP             | |S|MQ|            |
 |   `424239` | `RESQ $nnnn,Y`    | MEGA65-RESERVED |-|-| -| -          |
 |   `42423A` | `DEQ`             | MAYBE           | |-| Q|            |
 |   `42423C` | `RESQ $nnnn,X`    | MEGA65-RESERVED |-|-| -| -          |
 |   `42423D` | `RESQ $nnnn,X`    | MEGA65-RESERVED |-|-| -| -          |
-|   `42423E` | `ROLQ $nnnn,X`    | TODO            | |S|MQ|            |
+|   `42423E` | `ROLQ $nnnn,X`    | WIP             | |S|MQ|            |
 |   `424241` | `RESQ ($nn,X)`    | MEGA65-RESERVED |-|-| -| -          |
-|   `424243` | `ASRQ`            | TODO            | |-| Q|            |
-|   `424244` | `ASRQ $nn`        | TODO            | |S|MQ|            |
+|   `424243` | `ASRQ`            | WIP             | |-| Q|            |
+|   `424244` | `ASRQ $nn`        | WIP             | |S|MQ|            |
 |   `424245` | `EORQ $nn`        | WIP             | |S|RQ|            |
-|   `424246` | `LSRQ $nn`        | TODO            | |S|MQ|            |
-|   `42424A` | `LSRQ`            | TODO            | |-| Q|            |
+|   `424246` | `LSRQ $nn`        | WIP             | |S|MQ|            |
+|   `42424A` | `LSRQ`            | WIP             | |-| Q|            |
 |   `42424D` | `EORQ $nnnn`      | WIP             | |S|RQ|            |
-|   `42424E` | `LSRQ $nnnn`      | TODO            | |S|MQ|            |
+|   `42424E` | `LSRQ $nnnn`      | WIP             | |S|MQ|            |
 |   `424251` | `RESQ ($nn),Y`    | MEGA65-RESERVED |-|-| -| -          |
 |   `424252` | `EORQ ($nn)`      | WIP             | |S|RQ|            |
 | `4242EA52` | `EORQ [$nn]`      | WIP             | |L|RQ|            |
 |     `EA52` | `EOR  [$nn],Z`    | OK              | |L|rb|            |
-|   `424254` | `ASRQ $nn,X`      | TODO            | |S|MQ|            |
+|   `424254` | `ASRQ $nn,X`      | WIP             | |S|MQ|            |
 |   `424255` | `RESQ $nn,X`      | MEGA65-RESERVED |-|-| -| -          |
-|   `424256` | `LSRQ $nn,X`      | TODO            | |S|MQ|            |
+|   `424256` | `LSRQ $nn,X`      | WIP             | |S|MQ|            |
 |   `424259` | `RESQ $nnnn,Y`    | MEGA65-RESERVED |-|-| -| -          |
 |   `42425D` | `RESQ $nnnn,X`    | MEGA65-RESERVED |-|-| -| -          |
-|   `42425E` | `LSRQ $nnnn,X`    | TODO            | |S|MQ|            |
+|   `42425E` | `LSRQ $nnnn,X`    | WIP             | |S|MQ|            |
 |   `424261` | `RESQ ($nn,X)`    | MEGA65-RESERVED |-|-| -| -          |
 |   `424265` | `ADCQ $nn`        | WIP             | |S|RQ|            |
-|   `424266` | `RORQ $nn`        | TODO            | |S|MQ|            |
-|   `42426A` | `RORQ`            | TODO            | |-| Q|            |
+|   `424266` | `RORQ $nn`        | WIP             | |S|MQ|            |
+|   `42426A` | `RORQ`            | WIP             | |-| Q|            |
 |   `42426D` | `ADCQ $nnnn`      | WIP             | |S|RQ|            |
-|   `42426E` | `RORQ $nnnn`      | TODO            | |S|MQ|            |
+|   `42426E` | `RORQ $nnnn`      | WIP             | |S|MQ|            |
 |   `424271` | `RESQ ($nn),Y`    | MEGA65-RESERVED |-|-| -| -          |
 |   `424272` | `ADCQ ($nn)`      | WIP             | |S|RQ|            |
 | `4242EA72` | `ADCQ [$nn]`      | WIP             | |L|RQ|            |
 |     `EA72` | `ADC  [$nn],Z`    | OK              | |L|rb|            |
 |   `424275` | `RESQ $nn,X`      | MEGA65-RESERVED |-|-| -| -          |
-|   `424276` | `RORQ $nn,X`      | TODO            | |S|MQ|            |
+|   `424276` | `RORQ $nn,X`      | WIP             | |S|MQ|            |
 |   `424279` | `RESQ $nnnn,Y`    | MEGA65-RESERVED |-|-| -| -          |
 |   `42427D` | `RESQ $nnnn,X`    | MEGA65-RESERVED |-|-| -| -          |
-|   `42427E` | `RORQ $nnnn,X`    | TODO            | |S|MQ|            |
+|   `42427E` | `RORQ $nnnn,X`    | WIP             | |S|MQ|            |
 |   `424281` | `RSVQ ($nn,X)`    | MEGA65-RESERVED |-|-| -| -          |
 |   `424282` | `RSVQ ($nn,SP),Y` | MEGA65-RESERVED |-|-| -| -          |
 |   `424285` | `STQ  $nn`        | WIP             | |S|WQ|            |
@@ -96,33 +96,33 @@ Since all opcodes are used even on C65's CPU, the only way to add new opcodes on
 |   `4242BD` | `LDQ  $nnnn,X`    | WIP             | |S|RQ|            |
 |   `4242C1` | `RSVQ ($nn,X)`    | MEGA65-RESERVED |-|-| -| -          |
 |   `4242C5` | `CMPQ $nn`        | WIP             | |S|RQ|            |
-|   `4242C6` | `DEQ  $nn`        | TODO            | |S|MQ|            |
+|   `4242C6` | `DEQ  $nn`        | WIP             | |S|MQ|            |
 |   `4242CD` | `CMPQ $nnnn`      | WIP             | |S|RQ|            |
-|   `4242CE` | `DEQ  $nnnn`      | TODO            | |S|MQ|            |
+|   `4242CE` | `DEQ  $nnnn`      | WIP             | |S|MQ|            |
 |   `4242D1` | `RSVQ ($nn),Y`    | MEGA65-RESERVED |-|-| -| -          |
 |   `4242D2` | `CMPQ ($nn)`      | WIP             | |S|RQ|            |
 | `4242EAD2` | `CMPQ [$nn]`      | WIP             | |L|RQ|            |
 |     `EAD2` | `CMP  [$nn],Z`    | OK              | |L|rb|            |
 |   `4242D5` | `RSVQ $nn,X`      | MEGA65-RESERVED |-|-| -| -          |
-|   `4242D6` | `DEQ  $nn,X`      | TODO            | |S|MQ|            |
+|   `4242D6` | `DEQ  $nn,X`      | WIP             | |S|MQ|            |
 |   `4242D9` | `RSVQ $nnnn,Y`    | MEGA65-RESERVED |-|-| -| -          |
 |   `4242DD` | `RSVQ $nnnn,X`    | MEGA65-RESERVED |-|-| -| -          |
-|   `4242DE` | `DEQ  $nnnn,X`    | TODO            | |S|MQ|            |
+|   `4242DE` | `DEQ  $nnnn,X`    | WIP             | |S|MQ|            |
 |   `4242E1` | `RSVQ ($nn,X)`    | MEGA65-RESERVED |-|-| -| -          |
-|   `4242E2` | `LDQ  ($nn,SP),Y` | TODO            | |S|RQ|            |
+|   `4242E2` | `LDQ  ($nn,SP),Y` | WIP             | |S|RQ|            |
 |   `4242E5` | `SBCQ $nn`        | WIP             | |S|RQ|            |
-|   `4242E6` | `INQ  $nn`        | TODO            | |S|MQ|            |
+|   `4242E6` | `INQ  $nn`        | WIP             | |S|MQ|            |
 |   `4242ED` | `SBCQ $nnnn`      | WIP             | |S|RQ|            |
-|   `4242EE` | `INQ  $nnnn`      | TODO            | |S|MQ|            |
+|   `4242EE` | `INQ  $nnnn`      | WIP             | |S|MQ|            |
 |   `4242F1` | `RSVQ ($nn),Y`    | MEGA65-RESERVED |-|-| -| -          |
 |   `4242F2` | `SBCQ ($nn)`      | WIP             | |S|RQ|            |
 | `4242EAF2` | `SBCQ [$nn]`      | WIP             | |L|RQ|            |
 |     `EAF2` | `SBC  [$nn],Z`    | OK              | |L|rb|            |
 |   `4242F5` | `RSVQ $nn,X`      | MEGA65-RESERVED |-|-| -| -          |
-|   `4242F6` | `INQ  $nn,X`      | TODO            | |S|MQ|            |
+|   `4242F6` | `INQ  $nn,X`      | WIP             | |S|MQ|            |
 |   `4242F9` | `RSVQ $nnnn,Y`    | MEGA65-RESERVED |-|-| -| -          |
 |   `4242FD` | `RSVQ $nnnn,X`    | MEGA65-RESERVED |-|-| -| -          |
-|   `4242FE` | `INQ  $nnnn,X`    | TODO            | |S|MQ|            |
+|   `4242FE` | `INQ  $nnnn,X`    | WIP             | |S|MQ|            |
 
 ## Table description
 
