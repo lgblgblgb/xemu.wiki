@@ -8,11 +8,11 @@ Since all opcodes are used even on C65's CPU, the only way to add new opcodes on
 |   `424205` | `ORQ  $nn`        | WIP             | |S|RQ|            |
 |   `424206` | `ASLQ $nn`        | TODO            | |S|MQ|            |
 |   `42420A` | `ASLQ`            | TODO            | |-| Q|            |
-|   `42420D` | `ORQ  $nnnn`      | TODO            | |S|RQ|            |
+|   `42420D` | `ORQ  $nnnn`      | WIP             | |S|RQ|            |
 |   `42420E` | `ASLQ $nnnn`      | TODO            | |S|MQ|            |
 |   `424211` | `RESQ ($nn),Y`    | MEGA65-RESERVED |-|-| -| -          |
-|   `424212` | `ORQ  ($nn)`      | TODO            | |S|RQ|            |
-| `4242EA12` | `ORQ  [$nn]`      | TODO            | |L|RQ|            |
+|   `424212` | `ORQ  ($nn)`      | WIP             | |S|RQ|            |
+| `4242EA12` | `ORQ  [$nn]`      | WIP             | |L|RQ|            |
 |     `EA12` | `ORA  [$nn],Z`    | OK              | |L|rb|            |
 |   `424215` | `RESQ $nn,X`      | MEGA65-RESERVED |-|-| -| -          |
 |   `424216` | `ASLQ $nn,X`      | TODO            | |S|MQ|            |
@@ -22,15 +22,15 @@ Since all opcodes are used even on C65's CPU, the only way to add new opcodes on
 |   `42421E` | `ASLQ $nnnn,X`    | TODO            | |S|MQ|            |
 |   `424221` | `RESQ ($nn,X)`    | MEGA65-RESERVED |-|-| -| -          |
 |   `424224` | `BITQ $nn`        | TODO            | |S|RQ|            |
-|   `424225` | `ANDQ $nn`        | TODO            | |S|RQ|            |
+|   `424225` | `ANDQ $nn`        | WIP             | |S|RQ|            |
 |   `424226` | `ROLQ $nn`        | TODO            | |S|MQ|            |
 |   `42422A` | `ROLQ`            | TODO            | |-| Q|            |
 |   `42422C` | `BITQ $nnnn`      | TODO            | |S|RQ|            |
-|   `42422D` | `ANDQ $nnnn`      | TODO            | |S|RQ|            |
+|   `42422D` | `ANDQ $nnnn`      | WIP             | |S|RQ|            |
 |   `42422E` | `ROLQ $nnnn`      | TODO            | |S|MQ|            |
 |   `424231` | `RESQ ($nn),Y`    | MEGA65-RESERVED |-|-| -| -          |
-|   `424232` | `ANDQ ($nn)`      | TODO            | |S|RQ|            |
-| `4242EA32` | `ANDQ [$nn]`      | TODO            | |L|RQ|            |
+|   `424232` | `ANDQ ($nn)`      | WIP             | |S|RQ|            |
+| `4242EA32` | `ANDQ [$nn]`      | WIP             | |L|RQ|            |
 |     `EA32` | `AND  [$nn],Z`    | OK              | |L|rb|            |
 |   `424234` | `RESQ $nn,X`      | MEGA65-RESERVED |-|-| -| -          |
 |   `424235` | `RESQ $nn,X`      | MEGA65-RESERVED |-|-| -| -          |
@@ -43,14 +43,14 @@ Since all opcodes are used even on C65's CPU, the only way to add new opcodes on
 |   `424241` | `RESQ ($nn,X)`    | MEGA65-RESERVED |-|-| -| -          |
 |   `424243` | `ASRQ`            | TODO            | |-| Q|            |
 |   `424244` | `ASRQ $nn`        | TODO            | |S|MQ|            |
-|   `424245` | `EORQ $nn`        | TODO            | |S|RQ|            |
+|   `424245` | `EORQ $nn`        | WIP             | |S|RQ|            |
 |   `424246` | `LSRQ $nn`        | TODO            | |S|MQ|            |
 |   `42424A` | `LSRQ`            | TODO            | |-| Q|            |
-|   `42424D` | `EORQ $nnnn`      | TODO            | |S|RQ|            |
+|   `42424D` | `EORQ $nnnn`      | WIP             | |S|RQ|            |
 |   `42424E` | `LSRQ $nnnn`      | TODO            | |S|MQ|            |
 |   `424251` | `RESQ ($nn),Y`    | MEGA65-RESERVED |-|-| -| -          |
-|   `424252` | `EORQ ($nn)`      | TODO            | |S|RQ|            |
-| `4242EA52` | `EORQ [$nn]`      | TODO            | |L|RQ|            |
+|   `424252` | `EORQ ($nn)`      | WIP             | |S|RQ|            |
+| `4242EA52` | `EORQ [$nn]`      | WIP             | |L|RQ|            |
 |     `EA52` | `EOR  [$nn],Z`    | OK              | |L|rb|            |
 |   `424254` | `ASRQ $nn,X`      | TODO            | |S|MQ|            |
 |   `424255` | `RESQ $nn,X`      | MEGA65-RESERVED |-|-| -| -          |
@@ -59,14 +59,14 @@ Since all opcodes are used even on C65's CPU, the only way to add new opcodes on
 |   `42425D` | `RESQ $nnnn,X`    | MEGA65-RESERVED |-|-| -| -          |
 |   `42425E` | `LSRQ $nnnn,X`    | TODO            | |S|MQ|            |
 |   `424261` | `RESQ ($nn,X)`    | MEGA65-RESERVED |-|-| -| -          |
-|   `424265` | `ADCQ $nn`        | TODO            | |S|RQ|            |
+|   `424265` | `ADCQ $nn`        | WIP             | |S|RQ|            |
 |   `424266` | `RORQ $nn`        | TODO            | |S|MQ|            |
 |   `42426A` | `RORQ`            | TODO            | |-| Q|            |
-|   `42426D` | `ADCQ $nnnn`      | TODO            | |S|RQ|            |
+|   `42426D` | `ADCQ $nnnn`      | WIP             | |S|RQ|            |
 |   `42426E` | `RORQ $nnnn`      | TODO            | |S|MQ|            |
 |   `424271` | `RESQ ($nn),Y`    | MEGA65-RESERVED |-|-| -| -          |
-|   `424272` | `ADCQ ($nn)`      | TODO            | |S|RQ|            |
-| `4242EA72` | `ADCQ [$nn]`      | TODO            | |L|RQ|            |
+|   `424272` | `ADCQ ($nn)`      | WIP             | |S|RQ|            |
+| `4242EA72` | `ADCQ [$nn]`      | WIP             | |L|RQ|            |
 |     `EA72` | `ADC  [$nn],Z`    | OK              | |L|rb|            |
 |   `424275` | `RESQ $nn,X`      | MEGA65-RESERVED |-|-| -| -          |
 |   `424276` | `RORQ $nn,X`      | TODO            | |S|MQ|            |
@@ -75,11 +75,11 @@ Since all opcodes are used even on C65's CPU, the only way to add new opcodes on
 |   `42427E` | `RORQ $nnnn,X`    | TODO            | |S|MQ|            |
 |   `424281` | `RSVQ ($nn,X)`    | MEGA65-RESERVED |-|-| -| -          |
 |   `424282` | `RSVQ ($nn,SP),Y` | MEGA65-RESERVED |-|-| -| -          |
-|   `424285` | `STQ  $nn`        | TODO            | |S|WQ|            |
-|   `42428D` | `STQ  $nnnn`      | TODO            | |S|WQ|            |
+|   `424285` | `STQ  $nn`        | WIP             | |S|WQ|            |
+|   `42428D` | `STQ  $nnnn`      | WIP             | |S|WQ|            |
 |   `424291` | `RSVQ ($nn),Y`    | MEGA65-RESERVED |-|-| -| -          |
-|   `424292` | `STQ  ($nn)`      | TODO            | |S|WQ|            |
-| `4242EA92` | `STQ  [$nn]`      | TODO            | |L|WQ|            |
+|   `424292` | `STQ  ($nn)`      | WIP             | |S|WQ|            |
+| `4242EA92` | `STQ  [$nn]`      | WIP             | |L|WQ|            |
 |     `EA92` | `STA  [$nn],Z`    | OK              | |L|wb|            |
 |   `424295` | `RSVQ $nn,X`      | MEGA65-RESERVED |-|-| -| -          |
 |   `424299` | `RSVQ $nnnn,Y`    | MEGA65-RESERVED |-|-| -| -          |
@@ -87,21 +87,21 @@ Since all opcodes are used even on C65's CPU, the only way to add new opcodes on
 |   `4242A1` | `RSVQ ($nn,X)`    | MEGA65-RESERVED |-|-| -| -          |
 |   `4242A5` | `LDQ  $nn`        | WIP             | |S|RQ|            |
 |   `4242AD` | `LDQ  $nnnn`      | WIP             | |S|RQ|            |
-|   `4242B1` | `LDQ  ($nn),Y`    | TODO            | |S|RQ|            |
-|   `4242B2` | `LDQ  ($nn),Z`    | TODO            | |S|RQ|            |
-| `4242EAB2` | `LDQ  [$nn],Z`    | TODO            | |L|RQ|            |
+|   `4242B1` | `LDQ  ($nn),Y`    | WIP             | |S|RQ|            |
+|   `4242B2` | `LDQ  ($nn),Z`    | WIP             | |S|RQ|            |
+| `4242EAB2` | `LDQ  [$nn],Z`    | WIP             | |L|RQ|            |
 |     `EAB2` | `LDA  [$nn],Z`    | OK              | |L|rb|            |
-|   `4242B5` | `LDQ  $nn,X`      | TODO            | |S|RQ|            |
-|   `4242B9` | `LDQ  $nnnn,Y`    | TODO            | |S|RQ|            |
-|   `4242BD` | `LDQ  $nnnn,X`    | TODO            | |S|RQ|            |
+|   `4242B5` | `LDQ  $nn,X`      | WIP             | |S|RQ|            |
+|   `4242B9` | `LDQ  $nnnn,Y`    | WIP             | |S|RQ|            |
+|   `4242BD` | `LDQ  $nnnn,X`    | WIP             | |S|RQ|            |
 |   `4242C1` | `RSVQ ($nn,X)`    | MEGA65-RESERVED |-|-| -| -          |
-|   `4242C5` | `CMPQ $nn`        | TODO            | |S|RQ|            |
+|   `4242C5` | `CMPQ $nn`        | WIP             | |S|RQ|            |
 |   `4242C6` | `DEQ  $nn`        | TODO            | |S|MQ|            |
-|   `4242CD` | `CMPQ $nnnn`      | TODO            | |S|RQ|            |
+|   `4242CD` | `CMPQ $nnnn`      | WIP             | |S|RQ|            |
 |   `4242CE` | `DEQ  $nnnn`      | TODO            | |S|MQ|            |
 |   `4242D1` | `RSVQ ($nn),Y`    | MEGA65-RESERVED |-|-| -| -          |
-|   `4242D2` | `CMPQ ($nn)`      | TODO            | |S|RQ|            |
-| `4242EAD2` | `CMPQ [$nn]`      | TODO            | |L|RQ|            |
+|   `4242D2` | `CMPQ ($nn)`      | WIP             | |S|RQ|            |
+| `4242EAD2` | `CMPQ [$nn]`      | WIP             | |L|RQ|            |
 |     `EAD2` | `CMP  [$nn],Z`    | OK              | |L|rb|            |
 |   `4242D5` | `RSVQ $nn,X`      | MEGA65-RESERVED |-|-| -| -          |
 |   `4242D6` | `DEQ  $nn,X`      | TODO            | |S|MQ|            |
@@ -110,13 +110,13 @@ Since all opcodes are used even on C65's CPU, the only way to add new opcodes on
 |   `4242DE` | `DEQ  $nnnn,X`    | TODO            | |S|MQ|            |
 |   `4242E1` | `RSVQ ($nn,X)`    | MEGA65-RESERVED |-|-| -| -          |
 |   `4242E2` | `LDQ  ($nn,SP),Y` | TODO            | |S|RQ|            |
-|   `4242E5` | `SBCQ $nn`        | TODO            | |S|RQ|            |
+|   `4242E5` | `SBCQ $nn`        | WIP             | |S|RQ|            |
 |   `4242E6` | `INQ  $nn`        | TODO            | |S|MQ|            |
-|   `4242ED` | `SBCQ $nnnn`      | TODO            | |S|RQ|            |
+|   `4242ED` | `SBCQ $nnnn`      | WIP             | |S|RQ|            |
 |   `4242EE` | `INQ  $nnnn`      | TODO            | |S|MQ|            |
 |   `4242F1` | `RSVQ ($nn),Y`    | MEGA65-RESERVED |-|-| -| -          |
-|   `4242F2` | `SBCQ ($nn)`      | TODO            | |S|RQ|            |
-| `4242EAF2` | `SBCQ [$nn]`      | TODO            | |L|RQ|            |
+|   `4242F2` | `SBCQ ($nn)`      | WIP             | |S|RQ|            |
+| `4242EAF2` | `SBCQ [$nn]`      | WIP             | |L|RQ|            |
 |     `EAF2` | `SBC  [$nn],Z`    | OK              | |L|rb|            |
 |   `4242F5` | `RSVQ $nn,X`      | MEGA65-RESERVED |-|-| -| -          |
 |   `4242F6` | `INQ  $nn,X`      | TODO            | |S|MQ|            |
