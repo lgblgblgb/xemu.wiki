@@ -18,7 +18,7 @@ Visit this page to learn more about this topic: [MEGA65 ROM "how to get it" tuto
 
 ### Updating the ROM
 
-If you installed wrong ROM version, or you decide later, to use another ROM, you can do it. See later, it's selecting "SD-card >> Update files on SD image" from the menu (**beware, it replaces your default D81 as well**).
+If you installed wrong ROM version, or you decide later, to use another ROM, you can do it. See later, it's selecting "Disks >> SD-card >> Update files on SD image" from the menu (**beware, it replaces your default D81 as well**).
 
 ## Some UI experience
 
@@ -42,7 +42,7 @@ Xemu offers two useful functionalities built-in to help you here. It's provided 
 
 At this point, you need to do only one thing, to install/update the needed files on the SD-card image.
 
-**Select the "SD-card >> Update files on SD image" menu point this time. It will asks for the ROM image, you have already downloaded**
+**Select the "Disks >> SD-card >> Update files on SD image" menu point this time. It will asks for the ROM image, you have already downloaded**
 
 **Beware, this replaces your default D81 as well**
 
