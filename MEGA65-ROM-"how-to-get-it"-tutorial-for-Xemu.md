@@ -48,4 +48,4 @@ where `911001.bin` is the C65 ROM file (thus needed to be in your current direct
 
 So now you have your ROM of choice you want Xemu to use. Great.
 
-Right click into the running emulator window, select the "SD-card" menu, and the "Update files on the SD image" sub-menu. You will be prompted for the ROM, so you need to select it. Xemu will update the SD-card image for you. At this point, if you encounter any problem after the update, you can try to exit Xemu and re-start, though in newer Xemu versions this _shouldn't_ be an issue.
+Right click into the running emulator window, select the menu item "Disks" -> "SD-card" -> "Update files on SD image". If you have a question "Use the previously installed ROM" from Xemu, say "no", as you want to install a new ROM (this question should only appear if a MEGA65.ROM file already exists in the preferences directory of Xemu). Then you'll be prompted for the ROM, so you need to select it. Xemu will update the SD-card image for you. At this point, if you encounter any problem after the update, you can try to exit Xemu and re-start, though in decent enough Xemu versions this _shouldn't_ be an issue any more.
