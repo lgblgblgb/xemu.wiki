@@ -1,4 +1,4 @@
-**X-Emulators -** *Somewhat lame emulation (running on Linux/Unix/Windows/OSX, utilizing SDL2) of some 8 bit machines, including the Commodore LCD and Commodore 65 (with _some_ Mega65 features as well).*
+**X-Emulators -** *Emulations (running on Linux/Unix/Windows/macOS, utilizing SDL2) of some - mainly - 8 bit machines, including the Commodore LCD, Commodore 65, and the MEGA65 as well.*
 
 [![Build Status](https://api.travis-ci.org/lgblgblgb/xemu.svg?branch=master)](https://travis-ci.org/lgblgblgb/xemu)
 [![Gitter](https://badges.gitter.im/lgblgblgb/xemu.svg)](https://gitter.im/lgblgblgb/xemu)
