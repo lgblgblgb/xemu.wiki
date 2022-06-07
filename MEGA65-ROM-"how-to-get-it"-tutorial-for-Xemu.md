@@ -17,7 +17,7 @@ Surely, the second two options mean, you need the original C65 ROM then.
 
 Foreword: if you plan to use a relative up-to-date and decent MEGA65 ROM you need original C65 ROM version `910828`. That is often filename `910828.bin` as you can find. If you want to try an **old** MEGA65 ROM with a BDF patch older than `920282` then you need `911001.bin`. Do not confuse these, as patching will work just the patched ROM will be unusable with some strange "full of characters" display then, like this one:
 
-![unknown](https://user-images.githubusercontent.com/884916/172376551-e6509e3e-fdd1-4971-8069-d961a3acbacb.png)
+![bad-patch-screen](https://user-images.githubusercontent.com/884916/172377662-3403f669-5003-4931-949b-19799172656d.png)
 
 If you have anything like this, it's a clear sign that you used the wrong C65 ROM as "patch base" for patching.
 
