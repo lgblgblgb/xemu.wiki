@@ -15,7 +15,7 @@ Surely, the second two options mean, you need the original C65 ROM then.
 
 ## Your options to have the original C65 ROM (to be used as-is, or with patching for MEGA65)
 
-Foreword: if you plan to use a relative up-to-date and decent MEGA65 ROM you need original C65 ROM version `910828`. That is often filename `910828.bin` as you can find. If you want to try an **old** MEGA65 ROM with a BDF patch older than `920282` then you need `911001.bin`. Do not confuse these, as patching will work just the patched ROM will be unusable with some strange "full of characters" display then, like this one:
+Foreword: if you plan to use a relative up-to-date and decent MEGA65 ROM you need original C65 ROM version `910828`. That is often filename `910828.bin` as you can find. If you want to try an **old** MEGA65 ROM with a BDF patch older than `920282` then you need `911001.bin`. Do not confuse these, as patching will work just the patched ROM will be unusable with some strange "full of characters" display then, like this one (using the patched ROM in Xemu, or even on a real MEGA65):
 
 ![bad-patch-screen](https://user-images.githubusercontent.com/884916/172377662-3403f669-5003-4931-949b-19799172656d.png)
 
