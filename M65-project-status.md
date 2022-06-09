@@ -419,7 +419,7 @@ This section below is especially a "TODO" kind of place :)
 </thead>
 <tbody>
 
-<tr><td>MEGA65 HYPPO      </td><td> <b>WORKS</b> </td><td>though currently a quite old HYPPO is used with Xemu</td></tr>
+<tr><td>MEGA65 HYPPO      </td><td> <b>WORKS</b> </td><td>no known issues</td></tr>
 <tr><td>C65-ROM           </td><td> <b>WORKS</b> </td><td>no known issues</td></tr>
 
 </tbody>
