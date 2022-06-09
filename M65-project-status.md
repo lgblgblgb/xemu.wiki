@@ -48,9 +48,8 @@ the extra time needed for this addressing mode is not emulated though. Note: the
 addressing with 32-bit "Q" opcodes is not this line, but the next.
 </td></tr>
 
-<tr><td>MEGA65 32-bit "Q" register and associated opcodes</td><td><b>MISSING,<BR>WIP</b></td><td>
-See: <a href="https://github.com/lgblgblgb/xemu/issues/202">ISSUE-202</a>
-Detailed status: [[MEGA65 specific opcodes]]
+<tr><td>MEGA65 32-bit "Q" register and associated opcodes</td><td><b>DONE</b></td><td>
+Detailed report: [[MEGA65 specific opcodes]]
 </td></tr>
 
 <tr><td>CPU clock selection</td><td><b>MOSTLY DONE</b></td><td>
