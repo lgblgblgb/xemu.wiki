@@ -171,9 +171,8 @@ there can be some missing features especially when combined with some modes
 </td></tr>
 
 <tr><td>Sprites (in general)</td><td><b>MOSTLY DONE</b></td><td>
-Sprite collision is partly implemented (cannot generate IRQs, maybe not precise
-enough), there is no sprite-overflow to the left from the right when extreme X
-coordinates are used
+there is no sprite-overflow to the left from the right when extreme X
+coordinates are used, sprite collision "under the border" won't work
 </td></tr>
 
 <tr><td>VIC-IV advanced sprites</td><td><b>DONE</b></td><td>
