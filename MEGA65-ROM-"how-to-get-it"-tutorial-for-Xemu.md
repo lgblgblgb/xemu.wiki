@@ -24,6 +24,7 @@ If you have anything like this, it's a clear sign that you used the wrong C65 RO
 As users mostly would like to use up-to-date ROMs, this documentation from now only talks about using decent BDF patches and the patch base being C65 original ROM version `910828`.
 
 * If you have a real Commodore 65, you can dump its ROM ;)
+* **best way**: Cloanto (owner of the rights on C65 ROMs as well, among many things) has the "C64 forever" package which has a free-to-download version, it also includes the mentioned C65 ROM! Also you may want to consider to support them with purchasing the full version (no, I am not paid to advertise them, or anything like that!)
 * If you **forget** where your Commodore 65 is (surely you have one!); it's **rumoured** that its ROM dump can also be google'd and found as `910828.bin`. I cannot take any legal responsibility about this action though, also _it's just a rumour_ has something to do with "_Zimmers_".
 
 Assuming you have the mentioned version of the original C65 ROM now. As I've written, you can use as-is, and you can stop here (by jumping to the last section of this page). Though, it's full of bugs, unfinished implementations and limitations and lack of any MEGA65 feature for sure. Many newly written MEGA65 software won't work with it at all. Surely, you can use it to check out how the C65 felt.
