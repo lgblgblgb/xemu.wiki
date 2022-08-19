@@ -264,12 +264,9 @@ then much better to be used with a C64 emulator, not a MEGA65 emulator
 <tr><th colspan=3><hr>SYSTEM SOFTWARE/FUNCTIONALITY<hr></th></tr>
 
 
-<tr><td>HYPPO</td><td><b>INCLUDED, WORKS,<br>GETTING OUTDATED</b></td><td>
+<tr><td>HYPPO</td><td><b>INCLUDED, WORKS</b></td><td>
 HYPPO is the "system software" - also known as hypervisor - of MEGA65.
-Currently Xemu uses an embedded real MEGA65 Hyppo, since its version is very
-much bound to the actual hardware (or emulation of it, in case of Xemu).
-There is plan for Xemu to support a much decent HYPPO, however that's a big
-task (<a href="https://github.com/lgblgblgb/xemu/issues/140">ISSUE-140</a>).
+Xemu uses an embedded real MEGA65 Hyppo.
 </td></tr>
 
 <tr><td>FREEZER</td><td><b>MISSING</b></td><td>
