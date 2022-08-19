@@ -394,6 +394,10 @@ lack of save dialog support
 Mac, even a version is provided as a DMG file.
 </td></tr>
 
+<tr><td>"Esoteric" platforms</td><td> </td><td>
+At least tested at some point of time on: FreeBSD, OpenBSD, HaikuOS
+</td></tr>
+
 <tr><td>HTML/JS (in browser)</td><td><b>NOT WORKING</b></td><td>
 With <code>emscripten</code>, it's possible to compile Xemu to be able run
 inside a web browser. In theory. The current state of MEGA65 emulation required
