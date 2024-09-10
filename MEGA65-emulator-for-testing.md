@@ -2,9 +2,26 @@
 
 ## Foreword/warning
 
-Please note, that some of the options here are not so much well tested and can be buggy or even de-funct. Also, there can be serious conflicts between some options.
+Please note, that some of the options here are not so much well tested and can be buggy or even defunct. Also, there can be serious conflicts between some options.
 Unfortunately this area of the emulator is the least used in general, so it gives too little love from me, because of my limited free time for my Xemu hobby project.
 Anyway, any bug reports are welcome, though I cannot promise in advance that I can deal with those "ASAP" or "at all" in some cases. Thanks for the understanding.
+
+## Custom configuration file
+
+This document contains lots of CLI options. In some cases it's annoying to use a large command line, hard to overview and maintain. So some can use a custom configuration file as well. For this to wok, you need some CLI switches anyway:
+
+`-skipconfigfile -config FILENAME.cfg`
+
+The first `-skipconfigfile` option (note: if this switch is used, it must be the **first** switch) causes not to read/use the _default_ config file which may override some of your settings in your custom file. The `config FILENAME.cfg` part instructs the emulator to load/use the specified file as the config file.
+
+The format of the config file is simple. Lines starting with `#` are comments, otherwise the format:
+
+```
+osd = gui
+besure
+```
+
+for example. The first line is the same as `-osd gui` in command line (you can see, the initial `-` is not used in config file). The second line is a format, when the switch is "boolean" kind, ie does not require a parameter.
 
 ## Generic useful switches
 
@@ -19,8 +36,8 @@ Anyway, any bug reports are welcome, though I cannot promise in advance that I c
 
 * `-8 FILENAME.D81` does not load anything, but attaches a disk image automatically. The same description goes for the `-9 FILENAME.D81` option
 * `-autoload` automatically loads the first program from the attached disk image
-* `-prg FILENAME` injects a program directly into a memory and RUNs it, but it should be a BASIC program or at least an ML program with the "BASIC stub". Detecting C64 ("GO64") or C65/M65 is aumatical based on the load address of the PRG (two first bytes). Auto detection can be overriden with an additional option: `-prgmode n` where `n` must be `64` or `65`
-* `-importbas FILENAME` imports a BASIC program from ASCII text form. Beware, this is very much not tested well, and problematic because of the upper/lower case problems, and special PETSCII characters. It may also conflict with `-8` as it uses an in-memory D81 to do the trick utlizing BASIC65's ability to load a SEQ type text file as a BASIC program rather than a tokenized one
+* `-prg FILENAME` injects a program directly into a memory and RUNs it, but it should be a BASIC program or at least an ML program with the "BASIC stub". Detecting C64 ("GO64") or C65/M65 is automatic based on the load address of the PRG (two first bytes). Auto detection can be overriden with an additional option: `-prgmode n` where `n` must be `64` or `65`
+* `-importbas FILENAME` imports a BASIC program from ASCII text form. Beware, this is very much not tested well, and problematic because of the upper/lower case problems, and special PETSCII characters. It may also conflict with `-8` as it uses an in-memory D81 to do the trick utilizing BASIC65's ability to load a SEQ type text file as a BASIC program rather than a tokenized one
 
 ## Headless mode
 
@@ -32,9 +49,9 @@ Often, it's more desired the test to run quickly, more quicker than real-time em
 
 * `-fastboot` causes to shorten the time needed for HYPPO to initialize the machine (running the emulation as fast as possible by your PC/Mac), but as soon the ROM code starts to run, real time emulation speed is restored
 * `-sleepless` causes the entire emulation to run as fast as possible, not just the "boot" part
-* `-fastclock N` sets a given MHz value for "fast" clock, ie the standard 40.5MHz MEGA65 usually have in fast mode can be overriden this way
+* `-fastclock N` sets a given MHz value for "fast" clock, ie the standard 40.5MHz MEGA65 usually have in fast mode can be overridden this way
 
-Do not use the two option togerher, which would not make sense either, as `-sleepless` covers both the HYPPO init, and rest of the emulation session already.
+Do not use the two option together, which would not make sense either, as `-sleepless` covers both the HYPPO init, and rest of the emulation session already.
 
 ## Exiting the emulator by the test software
 
