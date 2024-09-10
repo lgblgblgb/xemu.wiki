@@ -12,7 +12,7 @@ This document contains lots of CLI options. In some cases it's annoying to use a
 
 `-skipconfigfile -config FILENAME.cfg`
 
-The first `-skipconfigfile` option (note: if this switch is used, it must be the **first** switch) causes not to read/use the _default_ config file which may override some of your settings in your custom file. The `config FILENAME.cfg` part instructs the emulator to load/use the specified file as the config file.
+The first `-skipconfigfile` option (note: if this switch is used, it must be the **first** switch) causes not to read/use the _default_ config file which may override some of your settings in your custom file. The `-config FILENAME.cfg` part instructs the emulator to load/use the specified file as the config file.
 
 The format of the config file is simple. Lines starting with `#` are comments, otherwise the format:
 
@@ -36,7 +36,7 @@ for example. The first line is the same as `-osd gui` in command line (you can s
 
 * `-8 FILENAME.D81` does not load anything, but attaches a disk image automatically. The same description goes for the `-9 FILENAME.D81` option
 * `-autoload` automatically loads the first program from the attached disk image
-* `-prg FILENAME` injects a program directly into a memory and RUNs it, but it should be a BASIC program or at least an ML program with the "BASIC stub". Detecting C64 ("GO64") or C65/M65 is automatic based on the load address of the PRG (two first bytes). Auto detection can be overriden with an additional option: `-prgmode n` where `n` must be `64` or `65`
+* `-prg FILENAME` injects a program directly into a memory and RUNs it, but it should be a BASIC program or at least an ML program with the "BASIC stub". Detecting C64 ("GO64") or C65/M65 is automatic based on the load address of the PRG (two first bytes). Auto detection can be overridden with an additional option: `-prgmode n` where `n` must be `64` or `65`
 * `-importbas FILENAME` imports a BASIC program from ASCII text form. Beware, this is very much not tested well, and problematic because of the upper/lower case problems, and special PETSCII characters. It may also conflict with `-8` as it uses an in-memory D81 to do the trick utilizing BASIC65's ability to load a SEQ type text file as a BASIC program rather than a tokenized one
 
 ## Headless mode
@@ -57,8 +57,7 @@ Do not use the two option together, which would not make sense either, as `-slee
 
 Option `-testing` must be set for this to work! The reason is security, do not allow normally for random programs to make the emulator exit (either by will, or by chance).
 
-If `-testing` is used, storing value `$42` into register `$D6CF` will cause Xemu to exit. If `-testing` is not used, this would be an "FPGA reconfigure"
-request on the real MEGA65 which causes the emulator to restart emulation (exit only happens with `-testing`, again).
+If `-testing` is used, storing value `$42` into register `$D6CF` will cause Xemu to exit. If `-testing` is not used, this would be an "FPGA reconfiguration" request on the real MEGA65, but for the emulator (as it's a software, not an FPGA) it means restarting emulation (exit only happens with `-testing`, again).
 
 ## Sending information from emulation to the outside world
 
