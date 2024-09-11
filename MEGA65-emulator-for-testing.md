@@ -17,7 +17,7 @@ The first `-skipconfigfile` option (note: if this switch is used, it must be the
 The format of the config file is simple. Lines starting with `#` are comments, otherwise the format:
 
 ```
-osd = gui
+gui = osd
 besure
 ```
 
