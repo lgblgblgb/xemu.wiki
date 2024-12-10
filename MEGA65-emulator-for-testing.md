@@ -115,5 +115,5 @@ Further information:
 
 * MEGA65 tests: https://github.com/MEGA65/mega65-tools/tree/development/src/tests/
 * History of this feature: https://github.com/lgblgblgb/xemu/issues/420
-* Greetings: thanks to @gurcei for explaining to me how this unit-test / b65support.bin is meant to work
+* Greetings: thanks to _Gurce_ for explaining to me how this unit-test / b65support.bin is meant to work
 * At least at the time when I write this, `-prgtest` (and the whole concept) is a new feature, thus **I'll need to use the opportunity and really run the MEGA65 tests**
