@@ -43,7 +43,7 @@ for example. The first line is the same as `-osd gui` in command line (you can s
 * `-prg FILENAME` injects a program directly into a memory and RUNs it, but it should be a BASIC program or at least an ML program with the "BASIC stub". Detecting C64 ("GO64") or C65/M65 is automatic based on the load address of the PRG (two first bytes). Auto detection can be overridden with an additional option: `-prgmode n` where `n` must be `64` or `65`
 * `-importbas FILENAME` imports a BASIC program from ASCII text form. Beware, this is very much not tested well, and problematic because of the upper/lower case problems, and special PETSCII characters. It may also conflict with `-8` as it uses an in-memory D81 to do the trick utilizing BASIC65's ability to load a SEQ type text file as a BASIC program rather than a tokenized one
 
-### The `-prg` goodies
+## The `-prg` goodies
 
 When you use the `-prg FILENAME` to start a program directly from command line, you have other neat possibilities. This can be used:
 
@@ -93,3 +93,19 @@ For sure, you may want to create some sort of information during testing, which 
 * Use the `-hyperserialfile FILENAME` CLI option to save the content written to the "hyper serial port" to a file. You can _also_ specify the `-hyperserialascii` switch to instruct the emulator to convert stored data into ASCII, however it can causes unwanted results depending on the nature of the written data
 
 The last one is probably the most mystical as the first glance. There is a HYPPO trap which can write that port, thus you must utilize that.
+
+## Examples for (MEGA65) UNIT testing
+
+Examples for executing tests written for MEGA65. This needs a file `b65support.bin` from the `mega65-tools` repository which must be loaed to `$15FE`.
+
+`-prg program_to_test.prg -prgtest 'b65support.bin@$15fe;SYS$1600:RUN' -hyperserialfile b65tests.log`
+`-prg program_to_test.prg -prgtest 'b65support.bin@$15fe' -hyperserialfile b65tests.log`
+
+The difference between the two forms, that the first one initializes b65support, while the second does not (default startup `RUN`). In theory the first is used by MEGA65 tests, but in some cases, the second is sufficient as the program itself does the `SYS$1600`. Note, the `$1600` syntax here is **not** for Xemu (unlike the `$15fe` with the bin file), but it is understood by BASIC65. The `-hyperserialfile` option specifies a file to store the output of the hyperserial port which is used by the tests via the `b65support.bin` test "framework". It has a special (binary) format, which must be interpreted in similar way as with unit-tests for the MEGA65
+
+For enhanced the experience, you can add more options:
+
+* `-prgexit` causes the emulator automatically exits at the end of the test (assuming the test program returning to BASIC prompt!)
+* `-fastboot` causes to switch to "turbo" mode during HYPPO initialization (SD-card, etc), resulting in shorter test time
+* `-sleepless` causes the emulator to remain in "turbo" mode all the time. It's a great win for test speed (eg, with the 571 test it requires 1.5sec while normally it's 16sec) however some timing sensitive test may suffer. If this switch is used `-fastboot` is pointless, since it's "turbo" all the time
+* `-headless` causes the emulator not to show its window at all, probably better for automated testing
