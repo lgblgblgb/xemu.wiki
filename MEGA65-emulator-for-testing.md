@@ -56,6 +56,10 @@ The following CLI switches are only valid if you also use the `-prg FILENAME` sw
 
 `-prgexit` is a boolean switch (it does not require a parameter). It will cause the emulator automatically exit if the `READY.` prompt appears on the screen again after the issuing the startup sequence. It's meant more for unit-testing when the result is passed through the hyper-serial port anyway, but the unit-test suite requires to walk through various tests automatically without human interaction.
 
+## Attic RAM initialization
+
+CLI switch `-initattic FILENAME` can be used to initialize the content of the Attic RAM from a file. Please note, that the same can be done through the `-prgtest` feature (see above, _"The -prg goodies"_), which also allows to initialize any other part of the memory. However `-initattic` works without `-prg` as well, in all cases, while the `-prgtest` mechanism requires a program to be injected with `-prg`.
+
 ## Headless mode
 
 Sometimes the testing is done from script, and output is also parsed automatically, thus you don't need or want the emulator window at all. You can achieve this with the `-headless` CLI option.
