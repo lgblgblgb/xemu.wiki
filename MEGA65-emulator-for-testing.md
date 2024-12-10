@@ -8,6 +8,8 @@ Anyway, any bug reports are welcome, though I cannot promise in advance that I c
 
 It's also important to mention that certain features needs some "fake keys" pressed by the emulator itself (like with any "auto command" let it be `-autoload` or `-prg` for example). This is because automation can be done only this way, no ROM patching or PC value monitoring is possible (unlike with C64 emulators like VICE), since we have hundreds of different ROMs. So it's possible your program senses the `RETURN` key-press for example which was faked by the emulator. However a clever program anyway would ignore initial key-presses as with real hardware too it's possible the program "sees" the `RETURN` still user pressed after typing `RUN`.
 
+**Depending on the time when you read this, it's possible that certain features described by this documentation is not yet available in the `master` builds (aka "stable") but only in the `next` builds.**
+
 ## Custom configuration file
 
 This document contains lots of CLI options. In some cases it's annoying to use a large command line, hard to overview and maintain. So some can use a custom configuration file as well. For this to wok, you need some CLI switches anyway:
