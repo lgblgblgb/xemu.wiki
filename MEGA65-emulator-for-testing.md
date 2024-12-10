@@ -72,6 +72,8 @@ Option `-testing` must be set for this to work! The reason is security, do not a
 
 If `-testing` is used, storing value `$42` into register `$D6CF` will cause Xemu to exit. If `-testing` is not used, this would be an "FPGA reconfiguration" request on the real MEGA65, but for the emulator (as it's a software, not an FPGA) it means restarting emulation (exit only happens with `-testing`, again).
 
+Also, there is the `-prgexit` possibility, please read the chapter _"The -prg goodies"_ above for an explanation.
+
 ## Sending information from emulation to the outside world
 
 For sure, you may want to create some sort of information during testing, which can be examined later. Some of the possibilities:
