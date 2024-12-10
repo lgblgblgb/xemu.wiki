@@ -104,7 +104,7 @@ Examples for executing tests written for MEGA65. This needs a file `b65support.b
 
 The difference between the two forms, that the first one initializes b65support, while the second does not (default startup `RUN`). In theory the first is used by MEGA65 tests, but in some cases (like with https://github.com/MEGA65/mega65-tools/blob/development/src/tests/571-mcfix-test10.prg), the second is sufficient as the program itself does the `SYS$1600`. Note, the `$1600` syntax here is **not** for Xemu (unlike the `$15fe` with the bin file), but it is understood by BASIC65. The `-hyperserialfile` option specifies a file to store the output of the hyperserial port which is used by the tests via the `b65support.bin` test "framework". It has a special (binary) format, which must be interpreted in similar way as with unit-tests for the MEGA65
 
-For enhanced the experience, you can add more options:
+For enhanced experience, you can add more options:
 
 * `-prgexit` causes the emulator automatically exits at the end of the test (assuming the test program returning to BASIC prompt!)
 * `-fastboot` causes to switch to "turbo" mode during HYPPO initialization (SD-card, etc), resulting in shorter test time
