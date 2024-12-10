@@ -111,6 +111,8 @@ For enhanced the experience, you can add more options:
 * `-sleepless` causes the emulator to remain in "turbo" mode all the time. It's a great win for test speed (eg, with the 571 test it requires 1.5sec while normally it's 16sec) however some timing sensitive test may suffer. If this switch is used `-fastboot` is pointless, since it's "turbo" all the time
 * `-headless` causes the emulator not to show its window at all, probably better for automated testing
 
-MEGA65 tests: https://github.com/MEGA65/mega65-tools/tree/development/src/tests/
+Further information:
 
-
+* MEGA65 tests: https://github.com/MEGA65/mega65-tools/tree/development/src/tests/
+* History of this feature: https://github.com/lgblgblgb/xemu/issues/420
+* Greetings: thanks to @gurcei for explaining to me how this unit-test / b65support.bin is meant to work
