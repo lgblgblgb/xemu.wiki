@@ -6,6 +6,8 @@ Please note, that some of the options here are not so much well tested and can b
 Unfortunately this area of the emulator is the least used in general, so it gives too little love from me, because of my limited free time for my Xemu hobby project.
 Anyway, any bug reports are welcome, though I cannot promise in advance that I can deal with those "ASAP" or "at all" in some cases. Thanks for the understanding.
 
+It's also important to mention that certain features needs some "fake keys" pressed by the emulator itself (like with any "auto command" let it be `-autoload` or `-prg` for example). This is because automation can be done only this way, no ROM patching or PC value monitoring is possible (unlike with C64 emulators like VICE), since we have hundreds of different ROMs. So it's possible your program senses the `RETURN` key-press for example which was faked by the emulator. However a clever program anyway would ignore initial key-presses as with real hardware too it's possible the program "sees" the `RETURN` still user pressed after typing `RUN`.
+
 ## Custom configuration file
 
 This document contains lots of CLI options. In some cases it's annoying to use a large command line, hard to overview and maintain. So some can use a custom configuration file as well. For this to wok, you need some CLI switches anyway:
@@ -61,7 +63,7 @@ Sometimes the testing is done from script, and output is also parsed automatical
 Often, it's more desired the test to run quickly, more quicker than real-time emulation. For this, two CLI options are provided:
 
 * `-fastboot` causes to shorten the time needed for HYPPO to initialize the machine (running the emulation as fast as possible by your PC/Mac), but as soon the ROM code starts to run, real time emulation speed is restored
-* `-sleepless` causes the entire emulation to run as fast as possible, not just the "boot" part
+* `-sleepless` causes the entire emulation to run as fast as possible, not just the "boot" part. Note: it's totally different than `-fastclock` (_see below_) this option makes emulation to be felt faster, but programs inside still sees the same CPU clock, while `-fastclock` causes the CPU clock to be altered.
 * `-fastclock N` sets a given MHz value for "fast" clock, ie the standard 40.5MHz MEGA65 usually have in fast mode can be overridden this way
 
 Do not use the two option together, which would not make sense either, as `-sleepless` covers both the HYPPO init, and rest of the emulation session already.
