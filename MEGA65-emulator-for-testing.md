@@ -96,12 +96,13 @@ The last one is probably the most mystical as the first glance. There is a HYPPO
 
 ## Examples for (MEGA65) UNIT testing
 
-Examples for executing tests written for MEGA65. This needs a file `b65support.bin` from the `mega65-tools` repository which must be loaed to `$15FE`.
+Examples for executing tests written for MEGA65. This needs a file `b65support.bin` from the `mega65-tools` (https://github.com/MEGA65/mega65-tools/) repository which must be loaed to `$15FE`.
 
 `-prg program_to_test.prg -prgtest 'b65support.bin@$15fe;SYS$1600:RUN' -hyperserialfile b65tests.log`
+
 `-prg program_to_test.prg -prgtest 'b65support.bin@$15fe' -hyperserialfile b65tests.log`
 
-The difference between the two forms, that the first one initializes b65support, while the second does not (default startup `RUN`). In theory the first is used by MEGA65 tests, but in some cases, the second is sufficient as the program itself does the `SYS$1600`. Note, the `$1600` syntax here is **not** for Xemu (unlike the `$15fe` with the bin file), but it is understood by BASIC65. The `-hyperserialfile` option specifies a file to store the output of the hyperserial port which is used by the tests via the `b65support.bin` test "framework". It has a special (binary) format, which must be interpreted in similar way as with unit-tests for the MEGA65
+The difference between the two forms, that the first one initializes b65support, while the second does not (default startup `RUN`). In theory the first is used by MEGA65 tests, but in some cases (like with https://github.com/MEGA65/mega65-tools/blob/development/src/tests/571-mcfix-test10.prg), the second is sufficient as the program itself does the `SYS$1600`. Note, the `$1600` syntax here is **not** for Xemu (unlike the `$15fe` with the bin file), but it is understood by BASIC65. The `-hyperserialfile` option specifies a file to store the output of the hyperserial port which is used by the tests via the `b65support.bin` test "framework". It has a special (binary) format, which must be interpreted in similar way as with unit-tests for the MEGA65
 
 For enhanced the experience, you can add more options:
 
@@ -109,3 +110,7 @@ For enhanced the experience, you can add more options:
 * `-fastboot` causes to switch to "turbo" mode during HYPPO initialization (SD-card, etc), resulting in shorter test time
 * `-sleepless` causes the emulator to remain in "turbo" mode all the time. It's a great win for test speed (eg, with the 571 test it requires 1.5sec while normally it's 16sec) however some timing sensitive test may suffer. If this switch is used `-fastboot` is pointless, since it's "turbo" all the time
 * `-headless` causes the emulator not to show its window at all, probably better for automated testing
+
+MEGA65 tests: https://github.com/MEGA65/mega65-tools/tree/development/src/tests/
+
+
