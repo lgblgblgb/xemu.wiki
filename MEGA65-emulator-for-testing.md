@@ -39,6 +39,19 @@ for example. The first line is the same as `-osd gui` in command line (you can s
 * `-prg FILENAME` injects a program directly into a memory and RUNs it, but it should be a BASIC program or at least an ML program with the "BASIC stub". Detecting C64 ("GO64") or C65/M65 is automatic based on the load address of the PRG (two first bytes). Auto detection can be overridden with an additional option: `-prgmode n` where `n` must be `64` or `65`
 * `-importbas FILENAME` imports a BASIC program from ASCII text form. Beware, this is very much not tested well, and problematic because of the upper/lower case problems, and special PETSCII characters. It may also conflict with `-8` as it uses an in-memory D81 to do the trick utilizing BASIC65's ability to load a SEQ type text file as a BASIC program rather than a tokenized one
 
+### The `-prg` goodies
+
+When you use the `-prg FILENAME` to start a program directly from command line, you have other neat possibilities. This can be used:
+
+* Run "unit tests" used by the MEGA65 project
+* For your own experiments when you need custom memory initialization and you don't have your loader ready yet, to do so at your own
+
+The following CLI switches are only valid if you also use the `-prg FILENAME` switch.
+
+`-prgtest 'BIN1@8192;BIN2@$C000;SYS8192:RUN'` (_this is just an example of course_) like syntax can be used to do custom memory initialization and configuration of the startup sequence. Without this switch the default for `-prg` is not having extra memory initialization and the default startup sequence is simply `RUN`. The string parameter of the `-prgtest` switch consists of sub-strings separated by `;`. If a sub-string contains a `@` character it specifies a memory initialization in the `filename@address` syntax. The address can be a straight number (base-10) or a `$` prefixed hexadecimal (base-16) number. The address can be anywhere in the 256Mbyte address space of MEGA65, though the ROM area is write protected, so probably you can't overwrite it this way. The sub-string which does not have a `@` is interpreted as part of the startup sequence which is sent for BASIC65, so it must be a command (or commands) valid for BASIC65. In this example it's `SYS8192:RUN`. Please note, that the startup sequence cannot exceed the number of screen columns - 1, as these commands are put on the screen with direct memory write and only a `RETURN` key press is faked for the emulator. 
+
+`-prgexit` is a boolean switch (it does not require a parameter). It will cause the emulator automatically exit if the `READY.` prompt appears on the screen again after the issuing the startup sequence. It's meant more for unit-testing when the result is passed through the hyper-serial port anyway, but the unit-test suite requires to walk through various tests automatically without human interaction.
+
 ## Headless mode
 
 Sometimes the testing is done from script, and output is also parsed automatically, thus you don't need or want the emulator window at all. You can achieve this with the `-headless` CLI option.
